@@ -40,8 +40,7 @@ final class ResourceListDataSourceTest extends TestCase
     {
         parent::setUp();
 
-        $this->app->instance('url', new class()
-        {
+        $this->app->instance('url', new class {
             public function route(string $name, array $parameters = [], bool $absolute = true): string
             {
                 $suffix = $parameters === [] ? '' : '/' . implode('/', array_map('strval', $parameters));
@@ -95,13 +94,13 @@ final class ResourceListDataSourceTest extends TestCase
             LazyFilterOptionsResource::class,
             \Illuminate\Http\Request::create('/', 'GET', ['per_page' => '1000000']),
         );
-        self::assertSame(100, $large['pagination']['per_page']);
+        $this->assertSame(100, $large['pagination']['per_page']);
 
         $small = $this->dataSource()->resolve(
             LazyFilterOptionsResource::class,
             \Illuminate\Http\Request::create('/', 'GET', ['per_page' => '0']),
         );
-        self::assertSame(1, $small['pagination']['per_page']);
+        $this->assertSame(1, $small['pagination']['per_page']);
     }
 
     public function test_resource_lists_apply_global_search_to_searchable_columns(): void
@@ -113,9 +112,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame('publish', $payload['search']);
-        self::assertCount(1, $payload['rows']);
-        self::assertSame('published', $payload['rows'][0]['attributes']['status']);
+        $this->assertSame('publish', $payload['search']);
+        $this->assertCount(1, $payload['rows']);
+        $this->assertSame('published', $payload['rows'][0]['attributes']['status']);
     }
 
     public function test_resource_lists_do_not_search_non_searchable_columns(): void
@@ -127,8 +126,8 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame('2026-05-21', $payload['search']);
-        self::assertCount(0, $payload['rows']);
+        $this->assertSame('2026-05-21', $payload['search']);
+        $this->assertCount(0, $payload['rows']);
     }
 
     public function test_resource_lists_treat_global_search_wildcards_as_literals(): void
@@ -145,9 +144,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame('%', $percentPayload['search']);
-        self::assertCount(1, $percentPayload['rows']);
-        self::assertSame('50%_discount', $percentPayload['rows'][0]['attributes']['status']);
+        $this->assertSame('%', $percentPayload['search']);
+        $this->assertCount(1, $percentPayload['rows']);
+        $this->assertSame('50%_discount', $percentPayload['rows'][0]['attributes']['status']);
 
         $underscorePayload = $this->dataSource()->resolve(
             LazyFilterOptionsResource::class,
@@ -156,9 +155,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame('_', $underscorePayload['search']);
-        self::assertCount(1, $underscorePayload['rows']);
-        self::assertSame('50%_discount', $underscorePayload['rows'][0]['attributes']['status']);
+        $this->assertSame('_', $underscorePayload['search']);
+        $this->assertCount(1, $underscorePayload['rows']);
+        $this->assertSame('50%_discount', $underscorePayload['rows'][0]['attributes']['status']);
     }
 
     public function test_resource_lists_do_not_search_hidden_searchable_columns(): void
@@ -175,9 +174,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame(['id', 'status'], array_column($payload['columns'], 'key'));
-        self::assertSame('secret-only', $payload['search']);
-        self::assertCount(0, $payload['rows']);
+        $this->assertSame(['id', 'status'], array_column($payload['columns'], 'key'));
+        $this->assertSame('secret-only', $payload['search']);
+        $this->assertCount(0, $payload['rows']);
     }
 
     public function test_resource_lists_do_not_sort_hidden_sortable_columns(): void
@@ -198,12 +197,12 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame(['id', 'status'], array_column($payload['columns'], 'key'));
-        self::assertSame('status_label', $payload['sort']);
-        self::assertSame('asc', $payload['direction']);
-        self::assertSame(
+        $this->assertSame(['id', 'status'], array_column($payload['columns'], 'key'));
+        $this->assertSame('status_label', $payload['sort']);
+        $this->assertSame('asc', $payload['direction']);
+        $this->assertSame(
             [1, 2],
-            array_map(static fn (array $row): int => (int) $row['id'], $payload['rows']),
+            array_map(static fn(array $row): int => (int) $row['id'], $payload['rows']),
         );
     }
 
@@ -217,11 +216,11 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame('status', $payload['sort']);
-        self::assertSame('desc', $payload['direction']);
-        self::assertSame(
+        $this->assertSame('status', $payload['sort']);
+        $this->assertSame('desc', $payload['direction']);
+        $this->assertSame(
             ['published', 'draft'],
-            array_map(static fn (array $row): string => $row['attributes']['status'], $payload['rows']),
+            array_map(static fn(array $row): string => $row['attributes']['status'], $payload['rows']),
         );
     }
 
@@ -235,11 +234,11 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame('published_on', $payload['sort']);
-        self::assertSame('desc', $payload['direction']);
-        self::assertSame(
+        $this->assertSame('published_on', $payload['sort']);
+        $this->assertSame('desc', $payload['direction']);
+        $this->assertSame(
             ['draft', 'published'],
-            array_map(static fn (array $row): string => $row['attributes']['status'], $payload['rows']),
+            array_map(static fn(array $row): string => $row['attributes']['status'], $payload['rows']),
         );
     }
 
@@ -250,10 +249,10 @@ final class ResourceListDataSourceTest extends TestCase
             \Illuminate\Http\Request::create('/'),
         );
 
-        self::assertSame(['view', 'edit'], array_column($payload['rows'][0]['actions'], 'key'));
-        self::assertSame('get', $payload['rows'][0]['actions'][0]['method']);
-        self::assertSame('/flashboard.resources.detail_aware_records.detail/1', $payload['rows'][0]['actions'][0]['url']);
-        self::assertSame('/flashboard.resources.detail_aware_records.edit/1', $payload['rows'][0]['actions'][1]['url']);
+        $this->assertSame(['view', 'edit'], array_column($payload['rows'][0]['actions'], 'key'));
+        $this->assertSame('get', $payload['rows'][0]['actions'][0]['method']);
+        $this->assertSame('/flashboard.resources.detail_aware_records.detail/1', $payload['rows'][0]['actions'][0]['url']);
+        $this->assertSame('/flashboard.resources.detail_aware_records.edit/1', $payload['rows'][0]['actions'][1]['url']);
     }
 
     public function test_record_actions_are_scoped_and_filtered_per_row(): void
@@ -275,7 +274,7 @@ final class ResourceListDataSourceTest extends TestCase
                     EditAction::make(),
                     \Pepperfm\Flashboard\Core\Actions\Builders\Action::make('grant')
                         ->scope(\Pepperfm\Flashboard\Contracts\Actions\ActionScope::Record)
-                        ->visibleWhen(static fn (array $context): bool => $context['model']?->getKey() === 1),
+                        ->visibleWhen(static fn(array $context): bool => $context['model']?->getKey() === 1),
                     \Pepperfm\Flashboard\Core\Actions\Builders\Action::make('collection')
                         ->scope(\Pepperfm\Flashboard\Contracts\Actions\ActionScope::Collection),
                 ];
@@ -283,10 +282,10 @@ final class ResourceListDataSourceTest extends TestCase
         });
         $payload = $this->dataSource()->resolve($resourceClass, \Illuminate\Http\Request::create('/'));
 
-        self::assertSame(['edit', 'grant'], array_column($payload['rows'][0]['actions'], 'key'));
-        self::assertSame(['edit'], array_column($payload['rows'][1]['actions'], 'key'));
-        self::assertSame('post', $payload['rows'][0]['actions'][1]['method']);
-        self::assertSame('/flashboard.resources.scoped_action_records.actions.record/1/grant', $payload['rows'][0]['actions'][1]['url']);
+        $this->assertSame(['edit', 'grant'], array_column($payload['rows'][0]['actions'], 'key'));
+        $this->assertSame(['edit'], array_column($payload['rows'][1]['actions'], 'key'));
+        $this->assertSame('post', $payload['rows'][0]['actions'][1]['method']);
+        $this->assertSame('/flashboard.resources.scoped_action_records.actions.record/1/grant', $payload['rows'][0]['actions'][1]['url']);
     }
 
     public function test_resource_lists_omit_row_actions_when_resource_actions_are_empty(): void
@@ -296,8 +295,8 @@ final class ResourceListDataSourceTest extends TestCase
             \Illuminate\Http\Request::create('/'),
         );
 
-        self::assertSame([], $payload['rows'][0]['actions']);
-        self::assertNull($payload['rows'][0]['links']['detail']);
+        $this->assertSame([], $payload['rows'][0]['actions']);
+        $this->assertNull($payload['rows'][0]['links']['detail']);
     }
 
     public function test_resource_lists_include_configured_delete_row_action_when_allowed(): void
@@ -307,10 +306,10 @@ final class ResourceListDataSourceTest extends TestCase
             \Illuminate\Http\Request::create('/'),
         );
 
-        self::assertSame(['edit', 'delete'], array_column($payload['rows'][0]['actions'], 'key'));
-        self::assertSame('delete', $payload['rows'][0]['actions'][1]['method']);
-        self::assertTrue($payload['rows'][0]['actions'][1]['requires_confirmation']);
-        self::assertSame('/flashboard.resources.delete_action_records.destroy/1', $payload['rows'][0]['actions'][1]['url']);
+        $this->assertSame(['edit', 'delete'], array_column($payload['rows'][0]['actions'], 'key'));
+        $this->assertSame('delete', $payload['rows'][0]['actions'][1]['method']);
+        $this->assertTrue($payload['rows'][0]['actions'][1]['requires_confirmation']);
+        $this->assertSame('/flashboard.resources.delete_action_records.destroy/1', $payload['rows'][0]['actions'][1]['url']);
     }
 
     public function test_resource_lists_omit_configured_delete_row_action_when_policy_denies_delete(): void
@@ -322,7 +321,7 @@ final class ResourceListDataSourceTest extends TestCase
             \Illuminate\Http\Request::create('/'),
         );
 
-        self::assertSame(['edit'], array_column($payload['rows'][0]['actions'], 'key'));
+        $this->assertSame(['edit'], array_column($payload['rows'][0]['actions'], 'key'));
     }
 
     public function test_resource_lists_fall_back_to_ascending_sort_direction(): void
@@ -335,11 +334,11 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame('id', $payload['sort']);
-        self::assertSame('asc', $payload['direction']);
-        self::assertSame(
+        $this->assertSame('id', $payload['sort']);
+        $this->assertSame('asc', $payload['direction']);
+        $this->assertSame(
             [1, 2],
-            array_map(static fn (array $row): int => (int) $row['id'], $payload['rows']),
+            array_map(static fn(array $row): int => (int) $row['id'], $payload['rows']),
         );
     }
 
@@ -355,9 +354,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame(['status' => 'draft'], $payload['active_filters']);
-        self::assertCount(1, $payload['rows']);
-        self::assertSame('draft', $payload['rows'][0]['attributes']['status']);
+        $this->assertSame(['status' => 'draft'], $payload['active_filters']);
+        $this->assertCount(1, $payload['rows']);
+        $this->assertSame('draft', $payload['rows'][0]['attributes']['status']);
     }
 
     public function test_resource_lists_apply_multiple_filters_with_where_in(): void
@@ -371,11 +370,11 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame(['statuses' => ['draft', 'published']], $payload['active_filters']);
-        self::assertCount(2, $payload['rows']);
-        self::assertSame(
+        $this->assertSame(['statuses' => ['draft', 'published']], $payload['active_filters']);
+        $this->assertCount(2, $payload['rows']);
+        $this->assertSame(
             ['draft', 'published'],
-            array_map(static fn (array $row): string => $row['attributes']['status'], $payload['rows']),
+            array_map(static fn(array $row): string => $row['attributes']['status'], $payload['rows']),
         );
     }
 
@@ -390,9 +389,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame(['statuses' => ['draft']], $payload['active_filters']);
-        self::assertCount(1, $payload['rows']);
-        self::assertSame('draft', $payload['rows'][0]['attributes']['status']);
+        $this->assertSame(['statuses' => ['draft']], $payload['active_filters']);
+        $this->assertCount(1, $payload['rows']);
+        $this->assertSame('draft', $payload['rows'][0]['attributes']['status']);
     }
 
     public function test_resource_lists_ignore_empty_multiple_filter_values(): void
@@ -406,8 +405,8 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([], $payload['active_filters']);
-        self::assertCount(2, $payload['rows']);
+        $this->assertSame([], $payload['active_filters']);
+        $this->assertCount(2, $payload['rows']);
     }
 
     public function test_resource_lists_apply_exact_input_filters(): void
@@ -421,9 +420,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame(['status_label' => 'Draft'], $payload['active_filters']);
-        self::assertCount(1, $payload['rows']);
-        self::assertSame('draft', $payload['rows'][0]['attributes']['status']);
+        $this->assertSame(['status_label' => 'Draft'], $payload['active_filters']);
+        $this->assertCount(1, $payload['rows']);
+        $this->assertSame('draft', $payload['rows'][0]['attributes']['status']);
     }
 
     public function test_resource_lists_apply_contains_input_filters_to_query_column(): void
@@ -437,9 +436,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame(['status_text' => 'publish'], $payload['active_filters']);
-        self::assertCount(1, $payload['rows']);
-        self::assertSame('published', $payload['rows'][0]['attributes']['status']);
+        $this->assertSame(['status_text' => 'publish'], $payload['active_filters']);
+        $this->assertCount(1, $payload['rows']);
+        $this->assertSame('published', $payload['rows'][0]['attributes']['status']);
     }
 
     public function test_resource_lists_treat_contains_input_filter_wildcards_as_literals(): void
@@ -458,9 +457,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame(['status_text' => '%'], $percentPayload['active_filters']);
-        self::assertCount(1, $percentPayload['rows']);
-        self::assertSame('50%_discount', $percentPayload['rows'][0]['attributes']['status']);
+        $this->assertSame(['status_text' => '%'], $percentPayload['active_filters']);
+        $this->assertCount(1, $percentPayload['rows']);
+        $this->assertSame('50%_discount', $percentPayload['rows'][0]['attributes']['status']);
 
         $underscorePayload = $this->dataSource()->resolve(
             LazyFilterOptionsResource::class,
@@ -471,9 +470,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame(['status_text' => '_'], $underscorePayload['active_filters']);
-        self::assertCount(1, $underscorePayload['rows']);
-        self::assertSame('50%_discount', $underscorePayload['rows'][0]['attributes']['status']);
+        $this->assertSame(['status_text' => '_'], $underscorePayload['active_filters']);
+        $this->assertCount(1, $underscorePayload['rows']);
+        $this->assertSame('50%_discount', $underscorePayload['rows'][0]['attributes']['status']);
     }
 
     public function test_resource_lists_ignore_empty_input_filter_values(): void
@@ -487,8 +486,8 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([], $payload['active_filters']);
-        self::assertCount(2, $payload['rows']);
+        $this->assertSame([], $payload['active_filters']);
+        $this->assertCount(2, $payload['rows']);
     }
 
     public function test_resource_lists_apply_date_filters(): void
@@ -502,9 +501,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame(['published_on' => '2026-05-22'], $payload['active_filters']);
-        self::assertCount(1, $payload['rows']);
-        self::assertSame('published', $payload['rows'][0]['attributes']['status']);
+        $this->assertSame(['published_on' => '2026-05-22'], $payload['active_filters']);
+        $this->assertCount(1, $payload['rows']);
+        $this->assertSame('published', $payload['rows'][0]['attributes']['status']);
     }
 
     public function test_resource_lists_apply_date_filters_to_query_column(): void
@@ -518,9 +517,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame(['reviewed_date' => '2026-05-22'], $payload['active_filters']);
-        self::assertCount(1, $payload['rows']);
-        self::assertSame('published', $payload['rows'][0]['attributes']['status']);
+        $this->assertSame(['reviewed_date' => '2026-05-22'], $payload['active_filters']);
+        $this->assertCount(1, $payload['rows']);
+        $this->assertSame('published', $payload['rows'][0]['attributes']['status']);
     }
 
     public function test_date_range_filters_use_inclusive_calendar_days_and_keep_other_filters(): void
@@ -533,9 +532,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame(['published_range' => $range, 'status' => 'published'], $payload['active_filters']);
-        self::assertSame(1, $payload['pagination']['total']);
-        self::assertSame('published', $payload['rows'][0]['attributes']['status']);
+        $this->assertSame(['published_range' => $range, 'status' => 'published'], $payload['active_filters']);
+        $this->assertSame(1, $payload['pagination']['total']);
+        $this->assertSame('published', $payload['rows'][0]['attributes']['status']);
         $payload = $this->dataSource()->resolve(
             LazyFilterOptionsResource::class,
             \Illuminate\Http\Request::create('/', 'GET', [
@@ -543,8 +542,8 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame(1, $payload['pagination']['total']);
-        self::assertSame('published', $payload['rows'][0]['attributes']['status']);
+        $this->assertSame(1, $payload['pagination']['total']);
+        $this->assertSame('published', $payload['rows'][0]['attributes']['status']);
     }
 
     public function test_invalid_date_ranges_are_rejected_instead_of_ignored(): void
@@ -561,9 +560,9 @@ final class ResourceListDataSourceTest extends TestCase
                     LazyFilterOptionsResource::class,
                     \Illuminate\Http\Request::create('/', 'GET', ['filters' => ['reviewed_range' => $range]]),
                 );
-                self::fail('Invalid range was accepted.');
+                $this->fail('Invalid range was accepted.');
             } catch (\Symfony\Component\HttpKernel\Exception\HttpException $exception) {
-                self::assertSame(422, $exception->getStatusCode());
+                $this->assertSame(422, $exception->getStatusCode());
             }
         }
     }
@@ -578,9 +577,9 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([], $payload['filters']);
-        self::assertSame([], $payload['active_filters']);
-        self::assertSame(2, $payload['pagination']['total']);
+        $this->assertSame([], $payload['filters']);
+        $this->assertSame([], $payload['active_filters']);
+        $this->assertSame(2, $payload['pagination']['total']);
     }
 
     public function test_resource_lists_ignore_invalid_date_filter_values(): void
@@ -595,8 +594,8 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([], $payload['active_filters']);
-        self::assertCount(2, $payload['rows']);
+        $this->assertSame([], $payload['active_filters']);
+        $this->assertCount(2, $payload['rows']);
     }
 
     public function test_resource_lists_ignore_empty_date_filter_values(): void
@@ -610,8 +609,8 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([], $payload['active_filters']);
-        self::assertCount(2, $payload['rows']);
+        $this->assertSame([], $payload['active_filters']);
+        $this->assertCount(2, $payload['rows']);
     }
 
     public function test_resource_lists_ignore_array_date_filter_values(): void
@@ -625,8 +624,8 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([], $payload['active_filters']);
-        self::assertCount(2, $payload['rows']);
+        $this->assertSame([], $payload['active_filters']);
+        $this->assertCount(2, $payload['rows']);
     }
 
     public function test_date_columns_preserve_raw_values_unless_format_is_configured(): void
@@ -636,15 +635,15 @@ final class ResourceListDataSourceTest extends TestCase
             \Illuminate\Http\Request::create('/'),
         );
 
-        self::assertSame('2026-05-21', $payload['rows'][0]['attributes']['published_on']);
-        self::assertSame('20.05.2026', $payload['rows'][0]['attributes']['reviewed_at']);
+        $this->assertSame('2026-05-21', $payload['rows'][0]['attributes']['published_on']);
+        $this->assertSame('20.05.2026', $payload['rows'][0]['attributes']['reviewed_at']);
     }
 
     public function test_resource_lists_limit_multiple_filter_values(): void
     {
         $values = array_merge(
             ['draft'],
-            array_map(static fn (int $index): string => 'missing-' . $index, range(1, 250)),
+            array_map(static fn(int $index): string => 'missing-' . $index, range(1, 250)),
             ['published'],
         );
 
@@ -657,10 +656,10 @@ final class ResourceListDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertCount(200, $payload['active_filters']['statuses']);
-        self::assertSame('missing-199', $payload['active_filters']['statuses'][199]);
-        self::assertCount(1, $payload['rows']);
-        self::assertSame('draft', $payload['rows'][0]['attributes']['status']);
+        $this->assertCount(200, $payload['active_filters']['statuses']);
+        $this->assertSame('missing-199', $payload['active_filters']['statuses'][199]);
+        $this->assertCount(1, $payload['rows']);
+        $this->assertSame('draft', $payload['rows'][0]['attributes']['status']);
     }
 
     public function test_lazy_filters_receive_options_url_in_resource_list_payload(): void
@@ -670,13 +669,12 @@ final class ResourceListDataSourceTest extends TestCase
             \Illuminate\Http\Request::create('/'),
         );
 
-        self::assertSame(
+        $this->assertSame(
             '/flashboard.resources.lazy_filter_options.filters.options/status',
             $payload['filters'][0]['options_url'],
         );
-        self::assertArrayNotHasKey('options', $payload['filters'][0]);
+        $this->assertArrayNotHasKey('options', $payload['filters'][0]);
     }
-
 
     public function test_related_table_columns_can_be_eager_loaded_without_n_plus_one_queries(): void
     {
@@ -699,8 +697,7 @@ final class ResourceListDataSourceTest extends TestCase
             ]);
         }
 
-        $resource = get_class(new class extends Resource
-        {
+        $resource = get_class(new class extends Resource {
             public static function model(): string
             {
                 return BelongsToProduct::class;
@@ -733,23 +730,23 @@ final class ResourceListDataSourceTest extends TestCase
 
         $queries = $connection->getQueryLog();
         $connection->disableQueryLog();
-        self::assertLessThanOrEqual(5, count($queries), 'The 25-row fixture uses at most five queries.');
-        self::assertLessThanOrEqual(5000, strlen(json_encode($payload, JSON_THROW_ON_ERROR)));
+        $this->assertLessThanOrEqual(5, count($queries), 'The 25-row fixture uses at most five queries.');
+        $this->assertLessThanOrEqual(5000, strlen(json_encode($payload, JSON_THROW_ON_ERROR)));
         $categoryQueries = array_filter(
             $queries,
-            static fn (array $query): bool => str_starts_with(strtolower((string) $query['query']), 'select * from "belongs_to_categories"'),
+            static fn(array $query): bool => str_starts_with(strtolower((string) $query['query']), 'select * from "belongs_to_categories"'),
         );
         $projections = array_filter(
             $queries,
-            static fn (array $query): bool => str_contains((string) $query['query'], '__fb_text_')
+            static fn(array $query): bool => str_contains((string) $query['query'], '__fb_text_')
                 && str_contains((string) $query['query'], 'belongs_to_categories'),
         );
 
-        self::assertCount(25, $payload['rows']);
-        self::assertSame('Catalog', $payload['rows'][0]['attributes']['category.name']);
-        self::assertSame('Catalog', $payload['rows'][24]['attributes']['category.name']);
-        self::assertCount(1, $categoryQueries, 'The explicitly requested eager load remains batched.');
-        self::assertCount(1, $projections, 'Related text is projected by the page query, not one query per record.');
+        $this->assertCount(25, $payload['rows']);
+        $this->assertSame('Catalog', $payload['rows'][0]['attributes']['category.name']);
+        $this->assertSame('Catalog', $payload['rows'][24]['attributes']['category.name']);
+        $this->assertCount(1, $categoryQueries, 'The explicitly requested eager load remains batched.');
+        $this->assertCount(1, $projections, 'Related text is projected by the page query, not one query per record.');
     }
 
     private function dataSource(): ResourceListDataSource
@@ -767,12 +764,11 @@ final class ResourceListDataSourceTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function detailAwareResourceClass(): string
     {
-        return get_class(new class extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return LazyFilterOptionRecord::class;
@@ -808,12 +804,11 @@ final class ResourceListDataSourceTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function deleteActionResourceClass(): string
     {
-        return get_class(new class extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return LazyFilterOptionRecord::class;
@@ -842,12 +837,11 @@ final class ResourceListDataSourceTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function deleteRestrictedResourceClass(): string
     {
-        return get_class(new class extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return LazyFilterOptionRecord::class;
@@ -882,12 +876,10 @@ final class ResourceListDataSourceTest extends TestCase
 
     private function authenticator(): PanelAuthenticator
     {
-        return new PanelAuthenticator(new class() implements Factory
-        {
+        return new PanelAuthenticator(new class implements Factory {
             public function guard($name = null): Guard|StatefulGuard
             {
-                return new class() implements StatefulGuard
-                {
+                return new class implements StatefulGuard {
                     public function check(): bool
                     {
                         return false;
@@ -937,12 +929,12 @@ final class ResourceListDataSourceTest extends TestCase
                     {
                     }
 
-                    public function loginUsingId($id, $remember = false): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function loginUsingId($id, $remember = false): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }
 
-                    public function onceUsingId($id): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function onceUsingId($id): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }
@@ -966,8 +958,7 @@ final class ResourceListDataSourceTest extends TestCase
 
     private function bindGateDenying(string $deniedAbility): void
     {
-        $this->app->instance(Gate::class, new class($deniedAbility) implements Gate
-        {
+        $this->app->instance(Gate::class, new class ($deniedAbility) implements Gate {
             public function __construct(private readonly string $deniedAbility)
             {
             }

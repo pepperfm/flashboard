@@ -22,23 +22,6 @@ use Pepperfm\Flashboard\Integration\Laravel\Routing\PanelRouteRegistrar;
 
 final class RelationManagerHttpTest extends TestCase
 {
-    protected function getPackageProviders($app): array
-    {
-        return [FlashboardServiceProvider::class];
-    }
-
-    protected function defineEnvironment($app): void
-    {
-        $app['config']->set('app.key', 'base64:'.base64_encode(random_bytes(32)));
-        $app['config']->set('session.driver', 'array');
-        $app['config']->set('database.default', 'testing');
-        $app['config']->set('database.connections.testing', [
-            'driver' => 'sqlite',
-            'database' => ':memory:',
-            'prefix' => '',
-        ]);
-    }
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -61,7 +44,7 @@ final class RelationManagerHttpTest extends TestCase
             $table->string('name');
         });
 
-        Gate::define('accessFlashboard', static fn (GenericUser $user): bool => true);
+        Gate::define('accessFlashboard', static fn(GenericUser $user): bool => true);
         $this->actingAs(new GenericUser(['id' => 1]));
 
         $registry = $this->app->make(ResourceRegistry::class);
@@ -71,26 +54,43 @@ final class RelationManagerHttpTest extends TestCase
         $this->app->make(PanelRouteRegistrar::class)->register();
     }
 
+    protected function getPackageProviders($app): array
+    {
+        return [FlashboardServiceProvider::class];
+    }
+
+    protected function defineEnvironment($app): void
+    {
+        $app['config']->set('app.key', 'base64:' . base64_encode(random_bytes(32)));
+        $app['config']->set('session.driver', 'array');
+        $app['config']->set('database.default', 'testing');
+        $app['config']->set('database.connections.testing', [
+            'driver' => 'sqlite',
+            'database' => ':memory:',
+            'prefix' => '',
+        ]);
+    }
+
     public function test_sync_with_incomplete_or_stale_snapshot_leaves_membership_unchanged(): void
     {
         $parent = RelationHttpParent::query()->create(['id' => 'sync-probe']);
         $first = RelationHttpChild::query()->create(['parent_id' => $parent->getKey(), 'name' => 'First']);
         $second = RelationHttpChild::query()->create(['parent_id' => $parent->getKey(), 'name' => 'Second']);
-        $base = '/admin/resources/relation_http_parent/'.$parent->getKey().'/_relations/items/sync';
+        $base = '/admin/resources/relation_http_parent/' . $parent->getKey() . '/_relations/items/sync';
 
         $this->patchJson($base, [
             'related' => [$first->getKey()],
             'expected_related' => [$first->getKey()],
         ])->assertUnprocessable()->assertJsonValidationErrors('related');
-        self::assertSame($parent->getKey(), $first->refresh()->parent_id);
-        self::assertSame($parent->getKey(), $second->refresh()->parent_id);
+        $this->assertSame($parent->getKey(), $first->refresh()->parent_id);
+        $this->assertSame($parent->getKey(), $second->refresh()->parent_id);
 
         $this->patchJson($base, [
             'related' => [$first->getKey()],
             'expected_related' => [$second->getKey(), $first->getKey()],
         ])->assertRedirect();
-        self::assertSame($parent->getKey(), $first->refresh()->parent_id);
-        self::assertNull($second->refresh()->parent_id);
+        $this->assertSame($parent->getKey(), $first->refresh()->parent_id);
+        $this->assertNull($second->refresh()->parent_id);
     }
 
     public function test_nested_create_form_uses_server_rules_without_serializing_them(): void
@@ -103,15 +103,15 @@ final class RelationManagerHttpTest extends TestCase
             'relation' => 'items',
         ]);
 
-        $this->get($base.'/create?'.$query)->assertOk()->assertDontSee('server-only-rule-configuration');
-        $this->get($base.'/create?'.$query, ['X-Inertia' => 'true', 'Accept' => 'text/html'])
+        $this->get($base . '/create?' . $query)->assertOk()->assertDontSee('server-only-rule-configuration');
+        $this->get($base . '/create?' . $query, ['X-Inertia' => 'true', 'Accept' => 'text/html'])
             ->assertOk()->assertJsonPath('props.payload.form.rules', []);
-        $this->getJson($base.'/create?'.$query)->assertOk()->assertJsonPath('payload.form.rules', []);
-        $this->postJson($base.'?'.$query, ['name' => 'reserved'])->assertUnprocessable()
+        $this->getJson($base . '/create?' . $query)->assertOk()->assertJsonPath('payload.form.rules', []);
+        $this->postJson($base . '?' . $query, ['name' => 'reserved'])->assertUnprocessable()
             ->assertJsonValidationErrors('name');
-        $this->postJson($base.'?'.$query, ['name' => 'class-denied'])->assertUnprocessable()
+        $this->postJson($base . '?' . $query, ['name' => 'class-denied'])->assertUnprocessable()
             ->assertJsonValidationErrors('name');
-        $this->postJson($base.'?'.$query, ['name' => 'Nested child'])->assertRedirect();
+        $this->postJson($base . '?' . $query, ['name' => 'Nested child'])->assertRedirect();
         $this->assertDatabaseHas('relation_http_children', ['parent_id' => 'nested-validation', 'name' => 'Nested child']);
     }
 
@@ -133,7 +133,7 @@ final class RelationManagerHttpTest extends TestCase
         ]);
         RelationHttpChild::query()->create(['parent_id' => $parent->getKey(), 'name' => 'Undated']);
         $orphan = RelationHttpChild::query()->create(['name' => 'Orphan', 'created_at' => '2026-11-28 12:00:00']);
-        $base = '/admin/resources/relation_http_parent/'.$parent->getKey().'/_relations/history';
+        $base = '/admin/resources/relation_http_parent/' . $parent->getKey() . '/_relations/history';
 
         $this->getJson($base)->assertOk()
             ->assertJsonPath('presentation', 'timeline')
@@ -148,20 +148,20 @@ final class RelationManagerHttpTest extends TestCase
             ->assertJsonPath('pagination.next_page', 2)
             ->assertDontSee('hidden-timeline-marker')
             ->assertDontSee('Excluded');
-        $this->getJson($base.'?page=2')->assertOk()
+        $this->getJson($base . '?page=2')->assertOk()
             ->assertJsonCount(1, 'records')->assertJsonPath('records.0.key', $older->getKey())
             ->assertJsonPath('pagination.has_more', false);
         $this->getJson(str_replace('/history', '/hidden_history', $base))->assertOk()
             ->assertJsonPath('records.0.description', null)->assertDontSee('hidden-timeline-marker');
         $this->getJson(str_replace('/history', '/hidden_date', $base))->assertOk()
             ->assertJsonCount(0, 'records');
-        $this->getJson($base.'/options')->assertForbidden();
-        $this->postJson($base.'/attach', ['related' => $orphan->getKey()])->assertForbidden();
-        $this->deleteJson($base.'/detach', ['related' => [$second->getKey()]])->assertForbidden();
-        $this->patchJson($base.'/replace', ['related' => $orphan->getKey()])->assertForbidden();
-        $this->patchJson($base.'/sync', ['related' => []])->assertForbidden();
-        self::assertSame($parent->getKey(), $second->refresh()->parent_id);
-        self::assertNull($orphan->refresh()->parent_id);
+        $this->getJson($base . '/options')->assertForbidden();
+        $this->postJson($base . '/attach', ['related' => $orphan->getKey()])->assertForbidden();
+        $this->deleteJson($base . '/detach', ['related' => [$second->getKey()]])->assertForbidden();
+        $this->patchJson($base . '/replace', ['related' => $orphan->getKey()])->assertForbidden();
+        $this->patchJson($base . '/sync', ['related' => []])->assertForbidden();
+        $this->assertSame($parent->getKey(), $second->refresh()->parent_id);
+        $this->assertNull($orphan->refresh()->parent_id);
     }
 
     public function test_nested_routes_resolve_relation_key_for_uuid_and_numeric_parent_keys(): void
@@ -169,44 +169,44 @@ final class RelationManagerHttpTest extends TestCase
         foreach (['f7f1499b-e13d-4226-8689-4746aaea2461', '42'] as $parentKey) {
             RelationHttpParent::query()->create(['id' => $parentKey]);
             $attached = RelationHttpChild::query()->create(['parent_id' => $parentKey, 'name' => 'Attached']);
-            $orphan = RelationHttpChild::query()->create(['name' => 'Orphan '.$parentKey]);
-            $base = '/admin/resources/relation_http_parent/'.$parentKey.'/_relations';
+            $orphan = RelationHttpChild::query()->create(['name' => 'Orphan ' . $parentKey]);
+            $base = '/admin/resources/relation_http_parent/' . $parentKey . '/_relations';
 
-            $this->getJson($base.'/items')->assertOk()
+            $this->getJson($base . '/items')->assertOk()
                 ->assertJsonPath('key', 'items')
                 ->assertJsonPath('records.0.title', 'Attached');
-            $this->getJson($base.'/items/options?search='.urlencode($orphan->name))->assertOk()
+            $this->getJson($base . '/items/options?search=' . urlencode($orphan->name))->assertOk()
                 ->assertJsonPath('items.0.value', $orphan->getKey());
-            $this->getJson($base.'/missing')->assertNotFound();
+            $this->getJson($base . '/missing')->assertNotFound();
 
-            $this->post($base.'/items/attach', ['related' => $orphan->getKey()])->assertRedirect();
-            self::assertSame($parentKey, $orphan->refresh()->parent_id);
-            $this->delete($base.'/items/detach', ['related' => [$attached->getKey()]])->assertRedirect();
-            self::assertNull($attached->refresh()->parent_id);
-            $this->patch($base.'/items/sync', ['related' => [$attached->getKey()]])->assertRedirect();
-            self::assertSame($parentKey, $attached->refresh()->parent_id);
-            self::assertNull($orphan->refresh()->parent_id);
+            $this->post($base . '/items/attach', ['related' => $orphan->getKey()])->assertRedirect();
+            $this->assertSame($parentKey, $orphan->refresh()->parent_id);
+            $this->delete($base . '/items/detach', ['related' => [$attached->getKey()]])->assertRedirect();
+            $this->assertNull($attached->refresh()->parent_id);
+            $this->patch($base . '/items/sync', ['related' => [$attached->getKey()]])->assertRedirect();
+            $this->assertSame($parentKey, $attached->refresh()->parent_id);
+            $this->assertNull($orphan->refresh()->parent_id);
 
             $profile = RelationHttpProfile::query()->create(['parent_id' => $parentKey, 'name' => 'Current']);
             $replacement = RelationHttpProfile::query()->create(['name' => 'Replacement']);
-            $this->patch($base.'/profile/replace', ['related' => $replacement->getKey()])->assertRedirect();
-            self::assertNull($profile->refresh()->parent_id);
-            self::assertSame($parentKey, $replacement->refresh()->parent_id);
+            $this->patch($base . '/profile/replace', ['related' => $replacement->getKey()])->assertRedirect();
+            $this->assertNull($profile->refresh()->parent_id);
+            $this->assertSame($parentKey, $replacement->refresh()->parent_id);
         }
     }
 }
 
 final class RelationHttpParent extends Model
 {
+    public $incrementing = false;
+
+    public $timestamps = false;
+
     protected $table = 'relation_http_parents';
 
     protected $keyType = 'string';
 
     protected $guarded = [];
-
-    public $incrementing = false;
-
-    public $timestamps = false;
 
     public function items(): HasManyRelation
     {
@@ -225,23 +225,23 @@ final class RelationHttpParent extends Model
  */
 final class RelationHttpChild extends Model
 {
+    public $timestamps = false;
+
     protected $table = 'relation_http_children';
 
     protected $guarded = [];
 
     protected $hidden = ['private_description', 'private_date'];
-
-    public $timestamps = false;
 }
 
 /** @property string|null $parent_id */
 final class RelationHttpProfile extends Model
 {
+    public $timestamps = false;
+
     protected $table = 'relation_http_profiles';
 
     protected $guarded = [];
-
-    public $timestamps = false;
 }
 
 final class RelationHttpParentResource extends Resource
@@ -267,7 +267,7 @@ final class RelationHttpParentResource extends Resource
                 ->readOnly(false)
                 ->attachable()
                 ->syncable()
-                ->modifyRecordsQueryUsing(static fn ($query) => $query->where('name', '!=', 'Excluded')),
+                ->modifyRecordsQueryUsing(static fn($query) => $query->where('name', '!=', 'Excluded')),
             Timeline::make('hidden_history', 'Hidden description', 'items')
                 ->resource(RelationHttpChildResource::class)
                 ->descriptionAttribute('private_description'),

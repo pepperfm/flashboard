@@ -33,7 +33,7 @@ final class MakeProviderCommand extends \Illuminate\Console\Command
         );
         $targetDirectory = app_path('Providers/Flashboard');
         $targetPath = $targetDirectory . '/' . $className . '.php';
-        $providerClass = 'App\\Providers\\Flashboard\\' . $className;
+        $providerClass = 'App\Providers\Flashboard\\' . $className;
         $providersPath = base_path('bootstrap/providers.php');
 
         if ($files->exists($targetPath) && !$this->option('force')) {
@@ -45,7 +45,7 @@ final class MakeProviderCommand extends \Illuminate\Console\Command
         $files->ensureDirectoryExists($targetDirectory);
         $files->put($targetPath, str_replace(
             ['{{ namespace }}', '{{ class }}', '{{ path }}'],
-            ['App\\Providers\\Flashboard', $className, trim($panelPath, '/')],
+            ['App\Providers\Flashboard', $className, trim($panelPath, '/')],
             $files->get(dirname(__DIR__, 4) . '/stubs/panel-provider.stub'),
         ));
 

@@ -70,7 +70,7 @@ final class TypedSchemaNormalizationTest extends TestCase
         ];
 
         foreach ($nodes as [$node, $label]) {
-            self::assertSame($label, $node->toArray()['label']);
+            $this->assertSame($label, $node->toArray()['label']);
         }
     }
 
@@ -98,9 +98,9 @@ final class TypedSchemaNormalizationTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(['id', 'status'], array_column($payload->columns(), 'key'));
-        self::assertSame(['status'], $payload->searchableColumns());
-        self::assertSame(['id'], $payload->sortableColumns());
+        $this->assertSame(['id', 'status'], array_column($payload->columns(), 'key'));
+        $this->assertSame(['status'], $payload->searchableColumns());
+        $this->assertSame(['id'], $payload->sortableColumns());
     }
 
     public function test_date_columns_are_exposed_in_table_payload(): void
@@ -113,7 +113,7 @@ final class TypedSchemaNormalizationTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'key' => 'created_at',
                 'label' => 'Created',
@@ -121,7 +121,7 @@ final class TypedSchemaNormalizationTest extends TestCase
                 'sortable' => true,
             ],
         ], $payload->columns());
-        self::assertSame(['created_at'], $payload->sortableColumns());
+        $this->assertSame(['created_at'], $payload->sortableColumns());
     }
 
     public function test_date_columns_can_expose_a_php_date_format(): void
@@ -134,7 +134,7 @@ final class TypedSchemaNormalizationTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'key' => 'created_at',
                 'label' => 'Created',
@@ -164,26 +164,26 @@ final class TypedSchemaNormalizationTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertCount(1, $payload->sections());
-        self::assertSame('main', $payload->sections()[0]['key']);
-        self::assertCount(6, $payload->fields());
-        self::assertSame('email', $payload->fields()[0]['key']);
-        self::assertSame('email', $payload->fields()[0]['input_type']);
-        self::assertSame(FieldRenderer::Input->value, $payload->fields()[0]['renderer']);
-        self::assertSame(FieldRenderer::Textarea->value, $payload->fields()[1]['renderer']);
-        self::assertSame('number', $payload->fields()[2]['input_type']);
-        self::assertSame(FieldRenderer::Input->value, $payload->fields()[2]['renderer']);
-        self::assertSame(FieldRenderer::Select->value, $payload->fields()[3]['renderer']);
-        self::assertSame(FieldRenderer::Checkbox->value, $payload->fields()[4]['renderer']);
-        self::assertSame(FieldRenderer::Switch->value, $payload->fields()[5]['renderer']);
-        self::assertSame(FieldRenderer::Input->value, $payload->sections()[0]['schema'][0]['renderer']);
-        self::assertSame(FieldRenderer::Textarea->value, $payload->sections()[0]['schema'][1]['renderer']);
-        self::assertSame(FieldRenderer::Input->value, $payload->sections()[0]['schema'][2]['renderer']);
-        self::assertSame(FieldRenderer::Select->value, $payload->sections()[0]['schema'][3]['renderer']);
-        self::assertSame(FieldRenderer::Checkbox->value, $payload->sections()[0]['schema'][4]['renderer']);
-        self::assertSame(FieldRenderer::Switch->value, $payload->sections()[0]['schema'][5]['renderer']);
-        self::assertSame([], $payload->rules());
-        self::assertSame([], $payload->toArray()['rules']);
+        $this->assertCount(1, $payload->sections());
+        $this->assertSame('main', $payload->sections()[0]['key']);
+        $this->assertCount(6, $payload->fields());
+        $this->assertSame('email', $payload->fields()[0]['key']);
+        $this->assertSame('email', $payload->fields()[0]['input_type']);
+        $this->assertSame(FieldRenderer::Input->value, $payload->fields()[0]['renderer']);
+        $this->assertSame(FieldRenderer::Textarea->value, $payload->fields()[1]['renderer']);
+        $this->assertSame('number', $payload->fields()[2]['input_type']);
+        $this->assertSame(FieldRenderer::Input->value, $payload->fields()[2]['renderer']);
+        $this->assertSame(FieldRenderer::Select->value, $payload->fields()[3]['renderer']);
+        $this->assertSame(FieldRenderer::Checkbox->value, $payload->fields()[4]['renderer']);
+        $this->assertSame(FieldRenderer::Switch->value, $payload->fields()[5]['renderer']);
+        $this->assertSame(FieldRenderer::Input->value, $payload->sections()[0]['schema'][0]['renderer']);
+        $this->assertSame(FieldRenderer::Textarea->value, $payload->sections()[0]['schema'][1]['renderer']);
+        $this->assertSame(FieldRenderer::Input->value, $payload->sections()[0]['schema'][2]['renderer']);
+        $this->assertSame(FieldRenderer::Select->value, $payload->sections()[0]['schema'][3]['renderer']);
+        $this->assertSame(FieldRenderer::Checkbox->value, $payload->sections()[0]['schema'][4]['renderer']);
+        $this->assertSame(FieldRenderer::Switch->value, $payload->sections()[0]['schema'][5]['renderer']);
+        $this->assertSame([], $payload->rules());
+        $this->assertSame([], $payload->toArray()['rules']);
     }
 
     public function test_detail_builder_flattens_section_entries_into_runtime_payload(): void
@@ -198,16 +198,15 @@ final class TypedSchemaNormalizationTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertCount(1, $payload->sections());
-        self::assertSame('summary', $payload->sections()[0]['key']);
-        self::assertCount(1, $payload->entries());
-        self::assertSame('status', $payload->entries()[0]['key']);
+        $this->assertCount(1, $payload->sections());
+        $this->assertSame('summary', $payload->sections()[0]['key']);
+        $this->assertCount(1, $payload->entries());
+        $this->assertSame('status', $payload->entries()[0]['key']);
     }
 
     public function test_detail_payload_assembler_reads_infolist_surface(): void
     {
-        $resourceClass = get_class(new class extends Resource
-        {
+        $resourceClass = get_class(new class extends Resource {
             public static function model(): string
             {
                 return \Illuminate\Database\Eloquent\Model::class;
@@ -233,8 +232,8 @@ final class TypedSchemaNormalizationTest extends TestCase
 
         $payload = (new DetailPayloadAssembler())->assemble($resourceClass)->toArray();
 
-        self::assertCount(1, $payload['entries']);
-        self::assertSame('status', $payload['entries'][0]['key']);
+        $this->assertCount(1, $payload['entries']);
+        $this->assertSame('status', $payload['entries'][0]['key']);
     }
 
     public function test_legacy_array_definitions_remain_normalized_for_runtime_consumers(): void
@@ -248,9 +247,9 @@ final class TypedSchemaNormalizationTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(['id', 'status'], array_column($payload->columns(), 'key'));
-        self::assertSame(['status'], $payload->searchableColumns());
-        self::assertSame(['id'], $payload->sortableColumns());
+        $this->assertSame(['id', 'status'], array_column($payload->columns(), 'key'));
+        $this->assertSame(['status'], $payload->searchableColumns());
+        $this->assertSame(['id'], $payload->sortableColumns());
     }
 
     public function test_legacy_array_form_fields_receive_same_renderer_contract_as_typed_fields(): void
@@ -279,11 +278,11 @@ final class TypedSchemaNormalizationTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(
+        $this->assertSame(
             array_column($typedPayload->fields(), 'renderer', 'key'),
             array_column($arrayPayload->fields(), 'renderer', 'key'),
         );
-        self::assertSame(
+        $this->assertSame(
             array_column($typedPayload->sections()[0]['schema'], 'renderer', 'key'),
             array_column($arrayPayload->sections()[0]['schema'], 'renderer', 'key'),
         );
@@ -302,7 +301,7 @@ final class TypedSchemaNormalizationTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(
+        $this->assertSame(
             [
                 'published_on' => FieldRenderer::Date->value,
                 'receipt' => FieldRenderer::FileUpload->value,
@@ -311,7 +310,7 @@ final class TypedSchemaNormalizationTest extends TestCase
             ],
             array_column($payload->fields(), 'renderer', 'key'),
         );
-        self::assertSame('json', $payload->fields()[2]['content_format']);
-        self::assertSame('password', $payload->fields()[3]['input_type']);
+        $this->assertSame('json', $payload->fields()[2]['content_format']);
+        $this->assertSame('password', $payload->fields()[3]['input_type']);
     }
 }

@@ -18,6 +18,6 @@ final class ScreenPayloadSchemaTest extends TestCase
             ],
         ]);
 
-        self::assertSame(SchemaVersion::V1->value, $payload->toArray()['schema_version']);
+        $this->assertSame(SchemaVersion::V1->value, $payload->toArray()['schema_version']);
     }
 }

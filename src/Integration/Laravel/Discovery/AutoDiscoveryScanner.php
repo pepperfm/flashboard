@@ -8,7 +8,6 @@ use Illuminate\Container\Attributes\Singleton;
 use Pepperfm\Flashboard\Contracts\Pages\PageDefinitionContract;
 use Pepperfm\Flashboard\Contracts\Resources\Resource;
 use Pepperfm\Flashboard\Core\Panel\DiscoveryTarget;
-use ReflectionClass;
 
 #[Singleton]
 final readonly class AutoDiscoveryScanner
@@ -22,7 +21,7 @@ final readonly class AutoDiscoveryScanner
      * @param list<DiscoveryTarget> $targets
      * @param list<string> $excluded
      *
-     * @return array{resources: list<class-string<Resource>>, pages: list<class-string<PageDefinitionContract>>}
+     * @return array{resources: list<class-string<resource>>, pages: list<class-string<PageDefinitionContract>>}
      */
     public function scan(array $targets, array $excluded = []): array
     {
@@ -61,14 +60,14 @@ final readonly class AutoDiscoveryScanner
 
                 if ($target->discoversResources() && str_ends_with($basename, Resource::DEFAULT_SUFFIX)) {
                     if ($this->isConcreteSubtype($fqcn, Resource::class)) {
-                        /** @var class-string<Resource> $fqcn */
+                        /* @var class-string<resource> $fqcn */
                         $resources[] = $fqcn;
                     }
                 }
 
                 if ($target->discoversPages() && str_ends_with($basename, 'Page')) {
                     if ($this->isConcreteSubtype($fqcn, PageDefinitionContract::class)) {
-                        /** @var class-string<PageDefinitionContract> $fqcn */
+                        /* @var class-string<PageDefinitionContract> $fqcn */
                         $pages[] = $fqcn;
                     }
                 }
@@ -104,7 +103,7 @@ final readonly class AutoDiscoveryScanner
                 return false;
             }
 
-            $reflection = new ReflectionClass($fqcn);
+            $reflection = new \ReflectionClass($fqcn);
             if ($reflection->isAbstract()) {
                 return false;
             }

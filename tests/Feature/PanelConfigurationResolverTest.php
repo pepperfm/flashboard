@@ -32,21 +32,21 @@ final class PanelConfigurationResolverTest extends TestCase
         $resolved = $resolver->resolve();
         $providers = $resolver->providers();
 
-        self::assertCount(1, $providers);
+        $this->assertCount(1, $providers);
 
         /** @var FlashboardPanelProvider $provider */
         $provider = $providers[0];
 
-        self::assertSame('panel', $resolved['path']);
-        self::assertSame('panel.', $resolved['route_name_prefix']);
-        self::assertSame(
-            ['Pepperfm\\Flashboard\\Tests\\Fixtures\\Flashboard\\UsersResource'],
+        $this->assertSame('panel', $resolved['path']);
+        $this->assertSame('panel.', $resolved['route_name_prefix']);
+        $this->assertSame(
+            ['Pepperfm\Flashboard\Tests\Fixtures\Flashboard\UsersResource'],
             $provider->resources(),
         );
-        self::assertSame(
+        $this->assertSame(
             [
                 \Pepperfm\Flashboard\Core\Pages\DashboardPage::class,
-                'Pepperfm\\Flashboard\\Tests\\Fixtures\\Flashboard\\ReviewQueuePage',
+                'Pepperfm\Flashboard\Tests\Fixtures\Flashboard\ReviewQueuePage',
             ],
             $provider->pages(),
         );
@@ -59,6 +59,6 @@ final class PanelConfigurationResolverTest extends TestCase
         $provider = new BootAwarePanelProvider(new \Illuminate\Foundation\Application(__DIR__ . '/../../..'));
         $provider->boot();
 
-        self::assertTrue(BootAwarePanelProvider::$booted);
+        $this->assertTrue(BootAwarePanelProvider::$booted);
     }
 }

@@ -9,7 +9,7 @@ use Pepperfm\Flashboard\Contracts\Resources\Resource;
 interface ResourcePolicyGateContract
 {
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function allows(
         string $resourceClass,
@@ -19,12 +19,12 @@ interface ResourcePolicyGateContract
     ): bool;
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canViewAny(string $resourceClass, ?\Illuminate\Contracts\Auth\Authenticatable $user): bool;
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canView(
         string $resourceClass,
@@ -33,12 +33,12 @@ interface ResourcePolicyGateContract
     ): bool;
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canCreate(string $resourceClass, ?\Illuminate\Contracts\Auth\Authenticatable $user): bool;
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canUpdate(
         string $resourceClass,
@@ -47,7 +47,7 @@ interface ResourcePolicyGateContract
     ): bool;
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canDelete(
         string $resourceClass,

@@ -29,7 +29,7 @@ final readonly class ResourceListRows
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param iterable<mixed> $records
      * @param list<array<string, mixed>> $columns
      * @param array<string, \Illuminate\Database\Query\Builder> $relatedColumns
@@ -48,7 +48,7 @@ final readonly class ResourceListRows
 
         $recordActions = array_filter(
             $this->resourceSurfaceResolver->actions($resourceClass),
-            static fn ($action): bool => $action instanceof ContextualActionContract
+            static fn($action): bool => $action instanceof ContextualActionContract
                 && $action->actionScope() === ActionScope::Record,
         );
         $rows = [];
@@ -117,7 +117,7 @@ final readonly class ResourceListRows
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return list<array<string, mixed>>
      */
@@ -154,7 +154,7 @@ final readonly class ResourceListRows
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param list<array<string, mixed>> $actions
      *
      * @return list<array<string, mixed>>
@@ -193,7 +193,7 @@ final readonly class ResourceListRows
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, mixed> $action
      *
      * @return array<string, mixed>|null
@@ -218,7 +218,7 @@ final readonly class ResourceListRows
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, mixed> $action
      *
      * @return array<string, mixed>|null
@@ -243,7 +243,7 @@ final readonly class ResourceListRows
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, mixed> $action
      *
      * @return array<string, mixed>|null
@@ -309,7 +309,7 @@ final readonly class ResourceListRows
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function resourceRoute(string $resourceClass, string $route, mixed $recordKey): string
     {

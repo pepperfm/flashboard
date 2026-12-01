@@ -26,6 +26,11 @@ final readonly class ActionController
     ) {
     }
 
+    public function __invoke(\Illuminate\Http\Request $request): \Symfony\Component\HttpFoundation\Response
+    {
+        return $this->execute($request);
+    }
+
     public function prepare(\Illuminate\Http\Request $request): \Symfony\Component\HttpFoundation\Response
     {
         [$action, $context] = $this->resolve($request);
@@ -37,11 +42,6 @@ final readonly class ActionController
 
         return response()->json(new ActionForm($form)->payload())
             ->header('Cache-Control', 'private, no-store');
-    }
-
-    public function __invoke(\Illuminate\Http\Request $request): \Symfony\Component\HttpFoundation\Response
-    {
-        return $this->execute($request);
     }
 
     public function execute(\Illuminate\Http\Request $request): \Symfony\Component\HttpFoundation\Response
@@ -78,7 +78,7 @@ final readonly class ActionController
         $arguments = $explicitScope || $hasForm ? $context : Arr::only($context, ['record', 'payload']);
         try {
             $result = $this->actionExecutor->execute($resolvedAction, $arguments)->toArray();
-        } catch (\Illuminate\Validation\ValidationException|\Illuminate\Auth\Access\AuthorizationException|\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e) {
+        } catch (\Illuminate\Auth\Access\AuthorizationException|\Illuminate\Validation\ValidationException|\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e) {
             throw $e;
         } catch (\Throwable) {
             logger()->error('Flashboard action execution failed.');

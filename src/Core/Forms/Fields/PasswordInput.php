@@ -7,7 +7,9 @@ namespace Pepperfm\Flashboard\Core\Forms\Fields;
 class PasswordInput extends TextInput
 {
     public const string ATTRIBUTE_CONFIRMED = 'confirmed';
+
     public const string ATTRIBUTE_MAX_LENGTH = 'max_length';
+
     public const string ATTRIBUTE_MIN_LENGTH = 'min_length';
 
     public static function make(string $key, ?string $label = null): static

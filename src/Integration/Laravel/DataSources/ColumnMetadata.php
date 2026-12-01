@@ -43,7 +43,7 @@ final class ColumnMetadata
     {
         $base = $query->getQuery();
         $tables = [];
-        foreach ([$base->from, ...array_map(static fn ($join) => $join->table, $base->joins ?? [])] as $source) {
+        foreach ([$base->from, ...array_map(static fn($join) => $join->table, $base->joins ?? [])] as $source) {
             if (!is_string($source) || preg_match('/^([a-zA-Z_][\w.]*)\s*(?:(?:as\s+)?([a-zA-Z_]\w*))?$/iD', $source, $matches) !== 1) {
                 continue;
             }
@@ -69,8 +69,7 @@ final class ColumnMetadata
             $qualifier = str($column)->beforeLast('.')->value();
             $table = $tables[$qualifier] ?? null;
             if ($table === null) {
-                $matches = array_filter($tables, static fn (string $name, string $key): bool =>
-                    $name === $key && str($key)->afterLast('.')->value() === $qualifier, ARRAY_FILTER_USE_BOTH);
+                $matches = array_filter($tables, static fn(string $name, string $key): bool => $name === $key && str($key)->afterLast('.')->value() === $qualifier, ARRAY_FILTER_USE_BOTH);
                 $table = count($matches) === 1 ? reset($matches) : null;
             }
         } else {
@@ -81,7 +80,7 @@ final class ColumnMetadata
             // Unqualified names must resolve unambiguously across the joined tables.
             $matches = array_values(array_filter(
                 $tables,
-                fn (string $table): bool => array_key_exists($name, $this->types($connection, $table)),
+                fn(string $table): bool => array_key_exists($name, $this->types($connection, $table)),
             ));
             $table = count($matches) === 1 ? $matches[0] : null;
         }

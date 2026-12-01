@@ -35,7 +35,7 @@ final class PanelRegistry
     public function panels(): array
     {
         return array_values(array_map(
-            static fn (PanelProviderContract $provider): PanelDefinitionContract => $provider->panel(),
+            static fn(PanelProviderContract $provider): PanelDefinitionContract => $provider->panel(),
             $this->providers(),
         ));
     }

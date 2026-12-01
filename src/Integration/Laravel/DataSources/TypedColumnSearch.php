@@ -37,13 +37,13 @@ final class TypedColumnSearch
 
                     continue;
                 }
-                if ($type !== null && ! in_array($type, ['text', 'varchar', 'bpchar', 'char', 'citext', 'name'], true)) {
+                if ($type !== null && !in_array($type, ['text', 'varchar', 'bpchar', 'char', 'citext', 'name'], true)) {
                     // PostgreSQL does not define LIKE on arbitrary native column types.
                     continue;
                 }
                 $wrapped = $builder->getQuery()->getGrammar()->wrap($column);
                 $escaped = strtr($value, ['!' => '!!', '%' => '!%', '_' => '!_']);
-                $builder->whereRaw("$wrapped like ? escape '!'", ['%'.$escaped.'%'], $count++ === 0 ? 'and' : 'or');
+                $builder->whereRaw("$wrapped like ? escape '!'", ['%' . $escaped . '%'], $count++ === 0 ? 'and' : 'or');
             }
             if ($count === 0) {
                 $builder->whereRaw('1 = 0');

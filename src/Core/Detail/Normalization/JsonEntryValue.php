@@ -7,9 +7,13 @@ namespace Pepperfm\Flashboard\Core\Detail\Normalization;
 final class JsonEntryValue
 {
     public const int MAX_INPUT_BYTES = 65536;
+
     public const int MAX_OUTPUT_BYTES = 32768;
+
     public const int MAX_DEPTH = 8;
+
     public const int MAX_ITEMS = 200;
+
     public const int MAX_STRING_BYTES = 2048;
 
     private int $remaining = self::MAX_ITEMS;
@@ -79,7 +83,7 @@ final class JsonEntryValue
                 break;
             }
             if (is_string($key) && strlen($key) > self::MAX_STRING_BYTES) {
-                --$this->remaining;
+                $this->remaining--;
                 $this->truncated = true;
                 continue;
             }

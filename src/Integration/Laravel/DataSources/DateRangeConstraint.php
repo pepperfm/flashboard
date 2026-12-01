@@ -38,7 +38,7 @@ final class DateRangeConstraint
     ): void {
         $model = $query->getModel();
         $table = $model->getTable();
-        $name = str_starts_with($column, $table.'.') ? substr($column, strlen($table) + 1) : $column;
+        $name = str_starts_with($column, $table . '.') ? substr($column, strlen($table) + 1) : $column;
 
         if (!preg_match('/^[a-zA-Z_]\w*$/D', $name)) {
             throw new \InvalidArgumentException('Date range requires a resource model column.');

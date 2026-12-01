@@ -20,7 +20,7 @@ final class GetResourceSpecTool extends HarnessTool
 
     public function handle(\Laravel\Mcp\Request $request): \Laravel\Mcp\Response
     {
-        return $this->respond(static fn (): array => [
+        return $this->respond(static fn(): array => [
             'specification' => app(\Pepperfm\Flashboard\Ai\ResourceChangeManager::class)
                 ->specification((string) $request->get('resource', '')),
         ]);

@@ -8,9 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 
 final class AiHarnessCustomer extends Model
 {
-    protected $table = 'ai_harness_customers';
-
     public $timestamps = false;
+
+    protected $table = 'ai_harness_customers';
 
     protected $guarded = [];
 }

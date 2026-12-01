@@ -19,7 +19,7 @@ final readonly class BelongsToManyRelationMetadataResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, mixed> $field
      */
     public function resolve(string $resourceClass, array $field): BelongsToManyRelationMetadata
@@ -61,7 +61,7 @@ final readonly class BelongsToManyRelationMetadataResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function newResourceModel(string $resourceClass): Model
     {
@@ -125,7 +125,7 @@ final readonly class BelongsToManyRelationMetadataResolver
      * @param array<string, mixed> $field
      * @param class-string<Model> $relatedModel
      *
-     * @return class-string<Resource>|null
+     * @return class-string<resource>|null
      */
     private function relatedResource(array $field, string $relatedModel): ?string
     {
@@ -139,7 +139,7 @@ final readonly class BelongsToManyRelationMetadataResolver
                 ));
             }
 
-            /** @var class-string<Resource> $explicitResource */
+            /** @var class-string<resource> $explicitResource */
             return $explicitResource;
         }
         if ($this->resourceRegistry === null) {

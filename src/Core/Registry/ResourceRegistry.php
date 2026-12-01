@@ -11,12 +11,12 @@ use Pepperfm\Flashboard\Contracts\Resources\Resource;
 final class ResourceRegistry
 {
     /**
-     * @var array<class-string<Resource>, class-string<Resource>>
+     * @var array<class-string<resource>, class-string<resource>>
      */
     private array $resources = [];
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function register(string $resourceClass): void
     {
@@ -28,7 +28,7 @@ final class ResourceRegistry
     }
 
     /**
-     * @param list<class-string<Resource>> $resourceClasses
+     * @param list<class-string<resource>> $resourceClasses
      */
     public function registerMany(array $resourceClasses): void
     {
@@ -38,7 +38,7 @@ final class ResourceRegistry
     }
 
     /**
-     * @return list<class-string<Resource>>
+     * @return list<class-string<resource>>
      */
     public function all(): array
     {
@@ -46,7 +46,7 @@ final class ResourceRegistry
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function has(string $resourceClass): bool
     {
@@ -54,7 +54,7 @@ final class ResourceRegistry
     }
 
     /**
-     * @return class-string<Resource>|null
+     * @return class-string<resource>|null
      */
     public function forKey(string $key): ?string
     {
@@ -66,7 +66,7 @@ final class ResourceRegistry
     /**
      * @param class-string<\Illuminate\Database\Eloquent\Model> $modelClass
      *
-     * @return class-string<Resource>|null
+     * @return class-string<resource>|null
      */
     public function forModel(string $modelClass): ?string
     {
@@ -78,7 +78,7 @@ final class ResourceRegistry
     /**
      * @param class-string<\Illuminate\Database\Eloquent\Model> $modelClass
      *
-     * @return list<class-string<Resource>>
+     * @return list<class-string<resource>>
      */
     public function resourcesForModel(string $modelClass): array
     {

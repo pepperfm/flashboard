@@ -16,7 +16,7 @@ final readonly class ResourceActionPayloadAssembler
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return array<string, mixed>
      */

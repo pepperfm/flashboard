@@ -24,7 +24,7 @@ abstract class TestCase extends BaseTestCase
         Facade::clearResolvedInstances();
         $this->app = new TestApplication();
         \Illuminate\Container\Container::setInstance($this->app);
-        /** @phpstan-ignore-next-line */
+        /* @phpstan-ignore-next-line */
         Facade::setFacadeApplication($this->app);
 
         $config = new Repository([

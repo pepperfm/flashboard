@@ -17,7 +17,7 @@ abstract class HarnessTool extends Tool
     {
         return [
             'resource' => $schema->string()->description('Simple resource name, e.g. Orders. Generated under app/Flashboard/Ai.')->required(),
-            'model' => $schema->string()->description('Fully qualified Eloquent model under App\\Models.')->required(),
+            'model' => $schema->string()->description('Fully qualified Eloquent model under App\Models.')->required(),
             'fields' => $schema->array()->items($schema->object([
                 'name' => $schema->string()->description('Existing DB column.')->required(),
                 'type' => $schema->string()->description('text, textarea, number, date, select, checkbox, toggle or enum; defaults to text.'),

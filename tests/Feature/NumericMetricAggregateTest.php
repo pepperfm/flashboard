@@ -60,19 +60,19 @@ final class NumericMetricAggregateTest extends TestCase
             $aggregate = new NumericMetricAggregate();
             $sum = $aggregate->resolve($query, 'sum', 'amount')['value'];
             $avg = $aggregate->resolve($query, 'avg', 'amount')['value'];
-            self::assertIsString($sum);
-            self::assertIsString($avg);
-            self::assertSame(20.5, (float) $sum);
-            self::assertSame(10.25, (float) $avg);
-            self::assertSame(['flashboard_numeric_join.id'], $query->getQuery()->columns);
+            $this->assertIsString($sum);
+            $this->assertIsString($avg);
+            $this->assertSame(20.5, (float) $sum);
+            $this->assertSame(10.25, (float) $avg);
+            $this->assertSame(['flashboard_numeric_join.id'], $query->getQuery()->columns);
 
             foreach ([NumericMetricProbe::query()->where('tenant', 99), NumericMetricProbe::query()->whereKey(3)] as $empty) {
-                self::assertSame(['value' => '0'], $aggregate->resolve($empty, 'sum', 'amount'));
-                self::assertSame(['value' => null], $aggregate->resolve($empty, 'avg', 'amount'));
+                $this->assertSame(['value' => '0'], $aggregate->resolve($empty, 'sum', 'amount'));
+                $this->assertSame(['value' => null], $aggregate->resolve($empty, 'avg', 'amount'));
             }
 
             if ($connection['driver'] === 'pgsql') {
-                self::assertSame(['value' => '9007199254740993.1250'], $aggregate->resolve(
+                $this->assertSame(['value' => '9007199254740993.1250'], $aggregate->resolve(
                     NumericMetricProbe::query()->where('tenant', 3), 'sum', 'amount',
                 ));
             }
@@ -82,15 +82,15 @@ final class NumericMetricAggregateTest extends TestCase
             $grouped = NumericMetricProbe::query();
             $grouped->groupBy('tenant');
             foreach ([
-                fn () => $aggregate->resolve($limited, 'sum', 'amount'),
-                fn () => $aggregate->resolve($grouped, 'avg', 'amount'),
-                fn () => $aggregate->resolve(NumericMetricProbe::query(), 'sum', 'label'),
+                fn() => $aggregate->resolve($limited, 'sum', 'amount'),
+                fn() => $aggregate->resolve($grouped, 'avg', 'amount'),
+                fn() => $aggregate->resolve(NumericMetricProbe::query(), 'sum', 'label'),
             ] as $invalid) {
                 try {
                     $invalid();
-                    self::fail('Unsupported numeric metric accepted.');
+                    $this->fail('Unsupported numeric metric accepted.');
                 } catch (\InvalidArgumentException $exception) {
-                    self::assertNotSame('', $exception->getMessage());
+                    $this->assertNotSame('', $exception->getMessage());
                 }
             }
         } finally {

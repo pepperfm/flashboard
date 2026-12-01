@@ -48,7 +48,7 @@ final readonly class ActionForm
         $data = array_replace($this->defaults($fields), $input);
         $errors = [];
         foreach ($input as $key => $value) {
-            if (! array_key_exists($key, $fields) || (! is_scalar($value) && $value !== null)) {
+            if (!array_key_exists($key, $fields) || (!is_scalar($value) && $value !== null)) {
                 $errors[$key] = 'Invalid action parameter.';
             }
         }
@@ -63,7 +63,7 @@ final readonly class ActionForm
             if (Arr::get($field, 'renderer') === 'select') {
                 $options = (array) Arr::get($field, 'options', []);
                 $values = array_is_list($options)
-                    ? array_map(static fn (array $option): mixed => Arr::get($option, 'value'), $options)
+                    ? array_map(static fn(array $option): mixed => Arr::get($option, 'value'), $options)
                     : array_map('strval', array_keys($options));
                 $fieldRules[] = Rule::in($values);
             }
@@ -109,7 +109,7 @@ final readonly class ActionForm
             ) {
                 throw new \InvalidArgumentException('Unsupported action form field.');
             }
-            if (! Arr::get($field, 'visible', true) || Arr::get($field, 'disabled', false)) {
+            if (!Arr::get($field, 'visible', true) || Arr::get($field, 'disabled', false)) {
                 continue;
             }
 
@@ -119,7 +119,7 @@ final readonly class ActionForm
                 $options = (array) Arr::get($publicField, 'options', []);
                 if ($options !== [] && array_is_list($options)) {
                     foreach ($options as $option) {
-                        if (! is_array($option) || ! is_scalar(Arr::get($option, 'value'))) {
+                        if (!is_array($option) || !is_scalar(Arr::get($option, 'value'))) {
                             throw new \InvalidArgumentException('Action select options must declare scalar values.');
                         }
                     }
@@ -133,8 +133,9 @@ final readonly class ActionForm
     }
 
     /**
-     * @param  list<array<string, mixed>>  $nodes
-     * @param  array<string, array<string, mixed>>  $fields
+     * @param list<array<string, mixed>> $nodes
+     * @param array<string, array<string, mixed>> $fields
+     *
      * @return list<array<string, mixed>>
      */
     private function publicSchema(array $nodes, array $fields): array
@@ -175,7 +176,7 @@ final readonly class ActionForm
     {
         $defaults = Arr::only($this->form->defaultState(), array_keys($fields));
         foreach ($defaults as $value) {
-            if (! is_scalar($value) && $value !== null) {
+            if (!is_scalar($value) && $value !== null) {
                 throw new \InvalidArgumentException('Unsupported action form default.');
             }
         }
@@ -193,7 +194,7 @@ final readonly class ActionForm
             return;
         }
 
-        if (! is_scalar($value) && $value !== null) {
+        if (!is_scalar($value) && $value !== null) {
             throw new \InvalidArgumentException('Action form metadata must be serializable.');
         }
     }

@@ -6,9 +6,9 @@ namespace Pepperfm\Flashboard\Tests\Fixtures\Models;
 
 final class BelongsToManyProduct extends \Illuminate\Database\Eloquent\Model
 {
-    protected $table = 'belongs_to_many_products';
-
     public $timestamps = false;
+
+    protected $table = 'belongs_to_many_products';
 
     /**
      * @var list<string>

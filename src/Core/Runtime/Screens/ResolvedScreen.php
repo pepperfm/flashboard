@@ -11,7 +11,7 @@ final readonly class ResolvedScreen
 {
     /**
      * @param class-string<PageDefinitionContract>|null $pageClass
-     * @param class-string<Resource>|null $resourceClass
+     * @param class-string<resource>|null $resourceClass
      */
     public function __construct(
         private ScreenKind $kind,
@@ -46,7 +46,7 @@ final readonly class ResolvedScreen
     }
 
     /**
-     * @return class-string<Resource>|null
+     * @return class-string<resource>|null
      */
     public function resourceClass(): ?string
     {

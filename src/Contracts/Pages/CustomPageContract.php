@@ -17,6 +17,7 @@ interface CustomPageContract extends PageDefinitionContract
 
     /**
      * @param array<string, mixed> $context
+     *
      * @return array<string, mixed>
      */
     public static function workspace(array $context = []): array;

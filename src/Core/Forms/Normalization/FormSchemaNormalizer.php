@@ -25,12 +25,19 @@ use Pepperfm\Flashboard\Support\Schema\SchemaNodeNormalizer;
 final class FormSchemaNormalizer
 {
     private const string KEY_DEFAULTS = 'defaults';
+
     private const string KEY_FIELDS = 'fields';
+
     private const string KEY_KIND = 'kind';
+
     private const string KEY_LAYOUT = 'layout';
+
     private const string KEY_RULES = 'rules';
+
     private const string KEY_SCHEMA = 'schema';
+
     private const string KEY_SECTIONS = 'sections';
+
     private const string KEY_TABS = 'tabs';
 
     /**
@@ -489,7 +496,7 @@ final class FormSchemaNormalizer
     {
         return array_values(array_filter(
             $schema,
-            fn (array $node): bool => Arr::get($node, self::KEY_KIND) === FormSchemaNodeKind::Section->value,
+            fn(array $node): bool => Arr::get($node, self::KEY_KIND) === FormSchemaNodeKind::Section->value,
         ));
     }
 
@@ -913,7 +920,7 @@ final class FormSchemaNormalizer
         ));
     }
 
-    private function normalizeBreakpointKey(string|int $breakpoint): string
+    private function normalizeBreakpointKey(int|string $breakpoint): string
     {
         $normalizedBreakpoint = (string) $breakpoint;
 

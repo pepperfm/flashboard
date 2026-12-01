@@ -14,7 +14,7 @@ enum ActionScope: string
     {
         return match ($this) {
             self::Legacy => true,
-            self::Collection => ! $hasRecord,
+            self::Collection => !$hasRecord,
             self::Record => $hasRecord,
         };
     }

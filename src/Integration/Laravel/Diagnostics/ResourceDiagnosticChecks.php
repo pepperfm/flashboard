@@ -54,13 +54,14 @@ final readonly class ResourceDiagnosticChecks
         }
 
         return [
-            new Diagnostic('resources', DiagnosticSeverity::Ok, count($resources).' resources discovered.'),
+            new Diagnostic('resources', DiagnosticSeverity::Ok, count($resources) . ' resources discovered.'),
             ...$diagnostics,
         ];
     }
 
     /**
-     * @param class-string<Resource> $resource
+     * @param class-string<resource> $resource
+     *
      * @return list<Diagnostic>
      */
     public function inspectRegisteredResource(string $resource): array
@@ -78,10 +79,10 @@ final readonly class ResourceDiagnosticChecks
         return $checks;
     }
 
-    /** @param class-string<Resource> $resource */
+    /** @param class-string<resource> $resource */
     private function route(string $resource): Diagnostic
     {
-        $name = $this->panel->routeNamePrefix().'resources.'.$resource::key().'.index';
+        $name = $this->panel->routeNamePrefix() . 'resources.' . $resource::key() . '.index';
         $route = $this->router->getRoutes()->getByName($name);
         $matches = $route !== null && ($route->defaults['flashboard.resource'] ?? null) === $resource;
 
@@ -91,7 +92,8 @@ final readonly class ResourceDiagnosticChecks
     }
 
     /**
-     * @param class-string<Resource> $resource
+     * @param class-string<resource> $resource
+     *
      * @return list<Diagnostic>
      */
     public function inspectResource(string $resource): array
@@ -129,7 +131,7 @@ final readonly class ResourceDiagnosticChecks
     }
 
     /**
-     * @param class-string<Resource> $resource
+     * @param class-string<resource> $resource
      *
      * @return list<string>
      */

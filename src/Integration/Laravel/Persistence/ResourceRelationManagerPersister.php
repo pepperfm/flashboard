@@ -31,7 +31,7 @@ final readonly class ResourceRelationManagerPersister
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function attach(
         string $resourceClass,
@@ -55,7 +55,7 @@ final readonly class ResourceRelationManagerPersister
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param list<mixed> $relatedKeys
      */
     public function detach(
@@ -81,7 +81,7 @@ final readonly class ResourceRelationManagerPersister
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function replace(
         string $resourceClass,
@@ -114,7 +114,7 @@ final readonly class ResourceRelationManagerPersister
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param list<mixed> $relatedKeys
      * @param list<mixed>|null $expectedRelatedKeys
      */
@@ -133,7 +133,7 @@ final readonly class ResourceRelationManagerPersister
         $this->assertCanMutate($resourceClass, $parent, $metadata, $user);
         $selectedRecords = $this->relatedRecordsByKeys($metadata, $relation, $relatedKeys);
         $selectedKeys = array_fill_keys(array_map(
-            static fn (Model $record): string => (string) $record->getAttribute($metadata->recordKeyName),
+            static fn(Model $record): string => (string) $record->getAttribute($metadata->recordKeyName),
             $selectedRecords,
         ), true);
         $parent->getConnection()->transaction(function () use ($metadata, $parent, $relation, $selectedRecords, $selectedKeys, $user, $expectedRelatedKeys): void {
@@ -141,7 +141,7 @@ final readonly class ResourceRelationManagerPersister
 
             if ($expectedRelatedKeys !== null) {
                 $actualKeys = array_map(
-                    static fn (Model $record): string => (string) $record->getAttribute($metadata->recordKeyName),
+                    static fn(Model $record): string => (string) $record->getAttribute($metadata->recordKeyName),
                     $currentRecords,
                 );
                 $expectedKeys = array_map(strval(...), $this->uniqueRelatedKeys($expectedRelatedKeys));
@@ -179,7 +179,7 @@ final readonly class ResourceRelationManagerPersister
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return array{0: RelationDefinitionContract, 1: RelationManagerMetadata}
      */
@@ -211,8 +211,7 @@ final readonly class ResourceRelationManagerPersister
         RelationManagerMetadata $metadata,
         RelationDefinitionContract $relation,
         mixed $relatedKey,
-    ): Model
-    {
+    ): Model {
         $record = $this->relatedQuery($metadata, $relation)
             ->where($metadata->recordKeyName, $relatedKey)
             ->first();
@@ -232,8 +231,7 @@ final readonly class ResourceRelationManagerPersister
         RelationManagerMetadata $metadata,
         RelationDefinitionContract $relation,
         array $relatedKeys,
-    ): array
-    {
+    ): array {
         $relatedKeys = $this->uniqueRelatedKeys($relatedKeys);
         if ($relatedKeys === []) {
             return [];
@@ -260,8 +258,7 @@ final readonly class ResourceRelationManagerPersister
         Model $parent,
         RelationDefinitionContract $relation,
         array $relatedKeys,
-    ): array
-    {
+    ): array {
         $query = $this->relationQuery($metadata, $parent, $relation);
 
         if ($metadata->type === HasOne::TYPE && $relatedKeys === []) {
@@ -316,8 +313,7 @@ final readonly class ResourceRelationManagerPersister
         RelationManagerMetadata $metadata,
         Model $parent,
         RelationDefinitionContract $relation,
-    ): Builder
-    {
+    ): Builder {
         $query = $parent->{$metadata->relationship}()->getQuery();
 
         if ($metadata->relatedResource !== null) {

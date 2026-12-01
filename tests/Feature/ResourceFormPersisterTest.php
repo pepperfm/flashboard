@@ -82,9 +82,9 @@ final class ResourceFormPersisterTest extends TestCase
                 'receipt' => $this->uploadedFile(),
             ]);
 
-        self::assertSame('Updated', $updated->getAttribute('name'));
-        self::assertSame('existing-hash', $updated->getAttribute('password'));
-        self::assertSame('receipts/original.pdf', $updated->getAttribute('receipt'));
+        $this->assertSame('Updated', $updated->getAttribute('name'));
+        $this->assertSame('existing-hash', $updated->getAttribute('password'));
+        $this->assertSame('receipts/original.pdf', $updated->getAttribute('receipt'));
     }
 
     public function test_create_strips_password_confirmation_payload_before_mass_assignment(): void
@@ -96,9 +96,9 @@ final class ResourceFormPersisterTest extends TestCase
                 'password_confirmation' => 'secret',
             ]);
 
-        self::assertSame('Created', $created->getAttribute('name'));
-        self::assertSame('secret', $created->getAttribute('password'));
-        self::assertArrayNotHasKey('password_confirmation', $created->getAttributes());
+        $this->assertSame('Created', $created->getAttribute('name'));
+        $this->assertSame('secret', $created->getAttribute('password'));
+        $this->assertArrayNotHasKey('password_confirmation', $created->getAttributes());
     }
 
     public function test_runtime_hooks_receive_sanitized_passwords_and_uploads(): void
@@ -120,22 +120,22 @@ final class ResourceFormPersisterTest extends TestCase
         $beforeContext = $this->hookContext('resource.update.before');
         $afterContext = $this->hookContext('resource.update.after');
 
-        self::assertSame('[redacted]', $beforeContext['payload']['password']);
-        self::assertSame('[redacted]', $beforeContext['payload']['password_confirmation']);
-        self::assertSame(true, $beforeContext['payload']['receipt']['uploaded']);
-        self::assertSame('application/pdf', $beforeContext['payload']['receipt']['mime_type']);
-        self::assertArrayHasKey('size', $beforeContext['payload']['receipt']);
-        self::assertArrayNotHasKey('path', $beforeContext['payload']['receipt']);
-        self::assertArrayNotHasKey('client_original_name', $beforeContext['payload']['receipt']);
+        $this->assertSame('[redacted]', $beforeContext['payload']['password']);
+        $this->assertSame('[redacted]', $beforeContext['payload']['password_confirmation']);
+        $this->assertTrue($beforeContext['payload']['receipt']['uploaded']);
+        $this->assertSame('application/pdf', $beforeContext['payload']['receipt']['mime_type']);
+        $this->assertArrayHasKey('size', $beforeContext['payload']['receipt']);
+        $this->assertArrayNotHasKey('path', $beforeContext['payload']['receipt']);
+        $this->assertArrayNotHasKey('client_original_name', $beforeContext['payload']['receipt']);
 
-        self::assertSame('[redacted]', $afterContext['payload']['password']);
-        self::assertArrayNotHasKey('password_confirmation', $afterContext['payload']);
-        self::assertArrayNotHasKey('receipt', $afterContext['payload']);
+        $this->assertSame('[redacted]', $afterContext['payload']['password']);
+        $this->assertArrayNotHasKey('password_confirmation', $afterContext['payload']);
+        $this->assertArrayNotHasKey('receipt', $afterContext['payload']);
 
-        self::assertSame('[redacted]', $beforeContext['record']['password']);
-        self::assertSame(['stored' => true], $beforeContext['record']['receipt']);
-        self::assertSame('[redacted]', $afterContext['record']['password']);
-        self::assertSame(['stored' => true], $afterContext['record']['receipt']);
+        $this->assertSame('[redacted]', $beforeContext['record']['password']);
+        $this->assertSame(['stored' => true], $beforeContext['record']['receipt']);
+        $this->assertSame('[redacted]', $afterContext['record']['password']);
+        $this->assertSame(['stored' => true], $afterContext['record']['receipt']);
     }
 
     public function test_update_can_remove_existing_file_references(): void
@@ -151,7 +151,7 @@ final class ResourceFormPersisterTest extends TestCase
                 'receipt__remove' => true,
             ]);
 
-        self::assertNull($updated->getAttribute('receipt'));
+        $this->assertNull($updated->getAttribute('receipt'));
     }
 
     public function test_belongs_to_values_are_persisted_as_scalar_foreign_keys_with_empty_values_normalized_to_null(): void
@@ -166,7 +166,7 @@ final class ResourceFormPersisterTest extends TestCase
                 'category_id' => '',
             ]);
 
-        self::assertNull($updated->getAttribute('category_id'));
+        $this->assertNull($updated->getAttribute('category_id'));
 
         $created = (new ResourceFormPersister(new RuntimeHookDispatcher()))
             ->create($this->belongsToResourceClass(), [
@@ -174,7 +174,7 @@ final class ResourceFormPersisterTest extends TestCase
                 'category_id' => 7,
             ]);
 
-        self::assertSame(7, $created->getAttribute('category_id'));
+        $this->assertSame(7, $created->getAttribute('category_id'));
     }
 
     public function test_belongs_to_relationship_key_is_persisted_to_resolved_foreign_key(): void
@@ -189,8 +189,8 @@ final class ResourceFormPersisterTest extends TestCase
                 'category' => 9,
             ]);
 
-        self::assertSame(9, $updated->getAttribute('category_id'));
-        self::assertArrayNotHasKey('category', $updated->getAttributes());
+        $this->assertSame(9, $updated->getAttribute('category_id'));
+        $this->assertArrayNotHasKey('category', $updated->getAttributes());
 
         $created = (new ResourceFormPersister(new RuntimeHookDispatcher()))
             ->create($this->relationshipKeyBelongsToResourceClass(), [
@@ -198,8 +198,8 @@ final class ResourceFormPersisterTest extends TestCase
                 'category' => 7,
             ]);
 
-        self::assertSame(7, $created->getAttribute('category_id'));
-        self::assertArrayNotHasKey('category', $created->getAttributes());
+        $this->assertSame(7, $created->getAttribute('category_id'));
+        $this->assertArrayNotHasKey('category', $created->getAttributes());
     }
 
     public function test_belongs_to_many_values_are_removed_from_scalar_attributes_and_synced(): void
@@ -215,12 +215,12 @@ final class ResourceFormPersisterTest extends TestCase
                 'tags' => [$red->getKey(), (string) $blue->getKey(), $red->getKey()],
             ]);
 
-        self::assertInstanceOf(BelongsToManyProduct::class, $created);
-        self::assertSame('Product', $created->getAttribute('name'));
-        self::assertArrayNotHasKey('tags', $created->getAttributes());
-        self::assertSame([(int) $red->getKey(), (int) $blue->getKey()], $this->attachedTagIds($created));
-        self::assertSame([(int) $red->getKey(), (int) $blue->getKey()], ResourceFormPersisterBelongsToManyProductResource::$afterSaveTagIds);
-        self::assertNotContains('tags', ResourceFormPersisterBelongsToManyProductResource::$afterSaveDataKeys);
+        $this->assertInstanceOf(BelongsToManyProduct::class, $created);
+        $this->assertSame('Product', $created->getAttribute('name'));
+        $this->assertArrayNotHasKey('tags', $created->getAttributes());
+        $this->assertSame([(int) $red->getKey(), (int) $blue->getKey()], $this->attachedTagIds($created));
+        $this->assertSame([(int) $red->getKey(), (int) $blue->getKey()], ResourceFormPersisterBelongsToManyProductResource::$afterSaveTagIds);
+        $this->assertNotContains('tags', ResourceFormPersisterBelongsToManyProductResource::$afterSaveDataKeys);
 
         $updated = (new ResourceFormPersister(new RuntimeHookDispatcher()))
             ->update(ResourceFormPersisterBelongsToManyProductResource::class, $created, [
@@ -228,8 +228,8 @@ final class ResourceFormPersisterTest extends TestCase
                 'tags' => [$green->getKey()],
             ]);
 
-        self::assertSame('Updated product', $updated->getAttribute('name'));
-        self::assertSame([(int) $green->getKey()], $this->attachedTagIds($created));
+        $this->assertSame('Updated product', $updated->getAttribute('name'));
+        $this->assertSame([(int) $green->getKey()], $this->attachedTagIds($created));
     }
 
     public function test_belongs_to_many_omitted_field_keeps_membership_and_empty_array_detaches(): void
@@ -245,15 +245,15 @@ final class ResourceFormPersisterTest extends TestCase
                 'name' => 'Renamed',
             ]);
 
-        self::assertSame('Renamed', $product->refresh()->getAttribute('name'));
-        self::assertSame([(int) $red->getKey(), (int) $blue->getKey()], $this->attachedTagIds($product));
+        $this->assertSame('Renamed', $product->refresh()->getAttribute('name'));
+        $this->assertSame([(int) $red->getKey(), (int) $blue->getKey()], $this->attachedTagIds($product));
 
         (new ResourceFormPersister(new RuntimeHookDispatcher()))
             ->update(ResourceFormPersisterBelongsToManyProductResource::class, $product, [
                 'tags' => [],
             ]);
 
-        self::assertSame([], $this->attachedTagIds($product));
+        $this->assertSame([], $this->attachedTagIds($product));
     }
 
     public function test_belongs_to_many_accepts_scalar_value_as_single_selection(): void
@@ -267,8 +267,8 @@ final class ResourceFormPersisterTest extends TestCase
                 'tags' => (string) $red->getKey(),
             ]);
 
-        self::assertInstanceOf(BelongsToManyProduct::class, $created);
-        self::assertSame([(int) $red->getKey()], $this->attachedTagIds($created));
+        $this->assertInstanceOf(BelongsToManyProduct::class, $created);
+        $this->assertSame([(int) $red->getKey()], $this->attachedTagIds($created));
     }
 
     public function test_belongs_to_many_rejects_invalid_submitted_items(): void
@@ -330,22 +330,21 @@ final class ResourceFormPersisterTest extends TestCase
                     'tags' => [$blue->getKey()],
                 ]);
 
-            self::fail('Expected after-save failure to rollback the transaction.');
+            $this->fail('Expected after-save failure to rollback the transaction.');
         } catch (\RuntimeException $exception) {
-            self::assertSame('after-save failure', $exception->getMessage());
+            $this->assertSame('after-save failure', $exception->getMessage());
         }
 
-        self::assertSame('Original', $product->refresh()->getAttribute('name'));
-        self::assertSame([(int) $red->getKey()], $this->attachedTagIds($product));
+        $this->assertSame('Original', $product->refresh()->getAttribute('name'));
+        $this->assertSame([(int) $red->getKey()], $this->attachedTagIds($product));
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function resourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return ResourceFormPersisterRecord::class;
@@ -368,12 +367,11 @@ final class ResourceFormPersisterTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function belongsToResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return ResourceFormPersisterRecord::class;
@@ -390,12 +388,11 @@ final class ResourceFormPersisterTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function relationshipKeyBelongsToResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return ResourceFormPersisterRecord::class;
@@ -422,7 +419,7 @@ final class ResourceFormPersisterTest extends TestCase
             }
         }
 
-        self::fail("Hook [$hook] was not dispatched.");
+        $this->fail("Hook [$hook] was not dispatched.");
     }
 
     private function uploadedFile(): UploadedFile
@@ -462,7 +459,7 @@ final class ResourceFormPersisterTest extends TestCase
             'slug' => $slug,
         ]);
 
-        self::assertInstanceOf(BelongsToManyTag::class, $tag);
+        $this->assertInstanceOf(BelongsToManyTag::class, $tag);
 
         return $tag;
     }
@@ -476,7 +473,7 @@ final class ResourceFormPersisterTest extends TestCase
             ->tags()
             ->orderBy('belongs_to_many_tags.id')
             ->pluck('belongs_to_many_tags.id')
-            ->map(static fn (mixed $id): int => (int) $id)
+            ->map(static fn(mixed $id): int => (int) $id)
             ->all();
     }
 }
@@ -547,7 +544,7 @@ final class ResourceFormPersisterBelongsToManyProductResource extends Resource
             ->tags()
             ->orderBy('belongs_to_many_tags.id')
             ->pluck('belongs_to_many_tags.id')
-            ->map(static fn (mixed $id): int => (int) $id)
+            ->map(static fn(mixed $id): int => (int) $id)
             ->all();
         self::$afterSaveDataKeys = array_keys($data);
     }
@@ -584,7 +581,7 @@ final class ResourceFormPersisterFilteredBelongsToManyProductResource extends Re
             TextInput::make('name', 'Name'),
             BelongsToMany::make('tags', 'Tags')
                 ->resource(BelongsToManyTagResource::class)
-                ->modifyQueryUsing(static fn (Builder $query): Builder => $query->where('slug', '!=', 'hidden')),
+                ->modifyQueryUsing(static fn(Builder $query): Builder => $query->where('slug', '!=', 'hidden')),
         ]);
     }
 }

@@ -26,7 +26,7 @@ final class ValidationOverrideProbeResource extends ValidationProbeResource
 
     public static function formRules(?\Illuminate\Database\Eloquent\Model $record = null): array
     {
-        ++self::$ruleCalls;
+        self::$ruleCalls++;
 
         $rules = self::serverRules();
         $unique = \Illuminate\Validation\Rule::unique('ai_probe_records', 'name');

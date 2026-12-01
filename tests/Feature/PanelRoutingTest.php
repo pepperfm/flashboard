@@ -30,7 +30,7 @@ final class PanelRoutingTest extends TestCase
         )->register();
         $this->router->getRoutes()->refreshNameLookups();
 
-        self::assertNotNull($this->router->getRoutes()->getByName('flashboard.auth.login'));
+        $this->assertNotNull($this->router->getRoutes()->getByName('flashboard.auth.login'));
     }
 
     public function test_dashboard_route_is_registered_when_page_exists(): void
@@ -48,7 +48,7 @@ final class PanelRoutingTest extends TestCase
         )->register();
         $this->router->getRoutes()->refreshNameLookups();
 
-        self::assertNotNull($this->router->getRoutes()->getByName('flashboard.home'));
+        $this->assertNotNull($this->router->getRoutes()->getByName('flashboard.home'));
     }
 
     public function test_detail_route_is_not_registered_when_resource_has_no_detail_surface(): void
@@ -67,8 +67,8 @@ final class PanelRoutingTest extends TestCase
         )->register();
         $this->router->getRoutes()->refreshNameLookups();
 
-        self::assertNull($this->router->getRoutes()->getByName('flashboard.resources.users.detail'));
-        self::assertNotNull($this->router->getRoutes()->getByName('flashboard.resources.users.edit'));
+        $this->assertNull($this->router->getRoutes()->getByName('flashboard.resources.users.detail'));
+        $this->assertNotNull($this->router->getRoutes()->getByName('flashboard.resources.users.edit'));
     }
 
     public function test_filter_options_route_is_registered_before_record_routes(): void
@@ -91,13 +91,13 @@ final class PanelRoutingTest extends TestCase
             \Illuminate\Http\Request::create('/admin/resources/lazy_filter_options/_options/status'),
         );
 
-        self::assertSame('flashboard.resources.lazy_filter_options.filters.options', $route->getName());
+        $this->assertSame('flashboard.resources.lazy_filter_options.filters.options', $route->getName());
 
         $legacyRoute = $this->router->getRoutes()->match(
             \Illuminate\Http\Request::create('/admin/resources/lazy_filter_options/_filter-options/status'),
         );
 
-        self::assertSame('flashboard.resources.lazy_filter_options.filters.legacy-options', $legacyRoute->getName());
+        $this->assertSame('flashboard.resources.lazy_filter_options.filters.legacy-options', $legacyRoute->getName());
     }
 
     public function test_relation_options_route_is_registered_before_record_routes(): void
@@ -120,7 +120,7 @@ final class PanelRoutingTest extends TestCase
             \Illuminate\Http\Request::create('/admin/resources/belongs_to_product/_relation-options/category_id'),
         );
 
-        self::assertSame('flashboard.resources.belongs_to_product.relations.options', $route->getName());
+        $this->assertSame('flashboard.resources.belongs_to_product.relations.options', $route->getName());
     }
 
     public function test_relation_manager_routes_are_registered_before_record_routes(): void
@@ -143,13 +143,13 @@ final class PanelRoutingTest extends TestCase
             \Illuminate\Http\Request::create('/admin/resources/relation_manager_order/1/_relations/items'),
         );
 
-        self::assertSame('flashboard.resources.relation_manager_order.relations.records', $recordsRoute->getName());
+        $this->assertSame('flashboard.resources.relation_manager_order.relations.records', $recordsRoute->getName());
 
         $optionsRoute = $this->router->getRoutes()->match(
             \Illuminate\Http\Request::create('/admin/resources/relation_manager_order/1/_relations/items/options'),
         );
 
-        self::assertSame('flashboard.resources.relation_manager_order.relations.attach-options', $optionsRoute->getName());
+        $this->assertSame('flashboard.resources.relation_manager_order.relations.attach-options', $optionsRoute->getName());
     }
 
     public function test_destroy_route_is_registered_for_resource_records(): void
@@ -172,6 +172,6 @@ final class PanelRoutingTest extends TestCase
             \Illuminate\Http\Request::create('/admin/resources/lazy_filter_options/1', 'DELETE'),
         );
 
-        self::assertSame('flashboard.resources.lazy_filter_options.destroy', $route->getName());
+        $this->assertSame('flashboard.resources.lazy_filter_options.destroy', $route->getName());
     }
 }

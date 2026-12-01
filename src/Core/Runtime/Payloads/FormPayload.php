@@ -7,10 +7,15 @@ namespace Pepperfm\Flashboard\Core\Runtime\Payloads;
 final readonly class FormPayload
 {
     private const string KEY_SCHEMA = 'schema';
+
     private const string KEY_SECTIONS = 'sections';
+
     private const string KEY_TABS = 'tabs';
+
     private const string KEY_FIELDS = 'fields';
+
     private const string KEY_RULES = 'rules';
+
     private const string KEY_DEFAULTS = 'defaults';
 
     /** @var array<string, mixed> */
@@ -29,6 +34,7 @@ final readonly class FormPayload
      * Keep an empty root rules key for compatibility with existing payload consumers.
      *
      * @param array<string, mixed> $schema
+     *
      * @return array<string, mixed>
      */
     public static function publicMetadata(array $schema): array
@@ -46,6 +52,7 @@ final readonly class FormPayload
 
     /**
      * @param list<array<string, mixed>> $nodes
+     *
      * @return list<array<string, mixed>>
      */
     private static function publicNodes(array $nodes): array
@@ -102,6 +109,7 @@ final readonly class FormPayload
 
     /**
      * @deprecated Validation rules are server-only. This compatibility accessor returns an empty array.
+     *
      * @return array<string, mixed>
      */
     public function rules(): array

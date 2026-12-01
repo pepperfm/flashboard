@@ -11,7 +11,7 @@ final readonly class RelationManagerMetadata
     /**
      * @param class-string<\Illuminate\Database\Eloquent\Model> $parentModel
      * @param class-string<\Illuminate\Database\Eloquent\Model> $relatedModel
-     * @param class-string<Resource>|null $relatedResource
+     * @param class-string<resource>|null $relatedResource
      * @param list<string> $searchColumns
      * @param array<string, mixed> $definition
      */

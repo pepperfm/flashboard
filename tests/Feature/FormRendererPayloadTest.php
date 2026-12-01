@@ -67,7 +67,7 @@ final class FormRendererPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(
+        $this->assertSame(
             [
                 'title' => FieldRenderer::Input->value,
                 'notes' => FieldRenderer::Textarea->value,
@@ -79,7 +79,7 @@ final class FormRendererPayloadTest extends TestCase
             array_column($payload->fields(), 'renderer', 'key'),
         );
 
-        self::assertSame('number', $payload->fields()[2]['input_type']);
+        $this->assertSame('number', $payload->fields()[2]['input_type']);
     }
 
     public function test_advanced_form_fields_expose_stable_renderer_hints_and_attributes(): void
@@ -119,37 +119,37 @@ final class FormRendererPayloadTest extends TestCase
 
         $fields = array_column($payload->fields(), null, 'key');
 
-        self::assertSame(FieldRenderer::Date->value, $fields['published_on']['renderer']);
-        self::assertSame('date', $fields['published_on']['type']);
-        self::assertSame('2026-01-01', $fields['published_on']['min_date']);
-        self::assertSame('2026-12-31', $fields['published_on']['max_date']);
-        self::assertTrue($fields['published_on']['native']);
+        $this->assertSame(FieldRenderer::Date->value, $fields['published_on']['renderer']);
+        $this->assertSame('date', $fields['published_on']['type']);
+        $this->assertSame('2026-01-01', $fields['published_on']['min_date']);
+        $this->assertSame('2026-12-31', $fields['published_on']['max_date']);
+        $this->assertTrue($fields['published_on']['native']);
 
-        self::assertSame(FieldRenderer::FileUpload->value, $fields['cover_image']['renderer']);
-        self::assertSame('file', $fields['cover_image']['type']);
-        self::assertSame('image/*', $fields['cover_image']['accept']);
-        self::assertTrue($fields['cover_image']['multiple']);
-        self::assertSame(2048, $fields['cover_image']['max_size']);
-        self::assertSame(3, $fields['cover_image']['max_files']);
-        self::assertSame(['jpg', 'png'], $fields['cover_image']['mimes']);
-        self::assertSame(['image/jpeg'], $fields['cover_image']['mime_types']);
-        self::assertSame('public', $fields['cover_image']['disk']);
-        self::assertSame('covers', $fields['cover_image']['directory']);
-        self::assertTrue($fields['cover_image']['store_files']);
-        self::assertFalse($fields['cover_image']['preview']);
+        $this->assertSame(FieldRenderer::FileUpload->value, $fields['cover_image']['renderer']);
+        $this->assertSame('file', $fields['cover_image']['type']);
+        $this->assertSame('image/*', $fields['cover_image']['accept']);
+        $this->assertTrue($fields['cover_image']['multiple']);
+        $this->assertSame(2048, $fields['cover_image']['max_size']);
+        $this->assertSame(3, $fields['cover_image']['max_files']);
+        $this->assertSame(['jpg', 'png'], $fields['cover_image']['mimes']);
+        $this->assertSame(['image/jpeg'], $fields['cover_image']['mime_types']);
+        $this->assertSame('public', $fields['cover_image']['disk']);
+        $this->assertSame('covers', $fields['cover_image']['directory']);
+        $this->assertTrue($fields['cover_image']['store_files']);
+        $this->assertFalse($fields['cover_image']['preview']);
 
-        self::assertSame(FieldRenderer::RichText->value, $fields['body']['renderer']);
-        self::assertSame('rich_text', $fields['body']['type']);
-        self::assertSame('markdown', $fields['body']['content_format']);
-        self::assertSame(20, $fields['body']['min_length']);
-        self::assertSame(500, $fields['body']['max_length']);
+        $this->assertSame(FieldRenderer::RichText->value, $fields['body']['renderer']);
+        $this->assertSame('rich_text', $fields['body']['type']);
+        $this->assertSame('markdown', $fields['body']['content_format']);
+        $this->assertSame(20, $fields['body']['min_length']);
+        $this->assertSame(500, $fields['body']['max_length']);
 
-        self::assertSame(FieldRenderer::Input->value, $fields['password']['renderer']);
-        self::assertSame('password', $fields['password']['type']);
-        self::assertSame('password', $fields['password']['input_type']);
-        self::assertSame(12, $fields['password']['min_length']);
-        self::assertSame(72, $fields['password']['max_length']);
-        self::assertTrue($fields['password']['confirmed']);
+        $this->assertSame(FieldRenderer::Input->value, $fields['password']['renderer']);
+        $this->assertSame('password', $fields['password']['type']);
+        $this->assertSame('password', $fields['password']['input_type']);
+        $this->assertSame(12, $fields['password']['min_length']);
+        $this->assertSame(72, $fields['password']['max_length']);
+        $this->assertTrue($fields['password']['confirmed']);
     }
 
     public function test_belongs_to_field_exposes_relation_select_payload_contract(): void
@@ -174,18 +174,18 @@ final class FormRendererPayloadTest extends TestCase
 
         $fields = array_column($payload->fields(), null, 'key');
 
-        self::assertSame(FieldRenderer::RelationSelect->value, $fields['category_id']['renderer']);
-        self::assertSame('belongs_to', $fields['category_id']['type']);
-        self::assertSame('category', $fields['category_id']['relationship']);
-        self::assertSame(\Illuminate\Database\Eloquent\Model::class, $fields['category_id']['related_model']);
-        self::assertSame(BelongsToCategoryResource::class, $fields['category_id']['related_resource']);
-        self::assertSame('category_id', $fields['category_id']['foreign_key']);
-        self::assertSame('id', $fields['category_id']['owner_key']);
-        self::assertSame('id', $fields['category_id']['record_key_name']);
-        self::assertSame('name', $fields['category_id']['title_attribute']);
-        self::assertSame(['name', 'slug'], $fields['category_id']['search_columns']);
-        self::assertSame(25, $fields['category_id']['options_per_page']);
-        self::assertSame('author', $fields['author_uuid']['relationship']);
+        $this->assertSame(FieldRenderer::RelationSelect->value, $fields['category_id']['renderer']);
+        $this->assertSame('belongs_to', $fields['category_id']['type']);
+        $this->assertSame('category', $fields['category_id']['relationship']);
+        $this->assertSame(\Illuminate\Database\Eloquent\Model::class, $fields['category_id']['related_model']);
+        $this->assertSame(BelongsToCategoryResource::class, $fields['category_id']['related_resource']);
+        $this->assertSame('category_id', $fields['category_id']['foreign_key']);
+        $this->assertSame('id', $fields['category_id']['owner_key']);
+        $this->assertSame('id', $fields['category_id']['record_key_name']);
+        $this->assertSame('name', $fields['category_id']['title_attribute']);
+        $this->assertSame(['name', 'slug'], $fields['category_id']['search_columns']);
+        $this->assertSame(25, $fields['category_id']['options_per_page']);
+        $this->assertSame('author', $fields['author_uuid']['relationship']);
     }
 
     public function test_belongs_to_many_field_exposes_relation_multi_select_payload_contract(): void
@@ -198,7 +198,7 @@ final class FormRendererPayloadTest extends TestCase
             ->searchable(['name', 'slug', ''])
             ->optionsPerPage(25)
             ->maxItems(5)
-            ->modifyQueryUsing(static fn (\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder => $query)
+            ->modifyQueryUsing(static fn(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder => $query)
             ->required();
 
         $payload = new FormPayload(
@@ -212,18 +212,18 @@ final class FormRendererPayloadTest extends TestCase
 
         $fields = array_column($payload->fields(), null, 'key');
 
-        self::assertSame(FieldRenderer::RelationMultiSelect->value, $fields['visible_tags']['renderer']);
-        self::assertSame('belongs_to_many', $fields['visible_tags']['type']);
-        self::assertSame('tags', $fields['visible_tags']['relationship']);
-        self::assertSame(\Illuminate\Database\Eloquent\Model::class, $fields['visible_tags']['related_model']);
-        self::assertSame(BelongsToCategoryResource::class, $fields['visible_tags']['related_resource']);
-        self::assertSame('uuid', $fields['visible_tags']['record_key_name']);
-        self::assertSame('name', $fields['visible_tags']['title_attribute']);
-        self::assertSame(['name', 'slug'], $fields['visible_tags']['search_columns']);
-        self::assertSame(25, $fields['visible_tags']['options_per_page']);
-        self::assertSame(5, $fields['visible_tags']['max_items']);
-        self::assertSame('tags', $fields['tags']['relationship']);
-        self::assertNotNull($field->queryModifier());
+        $this->assertSame(FieldRenderer::RelationMultiSelect->value, $fields['visible_tags']['renderer']);
+        $this->assertSame('belongs_to_many', $fields['visible_tags']['type']);
+        $this->assertSame('tags', $fields['visible_tags']['relationship']);
+        $this->assertSame(\Illuminate\Database\Eloquent\Model::class, $fields['visible_tags']['related_model']);
+        $this->assertSame(BelongsToCategoryResource::class, $fields['visible_tags']['related_resource']);
+        $this->assertSame('uuid', $fields['visible_tags']['record_key_name']);
+        $this->assertSame('name', $fields['visible_tags']['title_attribute']);
+        $this->assertSame(['name', 'slug'], $fields['visible_tags']['search_columns']);
+        $this->assertSame(25, $fields['visible_tags']['options_per_page']);
+        $this->assertSame(5, $fields['visible_tags']['max_items']);
+        $this->assertSame('tags', $fields['tags']['relationship']);
+        $this->assertNotNull($field->queryModifier());
     }
 
     public function test_grouped_form_payload_keeps_renderer_hints_inside_sections_and_tabs(): void
@@ -245,11 +245,11 @@ final class FormRendererPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(
+        $this->assertSame(
             ['summary' => FieldRenderer::Textarea->value],
             array_column($payload->sections()[0]['schema'], 'renderer', 'key'),
         );
-        self::assertSame(
+        $this->assertSame(
             ['is_active' => FieldRenderer::Switch->value],
             array_column($payload->tabs()[0]['schema'], 'renderer', 'key'),
         );
@@ -296,7 +296,7 @@ final class FormRendererPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(
+        $this->assertSame(
             [
                 'mode' => 'grid',
                 'gap' => ['default' => 4, 'lg' => 6],
@@ -304,15 +304,15 @@ final class FormRendererPayloadTest extends TestCase
             ],
             $payload->toArray()['layout'],
         );
-        self::assertSame(
+        $this->assertSame(
             ['column_span' => 2],
             $payload->fields()[0]['layout'],
         );
-        self::assertSame(
+        $this->assertSame(
             ['column_span' => 'full'],
             $payload->fields()[1]['layout'],
         );
-        self::assertSame(
+        $this->assertSame(
             [
                 'mode' => 'flex',
                 'gap' => ['default' => 2],
@@ -323,7 +323,7 @@ final class FormRendererPayloadTest extends TestCase
             ],
             $payload->sections()[0]['layout'],
         );
-        self::assertSame(
+        $this->assertSame(
             [
                 'mode' => 'grid',
                 'columns' => ['default' => 1, 'lg' => 2],
@@ -344,7 +344,7 @@ final class FormRendererPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(
+        $this->assertSame(
             [
                 'mode' => 'grid',
                 'columns' => ['default' => 1, 'md' => 2],
@@ -443,9 +443,9 @@ final class FormRendererPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame($typedPayload->toArray()['layout'], $arrayPayload->toArray()['layout']);
-        self::assertSame($typedPayload->fields()[1]['layout'], $arrayPayload->fields()[1]['layout']);
-        self::assertSame($typedPayload->sections()[0]['layout'], $arrayPayload->sections()[0]['layout']);
+        $this->assertSame($typedPayload->toArray()['layout'], $arrayPayload->toArray()['layout']);
+        $this->assertSame($typedPayload->fields()[1]['layout'], $arrayPayload->fields()[1]['layout']);
+        $this->assertSame($typedPayload->sections()[0]['layout'], $arrayPayload->sections()[0]['layout']);
     }
 
     public function test_schema_tree_payload_preserves_container_nodes_and_flattened_compatibility_lists(): void
@@ -465,12 +465,12 @@ final class FormRendererPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(FormSchemaNodeKind::Section->value, $payload->schema()[0]['kind']);
-        self::assertSame(FormSchemaNodeKind::Tabs->value, $payload->schema()[1]['kind']);
-        self::assertSame(FormSchemaNodeKind::Tab->value, $payload->schema()[1]['tabs'][0]['kind']);
-        self::assertCount(1, $payload->sections());
-        self::assertCount(1, $payload->tabs());
-        self::assertSame(['email', 'is_active'], array_column($payload->fields(), 'key'));
+        $this->assertSame(FormSchemaNodeKind::Section->value, $payload->schema()[0]['kind']);
+        $this->assertSame(FormSchemaNodeKind::Tabs->value, $payload->schema()[1]['kind']);
+        $this->assertSame(FormSchemaNodeKind::Tab->value, $payload->schema()[1]['tabs'][0]['kind']);
+        $this->assertCount(1, $payload->sections());
+        $this->assertCount(1, $payload->tabs());
+        $this->assertSame(['email', 'is_active'], array_column($payload->fields(), 'key'));
     }
 
     public function test_sections_and_tabs_compatibility_helpers_flow_into_the_same_schema_tree(): void
@@ -490,9 +490,9 @@ final class FormRendererPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertCount(2, $payload->schema());
-        self::assertSame(FormSchemaNodeKind::Section->value, $payload->schema()[0]['kind']);
-        self::assertSame(FormSchemaNodeKind::Tabs->value, $payload->schema()[1]['kind']);
-        self::assertSame(FormSchemaNodeKind::Tab->value, $payload->schema()[1]['tabs'][0]['kind']);
+        $this->assertCount(2, $payload->schema());
+        $this->assertSame(FormSchemaNodeKind::Section->value, $payload->schema()[0]['kind']);
+        $this->assertSame(FormSchemaNodeKind::Tabs->value, $payload->schema()[1]['kind']);
+        $this->assertSame(FormSchemaNodeKind::Tab->value, $payload->schema()[1]['tabs'][0]['kind']);
     }
 }

@@ -62,7 +62,7 @@ final readonly class FormRelationMetadata
 
     /**
      * @param list<array<string, mixed>> $schema
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, \Closure> $queryModifiers
      *
      * @return list<array<string, mixed>>
@@ -76,7 +76,7 @@ final readonly class FormRelationMetadata
     ): array {
         return $this->mapFields(
             $schema,
-            fn (array $node): array => $this->fieldState->isBelongsToField($node)
+            fn(array $node): array => $this->fieldState->isBelongsToField($node)
                 ? $this->withBelongsToFieldMetadata($node, $resourceClass, $record, $user, $queryModifiers)
                 : $node,
         );
@@ -84,7 +84,7 @@ final readonly class FormRelationMetadata
 
     /**
      * @param array<string, mixed> $field
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, \Closure> $queryModifiers
      *
      * @return array<string, mixed>
@@ -132,7 +132,7 @@ final readonly class FormRelationMetadata
     }
 
     /**
-     * @return array{label: string, value: string|int|bool, url?: string}|null
+     * @return array{label: string, value: bool|int|string, url?: string}|null
      */
     private function selectedBelongsToOption(
         BelongsToRelationMetadata $metadata,
@@ -177,7 +177,7 @@ final readonly class FormRelationMetadata
     }
 
     /**
-     * @return array{label: string, value: string|int|bool, url?: string}|null
+     * @return array{label: string, value: bool|int|string, url?: string}|null
      */
     private function belongsToOptionFromRecord(
         BelongsToRelationMetadata $metadata,
@@ -210,7 +210,7 @@ final readonly class FormRelationMetadata
     }
 
     private function detailUrl(
-        BelongsToRelationMetadata|BelongsToManyRelationMetadata $metadata,
+        BelongsToManyRelationMetadata|BelongsToRelationMetadata $metadata,
         Model $record,
         ?\Illuminate\Contracts\Auth\Authenticatable $user,
     ): ?string {
@@ -231,7 +231,7 @@ final readonly class FormRelationMetadata
 
     /**
      * @param list<array<string, mixed>> $schema
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, \Closure> $queryModifiers
      *
      * @return list<array<string, mixed>>
@@ -245,7 +245,7 @@ final readonly class FormRelationMetadata
     ): array {
         return $this->mapFields(
             $schema,
-            fn (array $node): array => $this->fieldState->isBelongsToManyField($node)
+            fn(array $node): array => $this->fieldState->isBelongsToManyField($node)
                 ? $this->withBelongsToManyFieldMetadata($node, $resourceClass, $record, $user, $queryModifiers)
                 : $node,
         );
@@ -253,7 +253,7 @@ final readonly class FormRelationMetadata
 
     /**
      * @param array<string, mixed> $field
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, \Closure> $queryModifiers
      *
      * @return array<string, mixed>
@@ -302,7 +302,7 @@ final readonly class FormRelationMetadata
     }
 
     /**
-     * @return list<array{label: string, value: string|int|bool, url?: string}>
+     * @return list<array{label: string, value: bool|int|string, url?: string}>
      */
     private function selectedBelongsToManyOptions(
         BelongsToManyRelationMetadata $metadata,
@@ -346,7 +346,7 @@ final readonly class FormRelationMetadata
     /**
      * @param iterable $records
      *
-     * @return list<array{label: string, value: string|int|bool, url?: string}>
+     * @return list<array{label: string, value: bool|int|string, url?: string}>
      */
     private function belongsToManyOptionsFromRecords(
         BelongsToManyRelationMetadata $metadata,
@@ -370,7 +370,7 @@ final readonly class FormRelationMetadata
     }
 
     /**
-     * @return array{label: string, value: string|int|bool, url?: string}|null
+     * @return array{label: string, value: bool|int|string, url?: string}|null
      */
     private function belongsToManyOptionFromRecord(
         BelongsToManyRelationMetadata $metadata,
@@ -423,7 +423,7 @@ final readonly class FormRelationMetadata
         return $modifiers;
     }
 
-    private function optionValue(mixed $value): string|int|bool|null
+    private function optionValue(mixed $value): bool|int|string|null
     {
         if (is_string($value) || is_int($value) || is_bool($value)) {
             return $value;

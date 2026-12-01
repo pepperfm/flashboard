@@ -19,6 +19,7 @@ use Pepperfm\Flashboard\Support\Schema\SchemaNodeNormalizer;
 final readonly class ResourceFilterOptionsDataSource
 {
     private const int MAX_PER_PAGE = 100;
+
     private const int MAX_SELECTED_VALUES = 200;
 
     public function __construct(
@@ -29,9 +30,9 @@ final readonly class ResourceFilterOptionsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
-     * @return array{items: list<array{label: string, value: string|int|bool}>, meta: array{has_more: bool, next_page: int|null}}
+     * @return array{items: list<array{label: string, value: bool|int|string}>, meta: array{has_more: bool, next_page: int|null}}
      */
     public function resolve(string $resourceClass, string $filterKey, \Illuminate\Http\Request $request): array
     {
@@ -85,7 +86,7 @@ final readonly class ResourceFilterOptionsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return array{filter: SelectFilter|null, payload: array<string, mixed>}|null
      */
@@ -112,7 +113,7 @@ final readonly class ResourceFilterOptionsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function defaultOptions(
         string $resourceClass,
@@ -129,7 +130,7 @@ final readonly class ResourceFilterOptionsDataSource
         $hasMore = count($options) > $optionsQuery->perPage;
         $options = array_slice($options, 0, $optionsQuery->perPage);
         $items = array_values(array_filter(array_map(
-            fn (array $option): ?array => $this->optionFromRow($option['value'], $option['label']),
+            fn(array $option): ?array => $this->optionFromRow($option['value'], $option['label']),
             $options,
         )));
 
@@ -159,7 +160,7 @@ final readonly class ResourceFilterOptionsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return list<mixed>
      */
@@ -171,9 +172,9 @@ final readonly class ResourceFilterOptionsDataSource
     ): array {
         $query = $this->extensionRegistry->extendQuery($resourceClass, $resourceClass::query());
         $query->select([
-                $optionValueColumn . ' as flashboard_option_value',
-                $optionLabelColumn . ' as flashboard_option_label',
-            ])
+            $optionValueColumn . ' as flashboard_option_value',
+            $optionLabelColumn . ' as flashboard_option_label',
+        ])
             ->whereNotNull($optionValueColumn);
         $query->distinct();
 
@@ -191,7 +192,7 @@ final readonly class ResourceFilterOptionsDataSource
             ->offset($optionsQuery->offset())
             ->limit($optionsQuery->perPage + 1)
             ->get()
-            ->map(static fn (object $record): array => [
+            ->map(static fn(object $record): array => [
                 'label' => data_get($record, 'flashboard_option_label'),
                 'value' => data_get($record, 'flashboard_option_value'),
             ])
@@ -199,10 +200,10 @@ final readonly class ResourceFilterOptionsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
-     * @param list<string|int|bool> $selectedValues
+     * @param class-string<resource> $resourceClass
+     * @param list<bool|int|string> $selectedValues
      *
-     * @return list<array{label: string, value: string|int|bool}>
+     * @return list<array{label: string, value: bool|int|string}>
      */
     private function selectedOptions(
         string $resourceClass,
@@ -232,14 +233,14 @@ final readonly class ResourceFilterOptionsDataSource
         }
 
         return array_values(array_filter(array_map(
-            fn (string|int|bool $selected): ?array => $itemsByValue[(string) $selected]
+            fn(bool|int|string $selected): ?array => $itemsByValue[(string) $selected]
                 ?? $this->optionFromRow($selected, $selected),
             $selectedValues,
         )));
     }
 
     /**
-     * @return array{label: string, value: string|int|bool}|null
+     * @return array{label: string, value: bool|int|string}|null
      */
     private function optionFromRow(mixed $value, mixed $label): ?array
     {
@@ -256,9 +257,9 @@ final readonly class ResourceFilterOptionsDataSource
     }
 
     /**
-     * @param list<array{label: string, value: string|int|bool}> $items
+     * @param list<array{label: string, value: bool|int|string}> $items
      */
-    private function hasOptionValue(array $items, string|int|bool $value): bool
+    private function hasOptionValue(array $items, bool|int|string $value): bool
     {
         foreach ($items as $item) {
             if ((string) $item['value'] === (string) $value) {
@@ -269,7 +270,7 @@ final readonly class ResourceFilterOptionsDataSource
         return false;
     }
 
-    private function scalarValue(mixed $value): string|int|bool|null
+    private function scalarValue(mixed $value): bool|int|string|null
     {
         if (is_string($value) || is_int($value) || is_bool($value)) {
             return $value;
@@ -279,7 +280,7 @@ final readonly class ResourceFilterOptionsDataSource
     }
 
     /**
-     * @return list<string|int|bool>
+     * @return list<bool|int|string>
      */
     private function scalarValues(mixed $value): array
     {

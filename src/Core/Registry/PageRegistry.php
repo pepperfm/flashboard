@@ -20,8 +20,8 @@ final class PageRegistry
      */
     public function register(string $pageClass): void
     {
-        if (! is_a($pageClass, PageDefinitionContract::class, true)) {
-            throw new \InvalidArgumentException("Page [$pageClass] must implement ".PageDefinitionContract::class.'.');
+        if (!is_a($pageClass, PageDefinitionContract::class, true)) {
+            throw new \InvalidArgumentException("Page [$pageClass] must implement " . PageDefinitionContract::class . '.');
         }
 
         $this->pages[$pageClass] = $pageClass;

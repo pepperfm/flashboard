@@ -62,7 +62,7 @@ final class LazyFilterOptionsResource extends Resource
                     ->label('SKU')
                     ->queryColumn('id')
                     ->lazy(
-                        static fn (SelectFilterOptionsQuery $query): SelectFilterOptionsResult => SelectFilterOptionsResult::make([
+                        static fn(SelectFilterOptionsQuery $query): SelectFilterOptionsResult => SelectFilterOptionsResult::make([
                             [
                                 'label' => sprintf(
                                     'SKU %s page %d selected %s',
@@ -79,7 +79,7 @@ final class LazyFilterOptionsResource extends Resource
                     ->label('SKU multi')
                     ->queryColumn('id')
                     ->lazy(
-                        static fn (SelectFilterOptionsQuery $query): SelectFilterOptionsResult => SelectFilterOptionsResult::make([
+                        static fn(SelectFilterOptionsQuery $query): SelectFilterOptionsResult => SelectFilterOptionsResult::make([
                             [
                                 'label' => sprintf(
                                     'SKU selected %s first %s',

@@ -105,7 +105,7 @@ final readonly class ResourceRelationActionController
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function dispatch(
         \Illuminate\Http\Request $request,
@@ -130,7 +130,7 @@ final readonly class ResourceRelationActionController
         }
         if ($action === 'sync') {
             $expected = $request->input('expected_related');
-            if ($request->has('expected_related') && (!is_array($expected) || !array_is_list($expected) || array_any($expected, static fn (mixed $key): bool => !is_scalar($key)))) {
+            if ($request->has('expected_related') && (!is_array($expected) || !array_is_list($expected) || array_any($expected, static fn(mixed $key): bool => !is_scalar($key)))) {
                 throw \Illuminate\Validation\ValidationException::withMessages(['related' => ['Invalid relation snapshot.']]);
             }
 

@@ -11,8 +11,10 @@ final class AuthorizedOptionPage
      * depend on a model, count visible rows rather than raw SQL offsets.
      *
      * @template T of array
+     *
      * @param \Illuminate\Database\Eloquent\Builder $query
      * @param \Closure(\Illuminate\Database\Eloquent\Model): (T|null) $map
+     *
      * @return list<T>
      */
     public function resolve(
@@ -34,7 +36,7 @@ final class AuthorizedOptionPage
                 continue;
             }
             if ($skip > 0) {
-                --$skip;
+                $skip--;
 
                 continue;
             }

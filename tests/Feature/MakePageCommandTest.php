@@ -14,30 +14,30 @@ final class MakePageCommandTest extends TestCase
     {
         $content = $this->renderPageStub(componentName: null);
 
-        self::assertStringContainsString('final class ReviewQueuePage extends CustomPage', $content);
-        self::assertStringContainsString("return 'Review Queue';", $content);
-        self::assertStringContainsString("return 'queues/review';", $content);
-        self::assertStringContainsString("return 'Review incoming submissions';", $content);
-        self::assertStringContainsString('public static function workspaceDescription(): ?string', $content);
-        self::assertStringNotContainsString('public static function component()', $content);
-        self::assertStringNotContainsString('{{ component_methods }}', $content);
-        self::assertStringNotContainsString(PHP_EOL . PHP_EOL . PHP_EOL, $content);
+        $this->assertStringContainsString('final class ReviewQueuePage extends CustomPage', $content);
+        $this->assertStringContainsString("return 'Review Queue';", $content);
+        $this->assertStringContainsString("return 'queues/review';", $content);
+        $this->assertStringContainsString("return 'Review incoming submissions';", $content);
+        $this->assertStringContainsString('public static function workspaceDescription(): ?string', $content);
+        $this->assertStringNotContainsString('public static function component()', $content);
+        $this->assertStringNotContainsString('{{ component_methods }}', $content);
+        $this->assertStringNotContainsString(PHP_EOL . PHP_EOL . PHP_EOL, $content);
     }
 
     public function test_render_stub_can_scaffold_component_page_methods(): void
     {
         $content = $this->renderPageStub(componentName: 'review-queue');
 
-        self::assertStringContainsString('public static function component(): ?string', $content);
-        self::assertStringContainsString("return 'review-queue';", $content);
-        self::assertStringContainsString('public static function componentProps(array $context = []): array', $content);
-        self::assertStringContainsString("'initialFilters' => \$context['query'] ?? [],", $content);
-        self::assertStringContainsString('public static function componentAssets(): array', $content);
-        self::assertStringContainsString("'url' => app(\\Illuminate\\Foundation\\Vite::class)->asset('resources/js/flashboard/pages.ts')", $content);
-        self::assertStringNotContainsString("'/build/flashboard-pages.js'", $content);
-        self::assertStringContainsString('public static function workspaceDescription(): ?string', $content);
-        self::assertStringNotContainsString('{{ component_methods }}', $content);
-        self::assertStringNotContainsString(PHP_EOL . PHP_EOL . PHP_EOL, $content);
+        $this->assertStringContainsString('public static function component(): ?string', $content);
+        $this->assertStringContainsString("return 'review-queue';", $content);
+        $this->assertStringContainsString('public static function componentProps(array $context = []): array', $content);
+        $this->assertStringContainsString("'initialFilters' => \$context['query'] ?? [],", $content);
+        $this->assertStringContainsString('public static function componentAssets(): array', $content);
+        $this->assertStringContainsString("'url' => app(\\Illuminate\\Foundation\\Vite::class)->asset('resources/js/flashboard/pages.ts')", $content);
+        $this->assertStringNotContainsString("'/build/flashboard-pages.js'", $content);
+        $this->assertStringContainsString('public static function workspaceDescription(): ?string', $content);
+        $this->assertStringNotContainsString('{{ component_methods }}', $content);
+        $this->assertStringNotContainsString(PHP_EOL . PHP_EOL . PHP_EOL, $content);
     }
 
     public function test_component_name_is_inferred_from_page_class(): void
@@ -49,9 +49,9 @@ final class MakePageCommandTest extends TestCase
         $validName->setAccessible(true);
         $command = $reflection->newInstanceWithoutConstructor();
 
-        self::assertSame('review-queue', $defaultName->invoke($command, 'ReviewQueuePage'));
-        self::assertTrue($validName->invoke($command, 'review-queue'));
-        self::assertFalse($validName->invoke($command, 'review queue'));
+        $this->assertSame('review-queue', $defaultName->invoke($command, 'ReviewQueuePage'));
+        $this->assertTrue($validName->invoke($command, 'review-queue'));
+        $this->assertFalse($validName->invoke($command, 'review queue'));
     }
 
     public function test_component_entry_update_is_idempotent(): void
@@ -73,9 +73,9 @@ final class MakePageCommandTest extends TestCase
 
             $content = $filesystem->get($entryPath);
 
-            self::assertSame(1, substr_count($content, "import ReviewQueuePage from './pages/ReviewQueuePage.vue'"));
-            self::assertSame(1, substr_count($content, "window.Flashboard?.registerPageComponent?.('review-queue', ReviewQueuePage)"));
-            self::assertStringNotContainsString('console.', $content);
+            $this->assertSame(1, substr_count($content, "import ReviewQueuePage from './pages/ReviewQueuePage.vue'"));
+            $this->assertSame(1, substr_count($content, "window.Flashboard?.registerPageComponent?.('review-queue', ReviewQueuePage)"));
+            $this->assertStringNotContainsString('console.', $content);
         } finally {
             if ($filesystem->exists($directory)) {
                 $filesystem->deleteDirectory($directory);
@@ -88,10 +88,10 @@ final class MakePageCommandTest extends TestCase
         $entryStub = $this->fixture('stubs/page-components-entry.ts.stub');
         $componentStub = $this->fixture('stubs/page-component.vue.stub');
 
-        self::assertStringContainsString('window.Flashboard?.registerPageComponent?', $entryStub);
-        self::assertStringContainsString('defineProps', $componentStub);
-        self::assertStringNotContainsString('console.', $entryStub);
-        self::assertStringNotContainsString('console.', $componentStub);
+        $this->assertStringContainsString('window.Flashboard?.registerPageComponent?', $entryStub);
+        $this->assertStringContainsString('defineProps', $componentStub);
+        $this->assertStringNotContainsString('console.', $entryStub);
+        $this->assertStringNotContainsString('console.', $componentStub);
     }
 
     private function renderPageStub(?string $componentName): string

@@ -28,13 +28,11 @@ final class FlashboardServiceProvider extends \Illuminate\Support\ServiceProvide
 
         $this->app->singleton(
             PanelDefinitionContract::class,
-            function (\Illuminate\Contracts\Foundation\Application $app): PanelDefinitionContract {
-                return PanelConfig::fromArray($app->make(PanelConfigurationResolver::class)->resolve());
-            }
+            fn(\Illuminate\Contracts\Foundation\Application $app): PanelDefinitionContract => PanelConfig::fromArray($app->make(PanelConfigurationResolver::class)->resolve())
         );
         $this->app->singleton(
             PublishedAssetManager::class,
-            fn (\Illuminate\Contracts\Foundation\Application $app): PublishedAssetManager => new PublishedAssetManager(
+            fn(\Illuminate\Contracts\Foundation\Application $app): PublishedAssetManager => new PublishedAssetManager(
                 $app->make(\Illuminate\Routing\UrlGenerator::class),
                 (string) $app->make('path.public'),
                 dirname(__DIR__, 3),

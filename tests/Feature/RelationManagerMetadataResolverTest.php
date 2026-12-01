@@ -42,17 +42,17 @@ final class RelationManagerMetadataResolverTest extends TestCase
             HasOne::make('profile', 'Profile')->toArray(),
         );
 
-        self::assertSame(HasOne::TYPE, $metadata->type);
-        self::assertSame('profile', $metadata->key);
-        self::assertSame('Profile', $metadata->label);
-        self::assertSame(RelationManagerProfile::class, $metadata->relatedModel);
-        self::assertSame(RelationManagerProfileResource::class, $metadata->relatedResource);
-        self::assertSame('relation_manager_profiles', $metadata->relatedTable);
-        self::assertSame('id', $metadata->localKey);
-        self::assertSame('order_id', $metadata->foreignKey);
-        self::assertSame('id', $metadata->recordKeyName);
-        self::assertSame('name', $metadata->titleAttribute);
-        self::assertSame(['name'], $metadata->searchColumns);
+        $this->assertSame(HasOne::TYPE, $metadata->type);
+        $this->assertSame('profile', $metadata->key);
+        $this->assertSame('Profile', $metadata->label);
+        $this->assertSame(RelationManagerProfile::class, $metadata->relatedModel);
+        $this->assertSame(RelationManagerProfileResource::class, $metadata->relatedResource);
+        $this->assertSame('relation_manager_profiles', $metadata->relatedTable);
+        $this->assertSame('id', $metadata->localKey);
+        $this->assertSame('order_id', $metadata->foreignKey);
+        $this->assertSame('id', $metadata->recordKeyName);
+        $this->assertSame('name', $metadata->titleAttribute);
+        $this->assertSame(['name'], $metadata->searchColumns);
     }
 
     public function test_resolves_has_many_metadata_with_overrides(): void
@@ -73,20 +73,20 @@ final class RelationManagerMetadataResolverTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(HasMany::TYPE, $metadata->type);
-        self::assertSame('recent_items', $metadata->key);
-        self::assertSame('items', $metadata->relationship);
-        self::assertSame(RelationManagerOrderItem::class, $metadata->relatedModel);
-        self::assertSame(RelationManagerOrderItemResource::class, $metadata->relatedResource);
-        self::assertSame('uuid', $metadata->localKey);
-        self::assertSame('order_uuid', $metadata->foreignKey);
-        self::assertSame('uuid', $metadata->recordKeyName);
-        self::assertSame('sku', $metadata->titleAttribute);
-        self::assertSame(['sku'], $metadata->searchColumns);
-        self::assertSame(20, $metadata->perPage);
-        self::assertTrue($metadata->attachable);
-        self::assertTrue($metadata->detachable);
-        self::assertTrue($metadata->syncable);
+        $this->assertSame(HasMany::TYPE, $metadata->type);
+        $this->assertSame('recent_items', $metadata->key);
+        $this->assertSame('items', $metadata->relationship);
+        $this->assertSame(RelationManagerOrderItem::class, $metadata->relatedModel);
+        $this->assertSame(RelationManagerOrderItemResource::class, $metadata->relatedResource);
+        $this->assertSame('uuid', $metadata->localKey);
+        $this->assertSame('order_uuid', $metadata->foreignKey);
+        $this->assertSame('uuid', $metadata->recordKeyName);
+        $this->assertSame('sku', $metadata->titleAttribute);
+        $this->assertSame(['sku'], $metadata->searchColumns);
+        $this->assertSame(20, $metadata->perPage);
+        $this->assertTrue($metadata->attachable);
+        $this->assertTrue($metadata->detachable);
+        $this->assertTrue($metadata->syncable);
     }
 
     public function test_missing_name_column_falls_back_to_record_key(): void
@@ -101,9 +101,9 @@ final class RelationManagerMetadataResolverTest extends TestCase
             HasOne::make('profile')->toArray(),
         );
 
-        self::assertSame('id', $metadata->titleAttribute);
-        self::assertSame('id', $metadata->orderColumn);
-        self::assertSame(['id'], $metadata->searchColumns);
+        $this->assertSame('id', $metadata->titleAttribute);
+        $this->assertSame('id', $metadata->orderColumn);
+        $this->assertSame(['id'], $metadata->searchColumns);
     }
 
     public function test_rejects_unsupported_relation_types(): void

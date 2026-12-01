@@ -13,7 +13,7 @@ use Pepperfm\Flashboard\Core\Runtime\Payloads\FormPayload;
 final class FormPayloadAssembler
 {
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function assemble(string $resourceClass): FormPayload
     {

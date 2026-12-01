@@ -37,7 +37,7 @@ final readonly class ResourceRelationRecordsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return list<array<string, mixed>>
      */
@@ -69,7 +69,7 @@ final readonly class ResourceRelationRecordsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return array<string, mixed>
      */
@@ -92,7 +92,7 @@ final readonly class ResourceRelationRecordsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, mixed> $definition
      *
      * @return array<string, mixed>
@@ -180,7 +180,7 @@ final readonly class ResourceRelationRecordsDataSource
             $query,
             $page,
             $perPage,
-            fn (Model $item): ?array => $this->recordPayload($metadata, $item, $user),
+            fn(Model $item): ?array => $this->recordPayload($metadata, $item, $user),
             $metadata->relatedResource !== null && $metadata->relatedResource::policy() !== null,
         );
     }
@@ -192,8 +192,7 @@ final readonly class ResourceRelationRecordsDataSource
         RelationManagerMetadata $metadata,
         Model $record,
         RelationDefinitionContract $relation,
-    ): Builder
-    {
+    ): Builder {
         $eloquentRelation = $record->{$metadata->relationship}();
         $query = $eloquentRelation->getQuery();
 
@@ -397,7 +396,7 @@ final readonly class ResourceRelationRecordsDataSource
 
     /**
      * @param RelationManagerMetadata $metadata
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param Model $record
      *
      * @return string
@@ -420,7 +419,7 @@ final readonly class ResourceRelationRecordsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function recordsUrl(string $resourceClass, Model $record, RelationManagerMetadata $metadata): string
     {
@@ -431,7 +430,7 @@ final readonly class ResourceRelationRecordsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function optionsUrl(string $resourceClass, Model $record, RelationManagerMetadata $metadata): string
     {
@@ -442,7 +441,7 @@ final readonly class ResourceRelationRecordsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function mutationUrl(string $resourceClass, Model $record, RelationManagerMetadata $metadata, string $action): string
     {
@@ -453,7 +452,7 @@ final readonly class ResourceRelationRecordsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param string $relationKey
      *
      * @return RelationDefinitionContract|null
@@ -509,7 +508,7 @@ final readonly class ResourceRelationRecordsDataSource
         return new RelationManagerMetadataResolver($this->resourceRegistry);
     }
 
-    private function scalarValue(mixed $value): string|int|bool|null
+    private function scalarValue(mixed $value): bool|int|string|null
     {
         if (is_string($value) || is_int($value) || is_bool($value)) {
             return $value;

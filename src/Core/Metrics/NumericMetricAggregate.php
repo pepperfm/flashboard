@@ -30,8 +30,8 @@ final class NumericMetricAggregate
         // Membership is scoped by the original query, not by the model's unscoped table.
         // Deduplicate by primary key, not by amount: equal amounts on different rows count twice.
         $base->reorder()->select([
-            $model->getQualifiedKeyName().' as metric_record_key',
-            $model->qualifyColumn($column).' as metric_value',
+            $model->getQualifiedKeyName() . ' as metric_record_key',
+            $model->qualifyColumn($column) . ' as metric_value',
         ])->distinct();
 
         $cast = match ($model->getConnection()->getDriverName()) {

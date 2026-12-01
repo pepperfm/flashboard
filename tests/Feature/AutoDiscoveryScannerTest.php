@@ -17,18 +17,18 @@ final class AutoDiscoveryScannerTest extends TestCase
         $fixtureDirectory = __DIR__ . '/../Fixtures/Flashboard';
 
         $result = $scanner->scan([
-            DiscoveryTarget::make($fixtureDirectory, 'Pepperfm\\Flashboard\\Tests\\Fixtures\\Flashboard', DiscoveryScope::Both),
+            DiscoveryTarget::make($fixtureDirectory, 'Pepperfm\Flashboard\Tests\Fixtures\Flashboard', DiscoveryScope::Both),
         ], [
             'IconNavigationResource',
-            'Pepperfm\\Flashboard\\Tests\\Fixtures\\Flashboard\\Support\\IgnoredResource',
+            'Pepperfm\Flashboard\Tests\Fixtures\Flashboard\Support\IgnoredResource',
         ]);
 
-        self::assertSame(
-            ['Pepperfm\\Flashboard\\Tests\\Fixtures\\Flashboard\\UsersResource'],
+        $this->assertSame(
+            ['Pepperfm\Flashboard\Tests\Fixtures\Flashboard\UsersResource'],
             $result['resources'],
         );
-        self::assertSame(
-            ['Pepperfm\\Flashboard\\Tests\\Fixtures\\Flashboard\\ReviewQueuePage'],
+        $this->assertSame(
+            ['Pepperfm\Flashboard\Tests\Fixtures\Flashboard\ReviewQueuePage'],
             $result['pages'],
         );
     }

@@ -7,7 +7,6 @@ namespace Pepperfm\Flashboard\Integration\Laravel\Discovery;
 use Illuminate\Container\Attributes\Singleton;
 use Illuminate\Support\Arr;
 use Pepperfm\Flashboard\Flashboard;
-use Pepperfm\Flashboard\Core\Panel\DiscoveryTarget;
 use Pepperfm\Flashboard\Contracts\Pages\PageDefinitionContract;
 use Pepperfm\Flashboard\Contracts\Panel\PanelDefinitionContract;
 use Pepperfm\Flashboard\Contracts\Panel\PanelHookContract;
@@ -39,7 +38,7 @@ final class ConfigPanelProvider implements PanelProviderContract
     }
 
     /**
-     * @return list<class-string<Resource>>
+     * @return list<class-string<resource>>
      */
     public function resources(): array
     {

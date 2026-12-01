@@ -15,6 +15,6 @@ final class AdminPanelProvider extends FlashboardPanelProvider
             ->routeNamePrefix('panel')
             ->except('IgnoredResource')
             ->except('IconNavigationResource')
-            ->discover(dirname(__DIR__) . '/Flashboard', 'Pepperfm\\Flashboard\\Tests\\Fixtures\\Flashboard');
+            ->discover(dirname(__DIR__) . '/Flashboard', 'Pepperfm\Flashboard\Tests\Fixtures\Flashboard');
     }
 }

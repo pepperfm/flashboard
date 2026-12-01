@@ -12,7 +12,7 @@ use Pepperfm\Flashboard\Contracts\Resources\Resource;
 trait ResolvesConfiguredDiscovery
 {
     /**
-     * @var array{resources: list<class-string<Resource>>, pages: list<class-string<PageDefinitionContract>>}|null
+     * @var array{resources: list<class-string<resource>>, pages: list<class-string<PageDefinitionContract>>}|null
      */
     private ?array $discoveredClassesCache = null;
 
@@ -34,7 +34,7 @@ trait ResolvesConfiguredDiscovery
     /**
      * @param array<string, mixed> $config
      *
-     * @return array{resources: list<class-string<Resource>>, pages: list<class-string<PageDefinitionContract>>}
+     * @return array{resources: list<class-string<resource>>, pages: list<class-string<PageDefinitionContract>>}
      */
     private function discoveredClassesFromConfig(array $config): array
     {

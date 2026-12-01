@@ -9,7 +9,9 @@ use Pepperfm\Flashboard\Contracts\Forms\FieldRenderer;
 class DateInput extends Field
 {
     public const string ATTRIBUTE_MAX_DATE = 'max_date';
+
     public const string ATTRIBUTE_MIN_DATE = 'min_date';
+
     public const string ATTRIBUTE_NATIVE = 'native';
 
     public static function make(string $key, ?string $label = null): static

@@ -43,20 +43,20 @@ final class BelongsToManyRelationResolverTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame('visible_tags', $metadata->fieldKey);
-        self::assertSame('tags', $metadata->relationship);
-        self::assertSame(BelongsToManyTag::class, $metadata->relatedModel);
-        self::assertSame(BelongsToManyTagResource::class, $metadata->relatedResource);
-        self::assertSame('belongs_to_many_tags', $metadata->relatedTable);
-        self::assertSame('belongs_to_many_product_tag', $metadata->pivotTable);
-        self::assertSame('product_id', $metadata->foreignPivotKey);
-        self::assertSame('tag_id', $metadata->relatedPivotKey);
-        self::assertSame('id', $metadata->parentKey);
-        self::assertSame('id', $metadata->relatedKey);
-        self::assertSame('id', $metadata->recordKeyName);
-        self::assertSame('name', $metadata->titleAttribute);
-        self::assertSame(['name', 'slug'], $metadata->searchColumns);
-        self::assertSame(5, $metadata->maxItems);
+        $this->assertSame('visible_tags', $metadata->fieldKey);
+        $this->assertSame('tags', $metadata->relationship);
+        $this->assertSame(BelongsToManyTag::class, $metadata->relatedModel);
+        $this->assertSame(BelongsToManyTagResource::class, $metadata->relatedResource);
+        $this->assertSame('belongs_to_many_tags', $metadata->relatedTable);
+        $this->assertSame('belongs_to_many_product_tag', $metadata->pivotTable);
+        $this->assertSame('product_id', $metadata->foreignPivotKey);
+        $this->assertSame('tag_id', $metadata->relatedPivotKey);
+        $this->assertSame('id', $metadata->parentKey);
+        $this->assertSame('id', $metadata->relatedKey);
+        $this->assertSame('id', $metadata->recordKeyName);
+        $this->assertSame('name', $metadata->titleAttribute);
+        $this->assertSame(['name', 'slug'], $metadata->searchColumns);
+        $this->assertSame(5, $metadata->maxItems);
     }
 
     public function test_allows_explicit_model_fallback_without_registered_resource(): void
@@ -72,10 +72,10 @@ final class BelongsToManyRelationResolverTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(BelongsToManyTag::class, $metadata->relatedModel);
-        self::assertNull($metadata->relatedResource);
-        self::assertTrue($metadata->allowModelFallback);
-        self::assertTrue($metadata->toPayload()['allow_model_fallback']);
+        $this->assertSame(BelongsToManyTag::class, $metadata->relatedModel);
+        $this->assertNull($metadata->relatedResource);
+        $this->assertTrue($metadata->allowModelFallback);
+        $this->assertTrue($metadata->toPayload()['allow_model_fallback']);
     }
 
     public function test_rejects_non_belongs_to_many_relationships(): void
@@ -128,7 +128,7 @@ final class BelongsToManyRelationResolverTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(BelongsToManyTagResource::class, $metadata->relatedResource);
+        $this->assertSame(BelongsToManyTagResource::class, $metadata->relatedResource);
     }
 
     private function resolver(): BelongsToManyRelationMetadataResolver

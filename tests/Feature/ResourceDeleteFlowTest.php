@@ -31,16 +31,14 @@ final class ResourceDeleteFlowTest extends TestCase
     {
         parent::setUp();
 
-        $this->app->instance('redirect', new class() extends Redirector
-        {
+        $this->app->instance('redirect', new class extends Redirector {
             public function __construct()
             {
             }
 
             public function route($route, $parameters = [], $status = 302, $headers = []): RedirectResponse
             {
-                return new class('/' . ltrim((string) $route, '/'), $status, $headers) extends RedirectResponse
-                {
+                return new class ('/' . ltrim((string) $route, '/'), $status, $headers) extends RedirectResponse {
                     public function with($key, $value = null)
                     {
                         $messages = is_array($key) ? $key : [$key => $value];
@@ -82,10 +80,10 @@ final class ResourceDeleteFlowTest extends TestCase
 
         $response = $this->controller()->destroy($this->deleteRequest($this->deleteResourceClass(), $record->getKey()));
 
-        self::assertSame(302, $response->getStatusCode());
-        self::assertSame('/flashboard.resources.delete_flow_records.index', $response->headers->get('location'));
-        self::assertSame('Record deleted successfully.', $response->headers->get('X-Flashboard-Flash-success'));
-        self::assertSame(0, LazyFilterOptionRecord::query()->count());
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertSame('/flashboard.resources.delete_flow_records.index', $response->headers->get('location'));
+        $this->assertSame('Record deleted successfully.', $response->headers->get('X-Flashboard-Flash-success'));
+        $this->assertSame(0, LazyFilterOptionRecord::query()->count());
     }
 
     public function test_destroy_redirects_with_error_when_database_constraints_block_delete(): void
@@ -110,13 +108,13 @@ final class ResourceDeleteFlowTest extends TestCase
 
         $response = $this->controller()->destroy($this->deleteRequest($this->deleteResourceClass(), $record->getKey()));
 
-        self::assertSame(302, $response->getStatusCode());
-        self::assertSame('/flashboard.resources.delete_flow_records.index', $response->headers->get('location'));
-        self::assertSame(
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertSame('/flashboard.resources.delete_flow_records.index', $response->headers->get('location'));
+        $this->assertSame(
             'Record could not be deleted because related records still reference it.',
             $response->headers->get('X-Flashboard-Flash-error'),
         );
-        self::assertSame(1, LazyFilterOptionRecord::query()->count());
+        $this->assertSame(1, LazyFilterOptionRecord::query()->count());
     }
 
     public function test_destroy_aborts_when_delete_policy_denies_record(): void
@@ -129,10 +127,10 @@ final class ResourceDeleteFlowTest extends TestCase
 
         try {
             $this->controller()->destroy($this->deleteRequest($this->policyDeleteResourceClass(), $record->getKey()));
-            self::fail('Delete should abort when the delete policy denies the record.');
+            $this->fail('Delete should abort when the delete policy denies the record.');
         } catch (\Symfony\Component\HttpKernel\Exception\HttpException $exception) {
-            self::assertSame(403, $exception->getStatusCode());
-            self::assertSame(1, LazyFilterOptionRecord::query()->count());
+            $this->assertSame(403, $exception->getStatusCode());
+            $this->assertSame(1, LazyFilterOptionRecord::query()->count());
         }
     }
 
@@ -146,7 +144,7 @@ final class ResourceDeleteFlowTest extends TestCase
 
         $allowed = (new PolicyBridge())->canDelete($this->policyDeleteResourceClass(), null, $record);
 
-        self::assertTrue($allowed);
+        $this->assertTrue($allowed);
     }
 
     private function controller(): ResourceFormController
@@ -162,7 +160,7 @@ final class ResourceDeleteFlowTest extends TestCase
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function deleteRequest(string $resourceClass, mixed $recordKey): \Illuminate\Http\Request
     {
@@ -177,12 +175,11 @@ final class ResourceDeleteFlowTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function deleteResourceClass(): string
     {
-        return get_class(new class extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return LazyFilterOptionRecord::class;
@@ -196,12 +193,11 @@ final class ResourceDeleteFlowTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function policyDeleteResourceClass(): string
     {
-        return get_class(new class extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return LazyFilterOptionRecord::class;
@@ -221,12 +217,10 @@ final class ResourceDeleteFlowTest extends TestCase
 
     private function authenticator(): PanelAuthenticator
     {
-        return new PanelAuthenticator(new class() implements Factory
-        {
+        return new PanelAuthenticator(new class implements Factory {
             public function guard($name = null): Guard|StatefulGuard
             {
-                return new class() implements StatefulGuard
-                {
+                return new class implements StatefulGuard {
                     public function check(): bool
                     {
                         return false;
@@ -276,12 +270,12 @@ final class ResourceDeleteFlowTest extends TestCase
                     {
                     }
 
-                    public function loginUsingId($id, $remember = false): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function loginUsingId($id, $remember = false): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }
 
-                    public function onceUsingId($id): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function onceUsingId($id): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }
@@ -305,8 +299,7 @@ final class ResourceDeleteFlowTest extends TestCase
 
     private function bindGateDenying(string $deniedAbility): void
     {
-        $this->app->instance(Gate::class, new class($deniedAbility) implements Gate
-        {
+        $this->app->instance(Gate::class, new class ($deniedAbility) implements Gate {
             public function __construct(private readonly string $deniedAbility)
             {
             }
@@ -407,8 +400,7 @@ final class ResourceDeleteFlowTest extends TestCase
 
     private function bindGateAllowingOnlyExpectedRecord(LazyFilterOptionRecord $expectedRecord): void
     {
-        $this->app->instance(Gate::class, new class($expectedRecord) implements Gate
-        {
+        $this->app->instance(Gate::class, new class ($expectedRecord) implements Gate {
             public function __construct(private readonly LazyFilterOptionRecord $expectedRecord)
             {
             }

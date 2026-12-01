@@ -54,7 +54,7 @@ final readonly class ResourceInspector
     /**
      * @param array<array-key, mixed> $nodes
      *
-     * @return list<array<string, string|int|bool|null>>
+     * @return list<array<string, bool|int|string|null>>
      */
     private function nodes(array $nodes): array
     {
@@ -87,7 +87,7 @@ final readonly class ResourceInspector
     }
 
     /**
-     * @param class-string<Resource> $resource
+     * @param class-string<resource> $resource
      *
      * @return list<array<string, mixed>>
      */

@@ -55,7 +55,7 @@ trait InteractsWithFrontendAssets
 
     private function defaultPackageManager(Filesystem $files, ?string $directory = null): string
     {
-        $directory = $directory ?? $this->packageBasePath();
+        $directory ??= $this->packageBasePath();
 
         if ($files->exists($directory . '/bun.lock') || $files->exists($directory . '/bun.lockb')) {
             return 'bun';

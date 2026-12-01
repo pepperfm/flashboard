@@ -35,7 +35,7 @@ final readonly class RelatedTextPath
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param Builder<Model> $parent
      */
     public function query(string $resourceClass, Builder $parent, string $key, ?Authenticatable $user): ?QueryBuilder
@@ -49,7 +49,7 @@ final readonly class RelatedTextPath
             count($segments) < 2
             || count($segments) > 5
             || !$this->access->canViewField($resourceClass, $key, $user)
-            || array_any($segments, static fn (string $segment): bool => preg_match('/^[a-zA-Z_]\w*$/D', $segment) !== 1)
+            || array_any($segments, static fn(string $segment): bool => preg_match('/^[a-zA-Z_]\w*$/D', $segment) !== 1)
         ) {
             return null;
         }
@@ -60,7 +60,7 @@ final readonly class RelatedTextPath
     /**
      * @param Builder<Model> $parent
      * @param list<string> $segments
-     * @param class-string<Resource>|null $resourceClass
+     * @param class-string<resource>|null $resourceClass
      */
     private function resolve(
         Builder $parent,
@@ -84,7 +84,7 @@ final readonly class RelatedTextPath
             return null;
         }
 
-        $relation = Relation::noConstraints(static fn () => $model->{$name}());
+        $relation = Relation::noConstraints(static fn() => $model->{$name}());
         if (!$relation instanceof BelongsTo && !$relation instanceof HasOne) {
             return null;
         }

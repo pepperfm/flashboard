@@ -44,7 +44,7 @@ final readonly class ResourceValidator
     }
 
     /**
-     * @param class-string<Resource> $resource
+     * @param class-string<resource> $resource
      *
      * @return list<Diagnostic>
      */
@@ -85,7 +85,7 @@ final readonly class ResourceValidator
     }
 
     /**
-     * @param class-string<Resource> $resource
+     * @param class-string<resource> $resource
      *
      * @return list<Diagnostic>
      */

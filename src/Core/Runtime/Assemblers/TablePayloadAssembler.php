@@ -13,7 +13,7 @@ use Pepperfm\Flashboard\Core\Tables\Builders\Table;
 final class TablePayloadAssembler
 {
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function assemble(string $resourceClass): TablePayload
     {
@@ -23,7 +23,7 @@ final class TablePayloadAssembler
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function table(string $resourceClass): Table
     {

@@ -13,6 +13,7 @@ final class WorkspacePayloadAssembler
     /**
      * @param class-string<CustomPageContract> $pageClass
      * @param array<string, mixed> $context
+     *
      * @return array<string, mixed>
      */
     public function assemble(string $pageClass, array $context = []): array

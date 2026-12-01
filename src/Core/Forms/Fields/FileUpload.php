@@ -9,14 +9,23 @@ use Pepperfm\Flashboard\Contracts\Forms\FieldRenderer;
 class FileUpload extends Field
 {
     public const string ATTRIBUTE_ACCEPT = 'accept';
+
     public const string ATTRIBUTE_DIRECTORY = 'directory';
+
     public const string ATTRIBUTE_DISK = 'disk';
+
     public const string ATTRIBUTE_MAX_FILES = 'max_files';
+
     public const string ATTRIBUTE_MAX_SIZE = 'max_size';
+
     public const string ATTRIBUTE_MIMES = 'mimes';
+
     public const string ATTRIBUTE_MIME_TYPES = 'mime_types';
+
     public const string ATTRIBUTE_MULTIPLE = 'multiple';
+
     public const string ATTRIBUTE_PREVIEW = 'preview';
+
     public const string ATTRIBUTE_STORE_FILES = 'store_files';
 
     public const string REMOVE_REQUEST_SUFFIX = '__remove';

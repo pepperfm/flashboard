@@ -24,22 +24,6 @@ use Pepperfm\Flashboard\Tests\Fixtures\Resources\SelectionTaggedProductResource;
 
 final class RelationSelectionHttpTest extends TestCase
 {
-    protected function getPackageProviders($app): array
-    {
-        return [FlashboardServiceProvider::class];
-    }
-
-    protected function defineEnvironment($app): void
-    {
-        $app['config']->set('app.key', 'base64:'.base64_encode(random_bytes(32)));
-        $app['config']->set('session.driver', 'array');
-        $app['config']->set('database.default', 'testing');
-        $app['config']->set('database.connections.testing', [
-            'driver' => 'sqlite',
-            'database' => ':memory:',
-        ]);
-    }
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -84,6 +68,22 @@ final class RelationSelectionHttpTest extends TestCase
         $this->app->make(PanelRouteRegistrar::class)->register();
     }
 
+    protected function getPackageProviders($app): array
+    {
+        return [FlashboardServiceProvider::class];
+    }
+
+    protected function defineEnvironment($app): void
+    {
+        $app['config']->set('app.key', 'base64:' . base64_encode(random_bytes(32)));
+        $app['config']->set('session.driver', 'array');
+        $app['config']->set('database.default', 'testing');
+        $app['config']->set('database.connections.testing', [
+            'driver' => 'sqlite',
+            'database' => ':memory:',
+        ]);
+    }
+
     public function test_belongs_to_rejects_query_modifier_and_policy_denials_on_create_and_update(): void
     {
         $allowed = BelongsToCategory::query()->create(['name' => 'Allowed', 'slug' => 'allowed']);
@@ -94,19 +94,19 @@ final class RelationSelectionHttpTest extends TestCase
             $denied = BelongsToCategory::query()->create(['name' => $slug, 'slug' => $slug]);
             $payload = ['name' => 'Changed', 'category_id' => $denied->getKey()];
 
-            $this->getJson($base.'/_relation-options/category_id?search='.$slug)
+            $this->getJson($base . '/_relation-options/category_id?search=' . $slug)
                 ->assertOk()->assertJsonCount(0, 'items');
             $this->postJson($base, $payload)->assertUnprocessable()->assertJsonValidationErrors('category_id');
-            $this->patchJson($base.'/'.$product->getKey(), $payload)
+            $this->patchJson($base . '/' . $product->getKey(), $payload)
                 ->assertUnprocessable()->assertJsonValidationErrors('category_id');
 
-            self::assertSame('Original', $product->refresh()->getAttribute('name'));
-            self::assertSame($allowed->getKey(), $product->getAttribute('category_id'));
+            $this->assertSame('Original', $product->refresh()->getAttribute('name'));
+            $this->assertSame($allowed->getKey(), $product->getAttribute('category_id'));
         }
 
-        self::assertSame(1, BelongsToProduct::query()->count());
+        $this->assertSame(1, BelongsToProduct::query()->count());
         $this->postJson($base, ['name' => 'Allowed product', 'category_id' => $allowed->getKey()])->assertRedirect();
-        self::assertSame(2, BelongsToProduct::query()->count());
+        $this->assertSame(2, BelongsToProduct::query()->count());
     }
 
     public function test_belongs_to_many_denied_record_keeps_scalar_and_pivot_state_unchanged(): void
@@ -120,19 +120,19 @@ final class RelationSelectionHttpTest extends TestCase
             $denied = BelongsToManyTag::query()->create(['name' => $slug, 'slug' => $slug]);
             $payload = ['name' => 'Changed', 'tags' => [$allowed->getKey(), $denied->getKey()]];
 
-            $this->getJson($base.'/_relation-options/tags?search='.$slug)
+            $this->getJson($base . '/_relation-options/tags?search=' . $slug)
                 ->assertOk()->assertJsonCount(0, 'items');
             $this->postJson($base, $payload)->assertUnprocessable()->assertJsonValidationErrors('tags');
-            $this->patchJson($base.'/'.$product->getKey(), $payload)
+            $this->patchJson($base . '/' . $product->getKey(), $payload)
                 ->assertUnprocessable()->assertJsonValidationErrors('tags');
 
-            self::assertSame('Original', $product->refresh()->getAttribute('name'));
-            self::assertSame([$allowed->getKey()], $product->tags()->pluck('belongs_to_many_tags.id')->all());
+            $this->assertSame('Original', $product->refresh()->getAttribute('name'));
+            $this->assertSame([$allowed->getKey()], $product->tags()->pluck('belongs_to_many_tags.id')->all());
         }
 
-        self::assertSame(1, BelongsToManyProduct::query()->count());
-        $this->patchJson($base.'/'.$product->getKey(), ['name' => 'Changed', 'tags' => []])->assertRedirect();
-        self::assertSame(0, $product->tags()->count());
+        $this->assertSame(1, BelongsToManyProduct::query()->count());
+        $this->patchJson($base . '/' . $product->getKey(), ['name' => 'Changed', 'tags' => []])->assertRedirect();
+        $this->assertSame(0, $product->tags()->count());
     }
 
     public function test_selected_form_options_respect_record_and_title_policy_across_users(): void
@@ -146,28 +146,28 @@ final class RelationSelectionHttpTest extends TestCase
         $tagged->tags()->attach([$tag->getKey(), $privateTag->getKey()]);
         $source = $this->app->make(\Pepperfm\Flashboard\Integration\Laravel\DataSources\ResourceFormDataSource::class);
         $single = $source->resolve(SelectionProductResource::class, $product);
-        self::assertNull(array_column($single['fields'], null, 'key')['category_id']['selected_option']);
-        self::assertStringNotContainsString('Private category', json_encode($single, JSON_THROW_ON_ERROR));
+        $this->assertNull(array_column($single['fields'], null, 'key')['category_id']['selected_option']);
+        $this->assertStringNotContainsString('Private category', json_encode($single, JSON_THROW_ON_ERROR));
         $many = $source->resolve(SelectionTaggedProductResource::class, $tagged);
-        self::assertSame([$tag->getKey()], $many['state']['tags']);
-        self::assertStringNotContainsString('Private tag', json_encode($many, JSON_THROW_ON_ERROR));
-        self::assertSame('Allowed tag', array_column($many['fields'], null, 'key')['tags']['selected_options'][0]['label']);
+        $this->assertSame([$tag->getKey()], $many['state']['tags']);
+        $this->assertStringNotContainsString('Private tag', json_encode($many, JSON_THROW_ON_ERROR));
+        $this->assertSame('Allowed tag', array_column($many['fields'], null, 'key')['tags']['selected_options'][0]['label']);
 
         $product->update(['category_id' => $allowed->getKey()]);
         $this->actingAs(new GenericUser(['id' => 1, 'hide_name' => true]));
         $single = $source->resolve(SelectionProductResource::class, $product);
-        self::assertSame((string) $allowed->getKey(), array_column($single['fields'], null, 'key')['category_id']['selected_option']['label']);
-        self::assertStringNotContainsString('Allowed category', json_encode($single, JSON_THROW_ON_ERROR));
+        $this->assertSame((string) $allowed->getKey(), array_column($single['fields'], null, 'key')['category_id']['selected_option']['label']);
+        $this->assertStringNotContainsString('Allowed category', json_encode($single, JSON_THROW_ON_ERROR));
         $many = $source->resolve(SelectionTaggedProductResource::class, $tagged);
-        self::assertSame((string) $tag->getKey(), array_column($many['fields'], null, 'key')['tags']['selected_options'][0]['label']);
-        self::assertStringNotContainsString('Allowed tag', json_encode($many, JSON_THROW_ON_ERROR));
+        $this->assertSame((string) $tag->getKey(), array_column($many['fields'], null, 'key')['tags']['selected_options'][0]['label']);
+        $this->assertStringNotContainsString('Allowed tag', json_encode($many, JSON_THROW_ON_ERROR));
 
         $this->actingAs(new GenericUser(['id' => 2]));
         $single = $source->resolve(SelectionProductResource::class, $product);
-        self::assertNull(array_column($single['fields'], null, 'key')['category_id']['selected_option']);
+        $this->assertNull(array_column($single['fields'], null, 'key')['category_id']['selected_option']);
         $many = $source->resolve(SelectionTaggedProductResource::class, $tagged);
-        self::assertSame([], $many['state']['tags']);
-        self::assertSame([], array_column($many['fields'], null, 'key')['tags']['selected_options']);
+        $this->assertSame([], $many['state']['tags']);
+        $this->assertSame([], array_column($many['fields'], null, 'key')['tags']['selected_options']);
     }
 
     public function test_many_to_many_form_sync_preserves_invisible_existing_membership(): void
@@ -179,18 +179,18 @@ final class RelationSelectionHttpTest extends TestCase
         }
         $product = BelongsToManyProduct::query()->create(['name' => 'Original']);
         $product->tags()->attach([$allowed->getKey(), ...$hidden]);
-        $base = '/admin/resources/selection_tagged_product/'.$product->getKey();
+        $base = '/admin/resources/selection_tagged_product/' . $product->getKey();
 
         $this->patchJson($base, ['name' => 'Changed', 'tags' => []])->assertRedirect();
-        self::assertSame('Changed', $product->refresh()->getAttribute('name'));
-        self::assertSame($hidden, $product->tags()->orderBy('belongs_to_many_tags.id')->pluck('belongs_to_many_tags.id')->all());
+        $this->assertSame('Changed', $product->refresh()->getAttribute('name'));
+        $this->assertSame($hidden, $product->tags()->orderBy('belongs_to_many_tags.id')->pluck('belongs_to_many_tags.id')->all());
 
         $this->patchJson($base, ['name' => 'Changed again', 'tags' => [$allowed->getKey()]])->assertRedirect();
-        self::assertSame([$allowed->getKey(), ...$hidden], $product->tags()->orderBy('belongs_to_many_tags.id')->pluck('belongs_to_many_tags.id')->all());
+        $this->assertSame([$allowed->getKey(), ...$hidden], $product->tags()->orderBy('belongs_to_many_tags.id')->pluck('belongs_to_many_tags.id')->all());
 
         $this->actingAs(new GenericUser(['id' => 2]));
         $this->patchJson($base, ['name' => 'No access to tags', 'tags' => []])->assertRedirect();
-        self::assertSame([$allowed->getKey(), ...$hidden], $product->tags()->orderBy('belongs_to_many_tags.id')->pluck('belongs_to_many_tags.id')->all());
+        $this->assertSame([$allowed->getKey(), ...$hidden], $product->tags()->orderBy('belongs_to_many_tags.id')->pluck('belongs_to_many_tags.id')->all());
     }
 
     public function test_column_metadata_is_isolated_by_connection_and_request_lifetime(): void
@@ -203,17 +203,17 @@ final class RelationSelectionHttpTest extends TestCase
             $table->id();
             $table->integer('tenant_marker');
         });
-        self::assertArrayHasKey('name', $metadata->types($first, 'belongs_to_categories'));
-        self::assertArrayNotHasKey('name', $metadata->types($second, 'belongs_to_categories'));
-        self::assertArrayHasKey('tenant_marker', $metadata->types($second, 'belongs_to_categories'));
+        $this->assertArrayHasKey('name', $metadata->types($first, 'belongs_to_categories'));
+        $this->assertArrayNotHasKey('name', $metadata->types($second, 'belongs_to_categories'));
+        $this->assertArrayHasKey('tenant_marker', $metadata->types($second, 'belongs_to_categories'));
         Schema::table('belongs_to_categories', static function (Blueprint $table): void {
             $table->string('new_column')->nullable();
         });
-        self::assertArrayNotHasKey('new_column', $metadata->types($first, 'belongs_to_categories'));
+        $this->assertArrayNotHasKey('new_column', $metadata->types($first, 'belongs_to_categories'));
         $this->app->forgetScopedInstances();
         $next = $this->app->make(\Pepperfm\Flashboard\Integration\Laravel\DataSources\ColumnMetadata::class);
-        self::assertNotSame($metadata, $next);
-        self::assertArrayHasKey('new_column', $next->types($first, 'belongs_to_categories'));
+        $this->assertNotSame($metadata, $next);
+        $this->assertArrayHasKey('new_column', $next->types($first, 'belongs_to_categories'));
     }
 
     public function test_denied_related_resource_rejects_direct_form_submission(): void
@@ -222,9 +222,9 @@ final class RelationSelectionHttpTest extends TestCase
         $this->actingAs(new GenericUser(['id' => 2]));
 
         $base = '/admin/resources/selection_product';
-        $this->getJson($base.'/_relation-options/category_id')->assertForbidden();
+        $this->getJson($base . '/_relation-options/category_id')->assertForbidden();
         $this->postJson($base, ['name' => 'Denied', 'category_id' => $allowed->getKey()])
             ->assertUnprocessable()->assertJsonValidationErrors('category_id');
-        self::assertSame(0, BelongsToProduct::query()->count());
+        $this->assertSame(0, BelongsToProduct::query()->count());
     }
 }

@@ -13,7 +13,7 @@ use Pepperfm\Flashboard\Core\Runtime\Payloads\DetailPayload;
 final class DetailPayloadAssembler
 {
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function assemble(string $resourceClass): DetailPayload
     {

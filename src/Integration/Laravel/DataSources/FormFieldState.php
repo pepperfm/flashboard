@@ -39,7 +39,7 @@ final class FormFieldState
             }
             if ($this->isBelongsToManyField($field)) {
                 $state[$key] = array_values(array_map(
-                    static fn(array $option): string|int|bool => $option['value'],
+                    static fn(array $option): bool|int|string => $option['value'],
                     (array) Arr::get($field, 'selected_options', []),
                 ));
                 continue;

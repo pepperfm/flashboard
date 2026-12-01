@@ -51,11 +51,10 @@ final class ResourceSecurityHardeningTest extends TestCase
         $gate->method('getPolicyFor')->willReturn(new \stdClass());
         $gate->method('forUser')->willReturnSelf();
         $gate->method('allows')->willReturnCallback(
-            static fn (string $ability): bool => $ability !== 'view-hidden',
+            static fn(string $ability): bool => $ability !== 'view-hidden',
         );
         $this->app->instance(Gate::class, $gate);
-        $this->app->instance('url', new class()
-        {
+        $this->app->instance('url', new class {
             public function route(string $name, array $parameters = [], bool $absolute = true): string
             {
                 return '/' . $name;
@@ -68,9 +67,9 @@ final class ResourceSecurityHardeningTest extends TestCase
         $visible = SecurityRecord::query()->create(['status' => 'visible', 'secret' => 'open']);
         $hidden = SecurityRecord::query()->create(['status' => 'hidden', 'secret' => 'private']);
 
-        self::assertSame($visible->getKey(), SecurityResource::resolveRecord($visible->getKey())?->getKey());
-        self::assertNull(SecurityResource::resolveRecord($hidden->getKey()));
-        self::assertSame(2, SecurityRecord::query()->count());
+        $this->assertSame($visible->getKey(), SecurityResource::resolveRecord($visible->getKey())?->getKey());
+        $this->assertNull(SecurityResource::resolveRecord($hidden->getKey()));
+        $this->assertSame(2, SecurityRecord::query()->count());
     }
 
     public function test_detail_payload_never_serializes_unconfigured_model_attributes(): void
@@ -96,8 +95,8 @@ final class ResourceSecurityHardeningTest extends TestCase
 
         $payload = $datasource->resolve(SecurityResource::class, $record);
 
-        self::assertSame(['id' => $record->getKey()], $payload['record']);
-        self::assertArrayNotHasKey('secret', $payload['record']);
+        $this->assertSame(['id' => $record->getKey()], $payload['record']);
+        $this->assertArrayNotHasKey('secret', $payload['record']);
     }
 
     public function test_hidden_fields_cannot_be_created_through_direct_form_post(): void
@@ -106,12 +105,12 @@ final class ResourceSecurityHardeningTest extends TestCase
 
         try {
             $this->controller()->store($request);
-            self::fail('An unauthorized field must reject the HTTP request.');
+            $this->fail('An unauthorized field must reject the HTTP request.');
         } catch (HttpException $exception) {
-            self::assertSame(403, $exception->getStatusCode());
+            $this->assertSame(403, $exception->getStatusCode());
         }
 
-        self::assertSame(0, SecurityRecord::query()->count());
+        $this->assertSame(0, SecurityRecord::query()->count());
     }
 
     public function test_hidden_fields_cannot_be_overwritten_through_direct_form_patch(): void
@@ -121,12 +120,12 @@ final class ResourceSecurityHardeningTest extends TestCase
 
         try {
             $this->controller()->update($request);
-            self::fail('An unauthorized field must reject the HTTP request.');
+            $this->fail('An unauthorized field must reject the HTTP request.');
         } catch (HttpException $exception) {
-            self::assertSame(403, $exception->getStatusCode());
+            $this->assertSame(403, $exception->getStatusCode());
         }
 
-        self::assertSame('original', $record->fresh()?->getAttribute('secret'));
+        $this->assertSame('original', $record->fresh()?->getAttribute('secret'));
     }
 
     private function controller(): ResourceFormController
@@ -163,7 +162,7 @@ final class ResourceSecurityHardeningTest extends TestCase
             $route->setParameter('record', $recordKey);
         }
 
-        $request->setRouteResolver(static fn (): Route => $route);
+        $request->setRouteResolver(static fn(): Route => $route);
 
         return $request;
     }
@@ -171,9 +170,9 @@ final class ResourceSecurityHardeningTest extends TestCase
 
 final class SecurityRecord extends Model
 {
-    protected $table = 'security_records';
-
     public $timestamps = false;
+
+    protected $table = 'security_records';
 
     protected $guarded = [];
 }

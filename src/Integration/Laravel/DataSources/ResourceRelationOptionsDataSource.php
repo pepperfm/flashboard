@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Pepperfm\Flashboard\Integration\Laravel\DataSources;
 
 use Illuminate\Container\Attributes\Singleton;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Pepperfm\Flashboard\Contracts\Forms\FieldRenderer;
@@ -30,6 +29,7 @@ use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationOptionAccess;
 final readonly class ResourceRelationOptionsDataSource
 {
     private const int MAX_PER_PAGE = 100;
+
     private const int MAX_SELECTED_VALUES = 200;
 
     private RelationOptionAccess $optionAccess;
@@ -45,9 +45,9 @@ final readonly class ResourceRelationOptionsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
-     * @return array{items: list<array{label: string, value: string|int|bool, url?: string}>, meta: array{has_more: bool, next_page: int|null}}
+     * @return array{items: list<array{label: string, value: bool|int|string, url?: string}>, meta: array{has_more: bool, next_page: int|null}}
      */
     public function resolve(string $resourceClass, string $fieldKey, \Illuminate\Http\Request $request): array
     {
@@ -105,10 +105,10 @@ final readonly class ResourceRelationOptionsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, mixed> $field
      *
-     * @return array{items: list<array{label: string, value: string|int|bool, url?: string}>, meta: array{has_more: bool, next_page: int|null}}
+     * @return array{items: list<array{label: string, value: bool|int|string, url?: string}>, meta: array{has_more: bool, next_page: int|null}}
      */
     private function resolveBelongsToMany(
         string $resourceClass,
@@ -243,9 +243,8 @@ final readonly class ResourceRelationOptionsDataSource
             || $renderer === FieldRenderer::RelationMultiSelect->value;
     }
 
-
     /**
-     * @return list<array{label: string, value: string|int|bool, url?: string}>
+     * @return list<array{label: string, value: bool|int|string, url?: string}>
      */
     private function optionRows(
         BelongsToRelationMetadata $metadata,
@@ -260,7 +259,7 @@ final readonly class ResourceRelationOptionsDataSource
         if ($search !== '' && $metadata->searchColumns !== []) {
             $columns = array_values(array_filter(
                 $metadata->searchColumns,
-                fn (string $column): bool => $metadata->relatedResource === null || $this->screenAccessResolver->canViewField($metadata->relatedResource, $column, $user),
+                fn(string $column): bool => $metadata->relatedResource === null || $this->screenAccessResolver->canViewField($metadata->relatedResource, $column, $user),
             ));
             new TypedColumnSearch()->apply($query, $columns, $search);
         }
@@ -271,15 +270,15 @@ final readonly class ResourceRelationOptionsDataSource
             $query,
             $page,
             $perPage,
-            fn (Model $item): ?array => $this->optionFromRecord($metadata, $item, $user),
+            fn(Model $item): ?array => $this->optionFromRecord($metadata, $item, $user),
             $metadata->relatedResource !== null && $metadata->relatedResource::policy() !== null,
         );
     }
 
     /**
-     * @param list<string|int|bool> $selectedValues
+     * @param list<bool|int|string> $selectedValues
      *
-     * @return list<array{label: string, value: string|int|bool, url?: string}>
+     * @return list<array{label: string, value: bool|int|string, url?: string}>
      */
     private function selectedOptions(
         BelongsToRelationMetadata $metadata,
@@ -298,7 +297,7 @@ final readonly class ResourceRelationOptionsDataSource
     /**
      * @param array $records
      *
-     * @return list<array{label: string, value: string|int|bool, url?: string}>
+     * @return list<array{label: string, value: bool|int|string, url?: string}>
      */
     private function optionsFromRecords(
         BelongsToRelationMetadata $metadata,
@@ -322,7 +321,7 @@ final readonly class ResourceRelationOptionsDataSource
     }
 
     /**
-     * @return array{label: string, value: string|int|bool, url?: string}|null
+     * @return array{label: string, value: bool|int|string, url?: string}|null
      */
     private function optionFromRecord(
         BelongsToRelationMetadata $metadata,
@@ -374,7 +373,7 @@ final readonly class ResourceRelationOptionsDataSource
     }
 
     /**
-     * @return list<array{label: string, value: string|int|bool, url?: string}>
+     * @return list<array{label: string, value: bool|int|string, url?: string}>
      */
     private function belongsToManyOptionRows(
         BelongsToManyRelationMetadata $metadata,
@@ -389,7 +388,7 @@ final readonly class ResourceRelationOptionsDataSource
         if ($search !== '' && $metadata->searchColumns !== []) {
             $columns = array_values(array_filter(
                 $metadata->searchColumns,
-                fn (string $column): bool => $metadata->relatedResource === null || $this->screenAccessResolver->canViewField($metadata->relatedResource, $column, $user),
+                fn(string $column): bool => $metadata->relatedResource === null || $this->screenAccessResolver->canViewField($metadata->relatedResource, $column, $user),
             ));
             new TypedColumnSearch()->apply($query, $columns, $search);
         }
@@ -400,15 +399,15 @@ final readonly class ResourceRelationOptionsDataSource
             $query,
             $page,
             $perPage,
-            fn (Model $item): ?array => $this->belongsToManyOptionFromRecord($metadata, $item, $user),
+            fn(Model $item): ?array => $this->belongsToManyOptionFromRecord($metadata, $item, $user),
             $metadata->relatedResource !== null && $metadata->relatedResource::policy() !== null,
         );
     }
 
     /**
-     * @param list<string|int|bool> $selectedValues
+     * @param list<bool|int|string> $selectedValues
      *
-     * @return list<array{label: string, value: string|int|bool, url?: string}>
+     * @return list<array{label: string, value: bool|int|string, url?: string}>
      */
     private function selectedBelongsToManyOptions(
         BelongsToManyRelationMetadata $metadata,
@@ -427,7 +426,7 @@ final readonly class ResourceRelationOptionsDataSource
     /**
      * @param array $records
      *
-     * @return list<array{label: string, value: string|int|bool, url?: string}>
+     * @return list<array{label: string, value: bool|int|string, url?: string}>
      */
     private function belongsToManyOptionsFromRecords(
         BelongsToManyRelationMetadata $metadata,
@@ -451,7 +450,7 @@ final readonly class ResourceRelationOptionsDataSource
     }
 
     /**
-     * @return array{label: string, value: string|int|bool, url?: string}|null
+     * @return array{label: string, value: bool|int|string, url?: string}|null
      */
     private function belongsToManyOptionFromRecord(
         BelongsToManyRelationMetadata $metadata,
@@ -503,14 +502,14 @@ final readonly class ResourceRelationOptionsDataSource
     }
 
     /**
-     * @param list<array{label: string, value: string|int|bool, url?: string}> $items
+     * @param list<array{label: string, value: bool|int|string, url?: string}> $items
      */
-    private function hasOptionValue(array $items, string|int|bool $value): bool
+    private function hasOptionValue(array $items, bool|int|string $value): bool
     {
         return array_any($items, fn($item) => (string) $item['value'] === (string) $value);
     }
 
-    private function scalarValue(mixed $value): string|int|bool|null
+    private function scalarValue(mixed $value): bool|int|string|null
     {
         if (is_string($value) || is_int($value) || is_bool($value)) {
             return $value;
@@ -523,7 +522,7 @@ final readonly class ResourceRelationOptionsDataSource
     }
 
     /**
-     * @return list<string|int|bool>
+     * @return list<bool|int|string>
      */
     private function scalarValues(mixed $value): array
     {

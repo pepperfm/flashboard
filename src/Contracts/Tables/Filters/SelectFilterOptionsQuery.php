@@ -10,7 +10,7 @@ final readonly class SelectFilterOptionsQuery
 {
     /**
      * @param class-string $resourceClass
-     * @param list<string|int|bool> $selectedValues
+     * @param list<bool|int|string> $selectedValues
      */
     public function __construct(
         public string $resourceClass,

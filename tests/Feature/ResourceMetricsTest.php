@@ -64,16 +64,16 @@ final class ResourceMetricsTest extends TestCase
             null,
         );
 
-        self::assertSame(7, $result['period_days']);
-        self::assertSame(
+        $this->assertSame(7, $result['period_days']);
+        $this->assertSame(
             ['metric_records.total', 'metric_records.registrations', 'metric_records.statuses'],
             array_column($result['items'], 'key'),
         );
-        self::assertSame(2, $result['items'][0]['value']);
-        self::assertCount(7, $result['items'][1]['points']);
-        self::assertSame(['label' => '2026-11-14', 'value' => 1], $result['items'][1]['points'][5]);
-        self::assertSame(['label' => '2026-11-15', 'value' => 1], $result['items'][1]['points'][6]);
-        self::assertSame([['label' => 'active', 'value' => 2]], $result['items'][2]['points']);
+        $this->assertSame(2, $result['items'][0]['value']);
+        $this->assertCount(7, $result['items'][1]['points']);
+        $this->assertSame(['label' => '2026-11-14', 'value' => 1], $result['items'][1]['points'][5]);
+        $this->assertSame(['label' => '2026-11-15', 'value' => 1], $result['items'][1]['points'][6]);
+        $this->assertSame([['label' => 'active', 'value' => 2]], $result['items'][2]['points']);
     }
 
     public function test_metric_query_count_and_payload_size_do_not_grow_with_record_count(): void
@@ -105,23 +105,23 @@ final class ResourceMetricsTest extends TestCase
             $connection->flushQueryLog();
         }
 
-        self::assertSame(2, $small['items'][0]['value']);
-        self::assertSame(102, $large['items'][0]['value']);
-        self::assertCount(7, $large['items'][1]['points']);
-        self::assertSame([['label' => 'active', 'value' => 102]], $large['items'][2]['points']);
-        self::assertSame($smallCount, $largeCount);
-        self::assertLessThanOrEqual(7, $largeCount);
-        self::assertLessThanOrEqual(750, strlen(json_encode($large, JSON_THROW_ON_ERROR)));
+        $this->assertSame(2, $small['items'][0]['value']);
+        $this->assertSame(102, $large['items'][0]['value']);
+        $this->assertCount(7, $large['items'][1]['points']);
+        $this->assertSame([['label' => 'active', 'value' => 102]], $large['items'][2]['points']);
+        $this->assertSame($smallCount, $largeCount);
+        $this->assertLessThanOrEqual(7, $largeCount);
+        $this->assertLessThanOrEqual(750, strlen(json_encode($large, JSON_THROW_ON_ERROR)));
     }
 
     public function test_breakdown_labels_normalize_backed_enums_and_null(): void
     {
         $metric = Metric::breakdown('status')->breakdownLabels(['active' => 'Active', 0 => 'Zero']);
 
-        self::assertSame('Active', $metric->resolveBreakdownLabel(MetricTestStatus::Active));
-        self::assertSame('Zero', $metric->resolveBreakdownLabel(0));
-        self::assertSame('—', $metric->resolveBreakdownLabel(null));
-        self::assertSame('other', $metric->resolveBreakdownLabel('other'));
+        $this->assertSame('Active', $metric->resolveBreakdownLabel(MetricTestStatus::Active));
+        $this->assertSame('Zero', $metric->resolveBreakdownLabel(0));
+        $this->assertSame('—', $metric->resolveBreakdownLabel(null));
+        $this->assertSame('other', $metric->resolveBreakdownLabel('other'));
     }
 
     public function test_dashboard_skips_unavailable_resources(): void
@@ -132,8 +132,8 @@ final class ResourceMetricsTest extends TestCase
 
         $result = $this->resolver($registry)->dashboard(Request::create('/admin'), null);
 
-        self::assertCount(3, $result['items']);
-        self::assertSame(30, $result['period_days']);
+        $this->assertCount(3, $result['items']);
+        $this->assertSame(30, $result['period_days']);
     }
 
     public function test_query_extensions_also_scope_metrics(): void
@@ -144,21 +144,21 @@ final class ResourceMetricsTest extends TestCase
             null,
         );
 
-        self::assertSame(2, $result['items'][0]['value']);
+        $this->assertSame(2, $result['items'][0]['value']);
     }
 
     public function test_metric_grid_spans_have_safe_defaults_and_allow_explicit_widths(): void
     {
-        self::assertSame(3, Metric::count('default_count')->toArray()['span']);
-        self::assertSame(6, Metric::trend('default_trend')->toArray()['span']);
-        self::assertSame(6, Metric::breakdown('default_breakdown')->toArray()['span']);
-        self::assertSame(8, Metric::trend('wide')->span(8)->toArray()['span']);
-        self::assertSame(12, Metric::count('full')->span(12)->toArray()['span']);
+        $this->assertSame(3, Metric::count('default_count')->toArray()['span']);
+        $this->assertSame(6, Metric::trend('default_trend')->toArray()['span']);
+        $this->assertSame(6, Metric::breakdown('default_breakdown')->toArray()['span']);
+        $this->assertSame(8, Metric::trend('wide')->span(8)->toArray()['span']);
+        $this->assertSame(12, Metric::count('full')->span(12)->toArray()['span']);
 
         foreach ([0, -1, 13] as $invalid) {
             try {
                 Metric::trend('invalid_span')->span($invalid);
-                self::fail("Span {$invalid} must be rejected.");
+                $this->fail("Span {$invalid} must be rejected.");
             } catch (\InvalidArgumentException) {
                 // Expected: avoid invalid CSS grid spans.
             }
@@ -173,23 +173,23 @@ final class ResourceMetricsTest extends TestCase
             null,
         );
 
-        self::assertSame([3, 8, 6], array_column($result['items'], 'span'));
+        $this->assertSame([3, 8, 6], array_column($result['items'], 'span'));
     }
 
     public function test_untrusted_period_is_bounded_to_supported_values(): void
     {
         $resolver = $this->resolver();
 
-        self::assertSame(30, $resolver->period(Request::create('/admin', 'GET', ['metric_period' => '36500'])));
-        self::assertSame(30, $resolver->period(Request::create('/admin', 'GET', ['metric_period' => ['90']])) );
-        self::assertSame(90, $resolver->period(Request::create('/admin', 'GET', ['metric_period' => '90'])));
+        $this->assertSame(30, $resolver->period(Request::create('/admin', 'GET', ['metric_period' => '36500'])));
+        $this->assertSame(30, $resolver->period(Request::create('/admin', 'GET', ['metric_period' => ['90']])));
+        $this->assertSame(90, $resolver->period(Request::create('/admin', 'GET', ['metric_period' => '90'])));
     }
 
     public function test_unsafe_or_nonexistent_columns_are_rejected(): void
     {
         try {
             Metric::breakdown('unsafe')->column('status); DROP TABLE users; --');
-            self::fail('Unsafe column should be rejected.');
+            $this->fail('Unsafe column should be rejected.');
         } catch (\InvalidArgumentException) {
             // Expected: the API does not accept arbitrary SQL expressions.
         }
@@ -210,28 +210,28 @@ final class ResourceMetricsTest extends TestCase
         $gate->method('getPolicyFor')->willReturn(new \stdClass());
         $gate->method('forUser')->willReturnSelf();
         $gate->method('allows')->willReturnCallback(
-            static fn (string $ability): bool => !in_array($ability, ['view-restricted', 'view-sensitive-metric'], true),
+            static fn(string $ability): bool => !in_array($ability, ['view-restricted', 'view-sensitive-metric'], true),
         );
         $this->app->instance(\Illuminate\Contracts\Auth\Access\Gate::class, $gate);
 
         $result = $this->resolver()->resource(NumericMetricResource::class, Request::create('/admin'), null);
 
-        self::assertSame(['metric_records.revenue', 'metric_records.average'], array_column($result['items'], 'key'));
-        self::assertSame(['30.75', '15.375'], array_column($result['items'], 'value'));
-        self::assertSame([3, 3], array_column($result['items'], 'span'));
+        $this->assertSame(['metric_records.revenue', 'metric_records.average'], array_column($result['items'], 'key'));
+        $this->assertSame(['30.75', '15.375'], array_column($result['items'], 'value'));
+        $this->assertSame([3, 3], array_column($result['items'], 'span'));
     }
 
     public function test_numeric_metric_definition_rejects_chart_and_untrusted_column(): void
     {
         foreach ([
-            fn () => Metric::sum('revenue')->chart('bar'),
-            fn () => Metric::avg('average')->column('SUM(amount)'),
+            fn() => Metric::sum('revenue')->chart('bar'),
+            fn() => Metric::avg('average')->column('SUM(amount)'),
         ] as $invalid) {
             try {
                 $invalid();
-                self::fail('Invalid numeric metric accepted.');
+                $this->fail('Invalid numeric metric accepted.');
             } catch (\InvalidArgumentException $exception) {
-                self::assertNotSame('', $exception->getMessage());
+                $this->assertNotSame('', $exception->getMessage());
             }
         }
     }
@@ -249,9 +249,12 @@ final class ResourceMetricsTest extends TestCase
 
 final class MetricRecord extends Model
 {
-    protected $table = 'metric_records';
     public $timestamps = false;
+
+    protected $table = 'metric_records';
+
     protected $guarded = [];
+
     protected $hidden = ['private_amount'];
 }
 

@@ -14,7 +14,7 @@ final readonly class RegisteredResourceLocator
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     public function resolve(string $identifier): string
     {

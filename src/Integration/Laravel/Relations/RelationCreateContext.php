@@ -10,7 +10,7 @@ use Pepperfm\Flashboard\Contracts\Resources\Resource;
 final readonly class RelationCreateContext
 {
     /**
-     * @param class-string<Resource> $parentResource
+     * @param class-string<resource> $parentResource
      */
     public function __construct(
         public string $parentResource,

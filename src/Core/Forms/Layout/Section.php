@@ -83,7 +83,7 @@ class Section extends SchemaNode
     public function toArray(): array
     {
         $payload = parent::toArray();
-        $payload['kind'] = $payload['kind'] ?? FormSchemaNodeKind::Section->value;
+        $payload['kind'] ??= FormSchemaNodeKind::Section->value;
 
         return $payload;
     }

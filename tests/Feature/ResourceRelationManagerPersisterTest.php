@@ -37,7 +37,7 @@ final class ResourceRelationManagerPersisterTest extends TestCase
 
         $this->persister()->attach(RelationManagerOrderResource::class, $order, 'items', $item->getKey());
 
-        self::assertSame($order->getKey(), $item->refresh()->getAttribute('order_id'));
+        $this->assertSame($order->getKey(), $item->refresh()->getAttribute('order_id'));
     }
 
     public function test_detach_clears_nullable_foreign_key_without_deleting_record(): void
@@ -51,8 +51,8 @@ final class ResourceRelationManagerPersisterTest extends TestCase
 
         $this->persister()->detach(RelationManagerOrderResource::class, $order, 'items', [$item->getKey()]);
 
-        self::assertNull($item->refresh()->getAttribute('order_id'));
-        self::assertSame(1, RelationManagerOrderItem::query()->count());
+        $this->assertNull($item->refresh()->getAttribute('order_id'));
+        $this->assertSame(1, RelationManagerOrderItem::query()->count());
     }
 
     public function test_detach_rejects_non_nullable_foreign_key(): void
@@ -69,7 +69,7 @@ final class ResourceRelationManagerPersisterTest extends TestCase
         try {
             $this->persister()->detach(RelationManagerOrderResource::class, $order, 'items', [$item->getKey()]);
         } finally {
-            self::assertSame($order->getKey(), $item->refresh()->getAttribute('order_id'));
+            $this->assertSame($order->getKey(), $item->refresh()->getAttribute('order_id'));
         }
     }
 
@@ -88,8 +88,8 @@ final class ResourceRelationManagerPersisterTest extends TestCase
 
         $this->persister()->replace(RelationManagerOrderResource::class, $order, 'profile', $replacement->getKey());
 
-        self::assertNull($current->refresh()->getAttribute('order_id'));
-        self::assertSame($order->getKey(), $replacement->refresh()->getAttribute('order_id'));
+        $this->assertNull($current->refresh()->getAttribute('order_id'));
+        $this->assertSame($order->getKey(), $replacement->refresh()->getAttribute('order_id'));
     }
 
     public function test_sync_moves_selected_records_and_detaches_omitted_records(): void
@@ -117,9 +117,9 @@ final class ResourceRelationManagerPersisterTest extends TestCase
             [$moved->getKey(), $orphan->getKey()],
         );
 
-        self::assertNull($omitted->refresh()->getAttribute('order_id'));
-        self::assertSame($firstOrder->getKey(), $moved->refresh()->getAttribute('order_id'));
-        self::assertSame($firstOrder->getKey(), $orphan->refresh()->getAttribute('order_id'));
+        $this->assertNull($omitted->refresh()->getAttribute('order_id'));
+        $this->assertSame($firstOrder->getKey(), $moved->refresh()->getAttribute('order_id'));
+        $this->assertSame($firstOrder->getKey(), $orphan->refresh()->getAttribute('order_id'));
     }
 
     public function test_disabled_attach_mode_fails_closed(): void
@@ -154,21 +154,21 @@ final class ResourceRelationManagerPersisterTest extends TestCase
         $resource = ReadOnlyRelationManagerOrderResource::class;
 
         foreach ([
-            fn () => $persister->attach($resource, $order, 'history', $orphan->getKey()),
-            fn () => $persister->detach($resource, $order, 'history', [$item->getKey()]),
-            fn () => $persister->replace($resource, $order, 'history', $orphan->getKey()),
-            fn () => $persister->sync($resource, $order, 'history', []),
+            fn() => $persister->attach($resource, $order, 'history', $orphan->getKey()),
+            fn() => $persister->detach($resource, $order, 'history', [$item->getKey()]),
+            fn() => $persister->replace($resource, $order, 'history', $orphan->getKey()),
+            fn() => $persister->sync($resource, $order, 'history', []),
         ] as $mutation) {
             try {
                 $mutation();
-                self::fail('Read-only relations must deny mutations.');
+                $this->fail('Read-only relations must deny mutations.');
             } catch (\Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException $exception) {
-                self::assertSame(403, $exception->getStatusCode());
+                $this->assertSame(403, $exception->getStatusCode());
             }
         }
 
-        self::assertSame($order->getKey(), $item->refresh()->getAttribute('order_id'));
-        self::assertNull($orphan->refresh()->getAttribute('order_id'));
+        $this->assertSame($order->getKey(), $item->refresh()->getAttribute('order_id'));
+        $this->assertNull($orphan->refresh()->getAttribute('order_id'));
     }
 
     public function test_scoped_out_selected_records_fail_before_mutation(): void
@@ -194,8 +194,8 @@ final class ResourceRelationManagerPersisterTest extends TestCase
                 [$visible->getKey(), $hidden->getKey()],
             );
         } finally {
-            self::assertSame($order->getKey(), $visible->refresh()->getAttribute('order_id'));
-            self::assertSame($order->getKey(), $hidden->refresh()->getAttribute('order_id'));
+            $this->assertSame($order->getKey(), $visible->refresh()->getAttribute('order_id'));
+            $this->assertSame($order->getKey(), $hidden->refresh()->getAttribute('order_id'));
         }
     }
 
@@ -224,7 +224,7 @@ final class ResourceRelationManagerPersisterTest extends TestCase
                 $blocked->getKey(),
             );
         } finally {
-            self::assertNull($blocked->refresh()->getAttribute('order_id'));
+            $this->assertNull($blocked->refresh()->getAttribute('order_id'));
 
             $this->persister($this->modifiedRegistry())->attach(
                 ModifiedPersisterRelationManagerOrderResource::class,
@@ -232,7 +232,7 @@ final class ResourceRelationManagerPersisterTest extends TestCase
                 'items',
                 $allowed->getKey(),
             );
-            self::assertSame($order->getKey(), $allowed->refresh()->getAttribute('order_id'));
+            $this->assertSame($order->getKey(), $allowed->refresh()->getAttribute('order_id'));
         }
     }
 
@@ -256,7 +256,7 @@ final class ResourceRelationManagerPersisterTest extends TestCase
                 [$hidden->getKey()],
             );
         } finally {
-            self::assertSame($order->getKey(), $hidden->refresh()->getAttribute('order_id'));
+            $this->assertSame($order->getKey(), $hidden->refresh()->getAttribute('order_id'));
         }
     }
 
@@ -392,8 +392,7 @@ final class ScopedRelationManagerOrderItemResource extends Resource
     public static function queryExtensions(): array
     {
         return [
-            new class() implements QueryExtensionContract
-            {
+            new class implements QueryExtensionContract {
                 public function extend(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder
                 {
                     return $query->where('name', '!=', 'Hidden item');
@@ -418,8 +417,8 @@ final class ModifiedPersisterRelationManagerOrderResource extends Resource
                 ->attachable()
                 ->detachable()
                 ->syncable()
-                ->modifyRecordsQueryUsing(static fn (Builder $query): Builder => $query->where('sku', 'visible'))
-                ->modifyAttachOptionsQueryUsing(static fn (Builder $query): Builder => $query->where('sku', 'allowed')),
+                ->modifyRecordsQueryUsing(static fn(Builder $query): Builder => $query->where('sku', 'visible'))
+                ->modifyAttachOptionsQueryUsing(static fn(Builder $query): Builder => $query->where('sku', 'allowed')),
         ];
     }
 }

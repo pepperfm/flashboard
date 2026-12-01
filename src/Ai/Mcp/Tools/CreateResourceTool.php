@@ -21,7 +21,7 @@ final class CreateResourceTool extends HarnessTool
 
     public function handle(\Laravel\Mcp\Request $request): \Laravel\Mcp\Response
     {
-        return $this->respond(static fn (): array => app(\Pepperfm\Flashboard\Ai\ResourceManager::class)->create(
+        return $this->respond(static fn(): array => app(\Pepperfm\Flashboard\Ai\ResourceManager::class)->create(
             $request->all(),
             (string) $request->get('proposal_hash', ''),
         ));

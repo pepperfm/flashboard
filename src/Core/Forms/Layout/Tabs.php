@@ -20,7 +20,7 @@ class Tabs extends SchemaNode
     public function toArray(): array
     {
         $payload = parent::toArray();
-        $payload['kind'] = $payload['kind'] ?? FormSchemaNodeKind::Tabs->value;
+        $payload['kind'] ??= FormSchemaNodeKind::Tabs->value;
 
         return $payload;
     }

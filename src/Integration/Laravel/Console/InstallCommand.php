@@ -9,7 +9,6 @@ use Pepperfm\Flashboard\Core\Panel\DiscoveryTarget;
 use Pepperfm\Flashboard\Integration\Laravel\Console\Concerns\InteractsWithFrontendAssets;
 use Pepperfm\Flashboard\Integration\Laravel\Discovery\AutoDiscoveryScanner;
 use Pepperfm\Flashboard\Integration\Laravel\FlashboardServiceProvider;
-
 use Illuminate\Filesystem\Filesystem;
 
 use function Laravel\Prompts\info;
@@ -87,7 +86,7 @@ final class InstallCommand extends \Illuminate\Console\Command
 
         if ($files->isDirectory($discoveryDirectory)) {
             $discovered = $autoDiscoveryScanner->scan([
-                DiscoveryTarget::make($discoveryDirectory, 'App\\Flashboard'),
+                DiscoveryTarget::make($discoveryDirectory, 'App\Flashboard'),
             ]);
             $resourceCount = count($discovered['resources']);
             $pageCount = count($discovered['pages']);
@@ -130,7 +129,7 @@ final class InstallCommand extends \Illuminate\Console\Command
     private function ensurePanelProvider(Filesystem $files, string $panelPath): string
     {
         $className = $this->providerClassNameForPanelPath($panelPath);
-        $providerClass = 'App\\Providers\\Flashboard\\' . $className;
+        $providerClass = 'App\Providers\Flashboard\\' . $className;
         $targetDirectory = app_path('Providers/Flashboard');
         $targetPath = "$targetDirectory/$className.php";
         $providersPath = base_path('bootstrap/providers.php');
@@ -139,7 +138,7 @@ final class InstallCommand extends \Illuminate\Console\Command
             $files->ensureDirectoryExists($targetDirectory);
             $files->put($targetPath, str_replace(
                 ['{{ namespace }}', '{{ class }}', '{{ path }}'],
-                ['App\\Providers\\Flashboard', $className, trim($panelPath, '/')],
+                ['App\Providers\Flashboard', $className, trim($panelPath, '/')],
                 $files->get(dirname(__DIR__, 4) . '/stubs/panel-provider.stub'),
             ));
 
@@ -164,8 +163,8 @@ final class InstallCommand extends \Illuminate\Console\Command
 
         $segments = preg_split('/[\/_-]+/', $normalizedPath) ?: [];
         $studly = collect($segments)
-            ->filter(static fn (string $segment): bool => $segment !== '')
-            ->map(static fn (string $segment): string => str($segment)->studly()->toString())
+            ->filter(static fn(string $segment): bool => $segment !== '')
+            ->map(static fn(string $segment): string => str($segment)->studly()->toString())
             ->implode('');
 
         return ($studly === '' ? 'Panel' : $studly) . 'PanelProvider';

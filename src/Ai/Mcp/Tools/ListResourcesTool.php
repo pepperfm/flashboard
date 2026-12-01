@@ -18,7 +18,7 @@ final class ListResourcesTool extends HarnessTool
         return $this->respond(static function (): array {
             $resources = app(\Pepperfm\Flashboard\Core\Registry\ResourceRegistry::class)->all();
 
-            return ['resources' => array_map(static fn (string $resource): array => [
+            return ['resources' => array_map(static fn(string $resource): array => [
                 'class' => $resource,
                 'key' => $resource::key(),
                 'model' => $resource::model(),

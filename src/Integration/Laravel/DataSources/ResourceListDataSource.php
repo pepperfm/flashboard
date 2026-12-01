@@ -30,7 +30,7 @@ final readonly class ResourceListDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return array<string, mixed>
      */
@@ -132,7 +132,7 @@ final readonly class ResourceListDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param list<array<string, mixed>> $columns
      *
      * @return list<array<string, mixed>>
@@ -170,10 +170,10 @@ final readonly class ResourceListDataSource
     private function searchableColumns(array $columns): array
     {
         return array_values(array_map(
-            static fn (array $column): string => (string) $column['key'],
+            static fn(array $column): string => (string) $column['key'],
             array_values(array_filter(
                 $columns,
-                static fn (array $column): bool => $column['searchable'] === true,
+                static fn(array $column): bool => $column['searchable'] === true,
             )),
         ));
     }
@@ -186,10 +186,10 @@ final readonly class ResourceListDataSource
     private function sortableColumns(array $columns): array
     {
         return array_values(array_map(
-            static fn (array $column): string => (string) $column['key'],
+            static fn(array $column): string => (string) $column['key'],
             array_values(array_filter(
                 $columns,
-                static fn (array $column): bool => $column['sortable'] === true,
+                static fn(array $column): bool => $column['sortable'] === true,
             )),
         ));
     }

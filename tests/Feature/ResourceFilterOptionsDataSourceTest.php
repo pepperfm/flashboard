@@ -53,7 +53,7 @@ final class ResourceFilterOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'label' => 'archived',
                 'value' => 'archived',
@@ -63,8 +63,8 @@ final class ResourceFilterOptionsDataSourceTest extends TestCase
                 'value' => 'draft',
             ],
         ], $payload['items']);
-        self::assertTrue($payload['meta']['has_more']);
-        self::assertSame(2, $payload['meta']['next_page']);
+        $this->assertTrue($payload['meta']['has_more']);
+        $this->assertSame(2, $payload['meta']['next_page']);
 
         $searchedPayload = $this->dataSource()->resolve(
             LazyFilterOptionsResource::class,
@@ -74,14 +74,14 @@ final class ResourceFilterOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'label' => 'published',
                 'value' => 'published',
             ],
         ], $searchedPayload['items']);
-        self::assertFalse($searchedPayload['meta']['has_more']);
-        self::assertNull($searchedPayload['meta']['next_page']);
+        $this->assertFalse($searchedPayload['meta']['has_more']);
+        $this->assertNull($searchedPayload['meta']['next_page']);
     }
 
     public function test_default_lazy_select_options_hydrate_selected_values(): void
@@ -96,7 +96,7 @@ final class ResourceFilterOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             'label' => 'published',
             'value' => 'published',
         ], $payload['items'][0]);
@@ -114,7 +114,7 @@ final class ResourceFilterOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'label' => 'published',
                 'value' => 'published',
@@ -138,14 +138,14 @@ final class ResourceFilterOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'label' => 'archived',
                 'value' => 4,
             ],
         ], $payload['items']);
-        self::assertFalse($payload['meta']['has_more']);
-        self::assertNull($payload['meta']['next_page']);
+        $this->assertFalse($payload['meta']['has_more']);
+        $this->assertNull($payload['meta']['next_page']);
 
         $selectedPayload = $this->dataSource()->resolve(
             LazyFilterOptionsResource::class,
@@ -157,7 +157,7 @@ final class ResourceFilterOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             'label' => 'review',
             'value' => 3,
         ], $selectedPayload['items'][0]);
@@ -176,14 +176,14 @@ final class ResourceFilterOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'label' => 'SKU needle page 3 selected 42',
                 'value' => 99,
             ],
         ], $payload['items']);
-        self::assertTrue($payload['meta']['has_more']);
-        self::assertSame(4, $payload['meta']['next_page']);
+        $this->assertTrue($payload['meta']['has_more']);
+        $this->assertSame(4, $payload['meta']['next_page']);
     }
 
     public function test_custom_lazy_select_resolver_receives_selected_values(): void
@@ -196,7 +196,7 @@ final class ResourceFilterOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'label' => 'SKU selected 42|43 first 42',
                 'value' => 100,
@@ -216,9 +216,9 @@ final class ResourceFilterOptionsDataSourceTest extends TestCase
 
         $label = $payload['items'][0]['label'];
 
-        self::assertStringContainsString('SKU selected 1|2', $label);
-        self::assertStringContainsString('|200 first 1', $label);
-        self::assertStringNotContainsString('|201', $label);
+        $this->assertStringContainsString('SKU selected 1|2', $label);
+        $this->assertStringContainsString('|200 first 1', $label);
+        $this->assertStringNotContainsString('|201', $label);
     }
 
     public function test_non_lazy_filters_are_not_served_by_the_lazy_options_data_source(): void
@@ -243,12 +243,10 @@ final class ResourceFilterOptionsDataSourceTest extends TestCase
 
     private function authenticator(): PanelAuthenticator
     {
-        return new PanelAuthenticator(new class() implements Factory
-        {
+        return new PanelAuthenticator(new class implements Factory {
             public function guard($name = null): Guard|StatefulGuard
             {
-                return new class() implements StatefulGuard
-                {
+                return new class implements StatefulGuard {
                     public function check(): bool
                     {
                         return false;
@@ -298,12 +296,12 @@ final class ResourceFilterOptionsDataSourceTest extends TestCase
                     {
                     }
 
-                    public function loginUsingId($id, $remember = false): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function loginUsingId($id, $remember = false): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }
 
-                    public function onceUsingId($id): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function onceUsingId($id): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }

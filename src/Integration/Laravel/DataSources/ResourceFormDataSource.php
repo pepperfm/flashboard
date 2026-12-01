@@ -46,7 +46,7 @@ final readonly class ResourceFormDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return array<string, mixed>
      */
@@ -123,7 +123,7 @@ final readonly class ResourceFormDataSource
             'fields' => $fields,
             'defaults' => Arr::only($schema->defaults(), array_column(array_filter(
                 $fields,
-                fn (array $field): bool => !$this->fieldState->isPasswordField($field) && !$this->fieldState->isFileField($field),
+                fn(array $field): bool => !$this->fieldState->isPasswordField($field) && !$this->fieldState->isFileField($field),
             ), 'key')),
             'state' => $state,
             'mode' => $record === null ? 'create' : 'edit',
@@ -156,7 +156,7 @@ final readonly class ResourceFormDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function relationCreateContext(
         \Illuminate\Http\Request $request,
@@ -325,7 +325,7 @@ final readonly class ResourceFormDataSource
 
     /**
      * @param list<array<string, mixed>> $schema
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return list<array<string, mixed>>
      */

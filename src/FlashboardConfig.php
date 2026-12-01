@@ -298,7 +298,7 @@ final class FlashboardConfig
         $config['discovery']['auto'] = [
             'enabled' => $this->autoDiscoveryEnabled,
             'targets' => array_map(
-                static fn (DiscoveryTarget $target): array => $target->toArray(),
+                static fn(DiscoveryTarget $target): array => $target->toArray(),
                 $this->resolvedDiscoveryTargets(),
             ),
             'except' => $this->excludedDiscoveryClasses,
@@ -339,7 +339,7 @@ final class FlashboardConfig
     {
         $this->discoveryTargets[] = DiscoveryTarget::make(
             directory: $directory ?? app_path('Flashboard'),
-            namespace: $namespace ?? 'App\\Flashboard',
+            namespace: $namespace ?? 'App\Flashboard',
             scope: $scope,
         );
         $this->discoveryTargets = $this->uniqueDiscoveryTargets($this->discoveryTargets);
@@ -362,7 +362,7 @@ final class FlashboardConfig
         return [
             DiscoveryTarget::make(
                 directory: app_path('Flashboard'),
-                namespace: 'App\\Flashboard',
+                namespace: 'App\Flashboard',
             ),
         ];
     }
@@ -376,7 +376,7 @@ final class FlashboardConfig
     {
         return array_values(array_filter(
             $values,
-            static fn (string $value): bool => $value !== '',
+            static fn(string $value): bool => $value !== '',
         ));
     }
 

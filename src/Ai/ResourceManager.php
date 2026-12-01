@@ -24,6 +24,7 @@ final readonly class ResourceManager
 
     /**
      * @param array<string, mixed> $spec
+     *
      * @return array<string, mixed>
      */
     public function preview(array $spec): array
@@ -46,6 +47,7 @@ final readonly class ResourceManager
 
     /**
      * @param array<string, mixed> $spec
+     *
      * @return array{path: string, resource: string}
      */
     public function create(array $spec, string $proposalHash): array
@@ -56,7 +58,7 @@ final readonly class ResourceManager
 
         // The stdio server is long-lived; register fresh Resources immediately so
         // subsequent MCP calls can reference them as related Resources.
-        $resourceClass = 'App\\Flashboard\\Ai\\' . $class;
+        $resourceClass = 'App\Flashboard\Ai\\' . $class;
         if (class_exists($resourceClass)) {
             app(ResourceRegistry::class)->register($resourceClass);
         }
@@ -66,6 +68,7 @@ final readonly class ResourceManager
 
     /**
      * @param array<string, mixed> $spec
+     *
      * @return array{path: string, resource: string}
      */
     public function update(array $spec, string $expectedSha, string $proposalHash): array
@@ -74,7 +77,7 @@ final readonly class ResourceManager
         $this->assertProposal($source, $proposalHash);
         $this->store->update($path, $source, $expectedSha, $this->isUnmodifiedGeneratedFile(...));
 
-        return ['path' => $path, 'resource' => 'App\\Flashboard\\Ai\\' . $class];
+        return ['path' => $path, 'resource' => 'App\Flashboard\Ai\\' . $class];
     }
 
     private function assertProposal(string $source, string $proposalHash): void
@@ -140,6 +143,7 @@ final readonly class ResourceManager
 
     /**
      * @param array<string, mixed> $spec
+     *
      * @return array{string, string, string}
      */
     private function compile(array $spec): array
@@ -168,7 +172,7 @@ final readonly class ResourceManager
         // A second resource with the same route key would create ambiguous URLs.
         $key = str($class)->replaceLast('Resource', '')->snake()->value();
         $registered = app(ResourceRegistry::class)->forKey($key);
-        if ($registered !== null && $registered !== 'App\\Flashboard\\Ai\\' . $class) {
+        if ($registered !== null && $registered !== 'App\Flashboard\Ai\\' . $class) {
             throw new \InvalidArgumentException("Another Flashboard resource already uses key [$key].");
         }
 
@@ -323,10 +327,10 @@ final readonly class ResourceManager
             $newEnd--;
         }
 
-        $head = array_map(static fn (string $line): string => ' ' . $line, array_slice($before, max(0, $prefix - 2), min(2, $prefix)));
-        $removed = array_map(static fn (string $line): string => '-' . $line, array_slice($before, $prefix, $oldEnd - $prefix));
-        $added = array_map(static fn (string $line): string => '+' . $line, array_slice($after, $prefix, $newEnd - $prefix));
-        $tail = array_map(static fn (string $line): string => ' ' . $line, array_slice($after, $newEnd, 2));
+        $head = array_map(static fn(string $line): string => ' ' . $line, array_slice($before, max(0, $prefix - 2), min(2, $prefix)));
+        $removed = array_map(static fn(string $line): string => '-' . $line, array_slice($before, $prefix, $oldEnd - $prefix));
+        $added = array_map(static fn(string $line): string => '+' . $line, array_slice($after, $prefix, $newEnd - $prefix));
+        $tail = array_map(static fn(string $line): string => ' ' . $line, array_slice($after, $newEnd, 2));
 
         return implode("\n", ['--- current', '+++ proposed', '@@', ...$head, ...$removed, ...$added, ...$tail]);
     }

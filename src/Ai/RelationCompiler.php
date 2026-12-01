@@ -21,6 +21,7 @@ final class RelationCompiler
 
     /**
      * @param list<mixed> $definitions
+     *
      * @return array{forms: list<string>, managers: list<string>, foreign_keys: array<string, true>}
      */
     public function compile(Model $model, array $definitions): array
@@ -143,7 +144,7 @@ final class RelationCompiler
                 }
 
                 $foreignKeys[$foreignKey] = true;
-                $forms[] = "                BelongsTo::make(" . var_export($foreignKey, true)
+                $forms[] = '                BelongsTo::make(' . var_export($foreignKey, true)
                     . ", $labelPhp)->relationship($namePhp)$suffix,";
                 continue;
             }

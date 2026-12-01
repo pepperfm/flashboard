@@ -41,35 +41,35 @@ final class TypedColumnSearchTest extends TestCase
                 'id' => 'text-key', 'probe_id' => $uuid,
             ]);
 
-            $search = new TypedColumnSearch;
+            $search = new TypedColumnSearch();
             $query = SearchProbeRecord::query()->where('tenant', 1);
             $search->apply($query, ['id', 'title'], $uuid);
-            self::assertSame([$uuid], $query->pluck('id')->all());
+            $this->assertSame([$uuid], $query->pluck('id')->all());
 
             $query = SearchProbeRecord::query()->where('tenant', 1);
             $search->apply($query, ['id'], 'f7f1499b');
-            self::assertSame(0, $query->count());
+            $this->assertSame(0, $query->count());
 
             $query = SearchProbeRecord::query()->where('tenant', 1);
             $search->apply($query, ['id', 'title'], '%');
-            self::assertSame([$uuid], $query->pluck('id')->all());
+            $this->assertSame([$uuid], $query->pluck('id')->all());
 
             $query = SearchProbeRecord::query()->where('tenant', 1);
             $search->apply($query, ['id', 'title'], $other);
-            self::assertSame(0, $query->count());
+            $this->assertSame(0, $query->count());
             $query = SearchProbeRecord::query();
             $query->join('flashboard_search_join as joined', 'joined.probe_id', '=', 'flashboard_search_probe.id');
             $search->apply($query, ['flashboard_search_probe.id', 'joined.id'], 'text');
-            self::assertSame([$uuid], $query->pluck('flashboard_search_probe.id')->all());
+            $this->assertSame([$uuid], $query->pluck('flashboard_search_probe.id')->all());
 
             $query = SearchProbeRecord::query();
             $query->join('flashboard_search_join', 'flashboard_search_join.probe_id', '=', 'flashboard_search_probe.id');
             $search->apply($query, ['flashboard_search_join.probe_id'], 'invalid');
-            self::assertSame(0, $query->count());
+            $this->assertSame(0, $query->count());
             $query = SearchProbeRecord::query();
             $query->join('flashboard_search_join as joined', 'joined.probe_id', '=', 'flashboard_search_probe.id');
             $search->apply($query, ['joined.probe_id'], $uuid);
-            self::assertSame([$uuid], $query->pluck('flashboard_search_probe.id')->all());
+            $this->assertSame([$uuid], $query->pluck('flashboard_search_probe.id')->all());
         } finally {
             $schema->dropIfExists('flashboard_search_join');
             $schema->dropIfExists('flashboard_search_probe');
@@ -79,9 +79,9 @@ final class TypedColumnSearchTest extends TestCase
 
 final class SearchProbeRecord extends Model
 {
+    public $incrementing = false;
+
     protected $table = 'flashboard_search_probe';
 
     protected $keyType = 'string';
-
-    public $incrementing = false;
 }

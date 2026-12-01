@@ -95,15 +95,15 @@ final class ResourceRelationRecordsDataSourceTest extends TestCase
             $payloadsByKey[$payload['key']] = $payload;
         }
 
-        self::assertSame('has_one', $payloadsByKey['profile']['type']);
-        self::assertSame('Profile A', $payloadsByKey['profile']['selected_record']['title']);
-        self::assertSame('/flashboard.resources.relation_manager_order.relations.records', $payloadsByKey['profile']['records_url']);
-        self::assertSame('/flashboard.resources.relation_manager_order.relations.attach-options', $payloadsByKey['profile']['options_url']);
-        self::assertSame('has_many', $payloadsByKey['items']['type']);
-        self::assertSame('Attached item', $payloadsByKey['items']['records'][0]['title']);
-        self::assertSame([], $payloadsByKey['items']['records'][0]['attributes']);
-        self::assertArrayNotHasKey('sku', $payloadsByKey['items']['records'][0]['attributes']);
-        self::assertSame(1, $payloadsByKey['items']['pagination']['current_page']);
+        $this->assertSame('has_one', $payloadsByKey['profile']['type']);
+        $this->assertSame('Profile A', $payloadsByKey['profile']['selected_record']['title']);
+        $this->assertSame('/flashboard.resources.relation_manager_order.relations.records', $payloadsByKey['profile']['records_url']);
+        $this->assertSame('/flashboard.resources.relation_manager_order.relations.attach-options', $payloadsByKey['profile']['options_url']);
+        $this->assertSame('has_many', $payloadsByKey['items']['type']);
+        $this->assertSame('Attached item', $payloadsByKey['items']['records'][0]['title']);
+        $this->assertSame([], $payloadsByKey['items']['records'][0]['attributes']);
+        $this->assertArrayNotHasKey('sku', $payloadsByKey['items']['records'][0]['attributes']);
+        $this->assertSame(1, $payloadsByKey['items']['pagination']['current_page']);
     }
 
     public function test_records_endpoint_loads_paginated_has_many_records(): void
@@ -115,9 +115,9 @@ final class ResourceRelationRecordsDataSourceTest extends TestCase
             \Illuminate\Http\Request::create('/', 'GET', ['per_page' => 1]),
         );
 
-        self::assertSame('items', $payload['key']);
-        self::assertSame('Attached item', $payload['records'][0]['title']);
-        self::assertFalse($payload['pagination']['has_more']);
+        $this->assertSame('items', $payload['key']);
+        $this->assertSame('Attached item', $payload['records'][0]['title']);
+        $this->assertFalse($payload['pagination']['has_more']);
     }
 
     public function test_relation_page_query_count_does_not_grow_with_record_count(): void
@@ -149,14 +149,14 @@ final class ResourceRelationRecordsDataSourceTest extends TestCase
             $connection->flushQueryLog();
         }
 
-        self::assertCount(1, $small['records']);
-        self::assertCount(5, $large['records']);
-        self::assertTrue($large['pagination']['has_more']);
-        self::assertSame(5, $large['pagination']['per_page']);
-        self::assertNotContains($this->orphanItem->getKey(), array_column($large['records'], 'id'));
-        self::assertSame($smallCount, $largeCount);
-        self::assertSame(1, $largeCount, 'A warm relation page is loaded with one query.');
-        self::assertLessThanOrEqual(5000, strlen(json_encode($large, JSON_THROW_ON_ERROR)));
+        $this->assertCount(1, $small['records']);
+        $this->assertCount(5, $large['records']);
+        $this->assertTrue($large['pagination']['has_more']);
+        $this->assertSame(5, $large['pagination']['per_page']);
+        $this->assertNotContains($this->orphanItem->getKey(), array_column($large['records'], 'id'));
+        $this->assertSame($smallCount, $largeCount);
+        $this->assertSame(1, $largeCount, 'A warm relation page is loaded with one query.');
+        $this->assertLessThanOrEqual(5000, strlen(json_encode($large, JSON_THROW_ON_ERROR)));
     }
 
     public function test_attach_options_exclude_currently_attached_records_and_support_search(): void
@@ -168,13 +168,13 @@ final class ResourceRelationRecordsDataSourceTest extends TestCase
             \Illuminate\Http\Request::create('/', 'GET', ['search' => 'orphan']),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'label' => 'Orphan item',
                 'value' => $this->orphanItem->getKey(),
             ],
         ], $payload['items']);
-        self::assertNotContains($this->attachedItem->getKey(), array_column($payload['items'], 'value'));
+        $this->assertNotContains($this->attachedItem->getKey(), array_column($payload['items'], 'value'));
     }
 
     public function test_related_records_are_constrained_by_the_related_resource_query(): void
@@ -190,8 +190,8 @@ final class ResourceRelationRecordsDataSourceTest extends TestCase
             \Illuminate\Http\Request::create('/'),
         );
 
-        self::assertSame([], $payload['records']);
-        self::assertNull($payload['selected_record']);
+        $this->assertSame([], $payload['records']);
+        $this->assertNull($payload['selected_record']);
     }
 
     public function test_relation_records_respect_records_query_modifier(): void
@@ -209,7 +209,7 @@ final class ResourceRelationRecordsDataSourceTest extends TestCase
             \Illuminate\Http\Request::create('/'),
         );
 
-        self::assertSame(['Attached item'], array_column($payload['records'], 'title'));
+        $this->assertSame(['Attached item'], array_column($payload['records'], 'title'));
     }
 
     public function test_relation_attach_options_respect_attach_options_query_modifier(): void
@@ -227,16 +227,16 @@ final class ResourceRelationRecordsDataSourceTest extends TestCase
             \Illuminate\Http\Request::create('/'),
         );
 
-        self::assertSame(['Orphan item'], array_column($payload['items'], 'label'));
+        $this->assertSame(['Orphan item'], array_column($payload['items'], 'label'));
     }
 
     public function test_legacy_relation_payload_factory_stays_backward_compatible(): void
     {
         $payload = (new RelationPayloadFactory())->make(LegacyRelationManagerOrderResource::class, $this->order);
 
-        self::assertSame('items', $payload[0]['key']);
-        self::assertSame('Items', $payload[0]['label']);
-        self::assertSame([
+        $this->assertSame('items', $payload[0]['key']);
+        $this->assertSame('Items', $payload[0]['label']);
+        $this->assertSame([
             [
                 'key' => $this->attachedItem->getKey(),
                 'title' => 'Attached item',
@@ -291,12 +291,10 @@ final class ResourceRelationRecordsDataSourceTest extends TestCase
 
     private function authenticator(): PanelAuthenticator
     {
-        return new PanelAuthenticator(new class() implements Factory
-        {
+        return new PanelAuthenticator(new class implements Factory {
             public function guard($name = null): Guard|StatefulGuard
             {
-                return new class() implements StatefulGuard
-                {
+                return new class implements StatefulGuard {
                     public function check(): bool
                     {
                         return false;
@@ -346,12 +344,12 @@ final class ResourceRelationRecordsDataSourceTest extends TestCase
                     {
                     }
 
-                    public function loginUsingId($id, $remember = false): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function loginUsingId($id, $remember = false): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }
 
-                    public function onceUsingId($id): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function onceUsingId($id): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }
@@ -375,8 +373,7 @@ final class ResourceRelationRecordsDataSourceTest extends TestCase
 
     private function fakeUrlGenerator(): void
     {
-        $this->app->instance('url', new class()
-        {
+        $this->app->instance('url', new class {
             public function route(string $name, array $parameters = [], bool $absolute = true): string
             {
                 return '/' . ltrim($name, '/');
@@ -417,8 +414,8 @@ final class ModifiedRelationManagerOrderResource extends Resource
                 ->attachable()
                 ->detachable()
                 ->syncable()
-                ->modifyRecordsQueryUsing(static fn (Builder $query): Builder => $query->where('sku', 'A-1'))
-                ->modifyAttachOptionsQueryUsing(static fn (Builder $query): Builder => $query->where('sku', 'O-1')),
+                ->modifyRecordsQueryUsing(static fn(Builder $query): Builder => $query->where('sku', 'A-1'))
+                ->modifyAttachOptionsQueryUsing(static fn(Builder $query): Builder => $query->where('sku', 'O-1')),
         ];
     }
 }

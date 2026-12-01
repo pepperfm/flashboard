@@ -35,11 +35,12 @@ final readonly class RelationSelectionValidator
     }
 
     /**
-     * @param list<string|int|bool> $values
-     * @return list<string|int|bool>
+     * @param list<bool|int|string> $values
+     *
+     * @return list<bool|int|string>
      */
     public function authorizedIds(
-        BelongsToRelationMetadata|BelongsToManyRelationMetadata $metadata,
+        BelongsToManyRelationMetadata|BelongsToRelationMetadata $metadata,
         array $values,
         ?\Closure $modifier,
         ?Authenticatable $user,
@@ -60,12 +61,12 @@ final readonly class RelationSelectionValidator
     }
 
     /**
-     * @param list<string|int|bool> $values
+     * @param list<bool|int|string> $values
      *
-     * @return array<string|int, string|int|bool>
+     * @return array<int|string, bool|int|string>
      */
     public function visibleIds(
-        BelongsToRelationMetadata|BelongsToManyRelationMetadata $metadata,
+        BelongsToManyRelationMetadata|BelongsToRelationMetadata $metadata,
         array $values,
         ?\Closure $modifier,
         ?Authenticatable $user,

@@ -10,14 +10,23 @@ use Pepperfm\Flashboard\Contracts\Resources\Resource;
 class BelongsTo extends Field
 {
     public const string ATTRIBUTE_ALLOW_MODEL_FALLBACK = 'allow_model_fallback';
+
     public const string ATTRIBUTE_FOREIGN_KEY = 'foreign_key';
+
     public const string ATTRIBUTE_MODEL = 'related_model';
+
     public const string ATTRIBUTE_OPTIONS_PER_PAGE = 'options_per_page';
+
     public const string ATTRIBUTE_OWNER_KEY = 'owner_key';
+
     public const string ATTRIBUTE_RECORD_KEY_NAME = 'record_key_name';
+
     public const string ATTRIBUTE_RELATED_RESOURCE = 'related_resource';
+
     public const string ATTRIBUTE_RELATIONSHIP = 'relationship';
+
     public const string ATTRIBUTE_SEARCH_COLUMNS = 'search_columns';
+
     public const string ATTRIBUTE_TITLE_ATTRIBUTE = 'title_attribute';
 
     public const int DEFAULT_OPTIONS_PER_PAGE = 15;
@@ -38,7 +47,7 @@ class BelongsTo extends Field
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function resource(string $resourceClass): static
     {
@@ -81,9 +90,9 @@ class BelongsTo extends Field
     }
 
     /**
-     * @param list<string>|string|bool $columns
+     * @param bool|list<string>|string $columns
      */
-    public function searchable(array|string|bool $columns = true): static
+    public function searchable(array|bool|string $columns = true): static
     {
         if ($columns === false) {
             return $this->attribute(self::ATTRIBUTE_SEARCH_COLUMNS, []);
@@ -97,8 +106,8 @@ class BelongsTo extends Field
         return $this->attribute(
             self::ATTRIBUTE_SEARCH_COLUMNS,
             array_values(array_filter(
-                array_map(static fn (string $column): string => trim($column), $columns),
-                static fn (string $column): bool => $column !== '',
+                array_map(static fn(string $column): string => trim($column), $columns),
+                static fn(string $column): bool => $column !== '',
             )),
         );
     }

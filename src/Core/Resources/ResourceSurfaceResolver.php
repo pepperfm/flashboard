@@ -21,7 +21,7 @@ final readonly class ResourceSurfaceResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return array<string, bool>
      */
@@ -40,7 +40,7 @@ final readonly class ResourceSurfaceResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function hasDetailSurfaceForResource(string $resourceClass): bool
     {
@@ -48,7 +48,7 @@ final readonly class ResourceSurfaceResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function hasFormSurfaceForResource(string $resourceClass): bool
     {
@@ -56,7 +56,7 @@ final readonly class ResourceSurfaceResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return list<ActionContract>
      */
@@ -74,7 +74,7 @@ final readonly class ResourceSurfaceResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function findAction(string $resourceClass, string $actionKey): ?ActionContract
     {
@@ -88,7 +88,7 @@ final readonly class ResourceSurfaceResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return list<class-string<PageDefinitionContract>>
      */
@@ -109,7 +109,7 @@ final readonly class ResourceSurfaceResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return list<array<string, mixed>>
      */
@@ -134,7 +134,7 @@ final readonly class ResourceSurfaceResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function hasTableSurface(string $resourceClass): bool
     {
@@ -148,7 +148,7 @@ final readonly class ResourceSurfaceResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function hasFormSurface(string $resourceClass): bool
     {
@@ -164,7 +164,7 @@ final readonly class ResourceSurfaceResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function hasDetailSurface(string $resourceClass): bool
     {

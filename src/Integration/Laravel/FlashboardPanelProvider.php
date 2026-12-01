@@ -34,7 +34,7 @@ abstract class FlashboardPanelProvider extends \Illuminate\Support\ServiceProvid
     }
 
     /**
-     * @return list<class-string<Resource>>
+     * @return list<class-string<resource>>
      */
     public function resources(): array
     {
@@ -87,10 +87,8 @@ abstract class FlashboardPanelProvider extends \Illuminate\Support\ServiceProvid
 
     protected function autoDiscoveryScanner(): AutoDiscoveryScanner
     {
-        /** @var AutoDiscoveryScanner $scanner */
-        $scanner = $this->app->make(AutoDiscoveryScanner::class);
-
-        return $scanner;
+        /* @var AutoDiscoveryScanner $scanner */
+        return $this->app->make(AutoDiscoveryScanner::class);
     }
 
     /**

@@ -26,6 +26,7 @@ use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationQueryModifier;
 final readonly class ResourceRelationAttachOptionsDataSource
 {
     private const int MAX_PER_PAGE = 100;
+
     private const int MAX_SELECTED_VALUES = 200;
 
     public function __construct(
@@ -38,9 +39,9 @@ final readonly class ResourceRelationAttachOptionsDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
-     * @return array{items: list<array{label: string, value: string|int|bool, url?: string}>, meta: array{has_more: bool, next_page: int|null}}
+     * @return array{items: list<array{label: string, value: bool|int|string, url?: string}>, meta: array{has_more: bool, next_page: int|null}}
      */
     public function resolve(string $resourceClass, Model $record, string $relationKey, \Illuminate\Http\Request $request): array
     {
@@ -102,7 +103,7 @@ final readonly class ResourceRelationAttachOptionsDataSource
     }
 
     /**
-     * @return list<array{label: string, value: string|int|bool, url?: string}>
+     * @return list<array{label: string, value: bool|int|string, url?: string}>
      */
     private function optionRows(
         RelationManagerMetadata $metadata,
@@ -118,7 +119,7 @@ final readonly class ResourceRelationAttachOptionsDataSource
         if ($search !== '' && $metadata->searchColumns !== []) {
             $columns = array_values(array_filter(
                 $metadata->searchColumns,
-                fn (string $column): bool => $metadata->relatedResource === null || $this->screenAccessResolver->canViewField($metadata->relatedResource, $column, $user),
+                fn(string $column): bool => $metadata->relatedResource === null || $this->screenAccessResolver->canViewField($metadata->relatedResource, $column, $user),
             ));
             new TypedColumnSearch()->apply($query, $columns, $search);
         }
@@ -129,15 +130,15 @@ final readonly class ResourceRelationAttachOptionsDataSource
             $query,
             $page,
             $perPage,
-            fn (Model $item): ?array => $this->optionFromRecord($metadata, $item, $user),
+            fn(Model $item): ?array => $this->optionFromRecord($metadata, $item, $user),
             $metadata->relatedResource !== null && $metadata->relatedResource::policy() !== null,
         );
     }
 
     /**
-     * @param list<string|int|bool> $selectedValues
+     * @param list<bool|int|string> $selectedValues
      *
-     * @return list<array{label: string, value: string|int|bool, url?: string}>
+     * @return list<array{label: string, value: bool|int|string, url?: string}>
      */
     private function selectedOptions(
         RelationManagerMetadata $metadata,
@@ -161,8 +162,7 @@ final readonly class ResourceRelationAttachOptionsDataSource
         RelationManagerMetadata $metadata,
         Model $record,
         RelationDefinitionContract $relation,
-    ): Builder
-    {
+    ): Builder {
         $query = $metadata->relatedResource !== null
             ? $this->extensionRegistry->extendQuery($metadata->relatedResource, $metadata->relatedResource::query())
             : $metadata->relatedModel::query();
@@ -192,7 +192,7 @@ final readonly class ResourceRelationAttachOptionsDataSource
     /**
      * @param array $records
      *
-     * @return list<array{label: string, value: string|int|bool, url?: string}>
+     * @return list<array{label: string, value: bool|int|string, url?: string}>
      */
     private function optionsFromRecords(
         RelationManagerMetadata $metadata,
@@ -216,7 +216,7 @@ final readonly class ResourceRelationAttachOptionsDataSource
     }
 
     /**
-     * @return array{label: string, value: string|int|bool, url?: string}|null
+     * @return array{label: string, value: bool|int|string, url?: string}|null
      */
     private function optionFromRecord(
         RelationManagerMetadata $metadata,
@@ -269,15 +269,15 @@ final readonly class ResourceRelationAttachOptionsDataSource
     }
 
     /**
-     * @param list<array{label: string, value: string|int|bool, url?: string}> $items
+     * @param list<array{label: string, value: bool|int|string, url?: string}> $items
      */
-    private function hasOptionValue(array $items, string|int|bool $value): bool
+    private function hasOptionValue(array $items, bool|int|string $value): bool
     {
         return array_any($items, fn($item) => (string) $item['value'] === (string) $value);
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return RelationDefinitionContract|null
      */
@@ -314,7 +314,7 @@ final readonly class ResourceRelationAttachOptionsDataSource
         return new RelationManagerMetadataResolver($this->resourceRegistry);
     }
 
-    private function scalarValue(mixed $value): string|int|bool|null
+    private function scalarValue(mixed $value): bool|int|string|null
     {
         if (is_string($value) || is_int($value) || is_bool($value)) {
             return $value;
@@ -327,7 +327,7 @@ final readonly class ResourceRelationAttachOptionsDataSource
     }
 
     /**
-     * @return list<string|int|bool>
+     * @return list<bool|int|string>
      */
     private function scalarValues(mixed $value): array
     {

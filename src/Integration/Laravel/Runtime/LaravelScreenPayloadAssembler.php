@@ -89,7 +89,7 @@ final readonly class LaravelScreenPayloadAssembler
             ]);
         }
 
-        /** @var class-string<Resource>|null $resourceClass */
+        /** @var class-string<resource>|null $resourceClass */
         $resourceClass = $screen->resourceClass();
         $resourcePage = (string) Arr::get($context->request()->route()->defaults, 'flashboard.resource_page', 'index');
         if (!is_string($resourceClass) || $resourceClass === '') {
@@ -315,21 +315,21 @@ final readonly class LaravelScreenPayloadAssembler
 
     /**
      * @param list<ActionContract> $actions
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return list<array<string, mixed>>
      */
     private function assembleActions(array $actions, string $resourceClass, mixed $recordKey = null): array
     {
         return array_values(array_map(
-            fn (ActionContract $action): array => new ResourceActionPayloadAssembler($this->actionPayloadAssembler)
+            fn(ActionContract $action): array => new ResourceActionPayloadAssembler($this->actionPayloadAssembler)
                 ->assemble($action, $resourceClass, $recordKey),
             $actions,
         ));
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return array<string, string|null>
      */

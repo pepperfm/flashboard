@@ -7,14 +7,12 @@ namespace Pepperfm\Flashboard\Tests\Feature;
 use Illuminate\Database\Capsule\Manager as Capsule;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Filesystem\Filesystem;
-use InvalidArgumentException;
 use Pepperfm\Flashboard\Ai\ModelCatalog;
 use Pepperfm\Flashboard\Ai\ResourceManager;
 use Pepperfm\Flashboard\Core\Registry\ResourceRegistry;
 use Pepperfm\Flashboard\Tests\Fixtures\Resources\LazyFilterOptionsResource;
 use Pepperfm\Flashboard\Tests\Fixtures\Models\LazyFilterOptionRecord;
 use Pepperfm\Flashboard\Tests\TestCase;
-use RuntimeException;
 
 final class AiResourceManagerTest extends TestCase
 {
@@ -56,10 +54,10 @@ final class AiResourceManagerTest extends TestCase
         $catalog = $this->catalog();
         $inspection = $catalog->inspect(LazyFilterOptionRecord::class);
 
-        self::assertSame('lazy_filter_option_records', $inspection['table']);
-        self::assertSame('id', $inspection['primary_key']);
-        self::assertContains('status', array_column($inspection['fields'], 'name'));
-        self::assertSame([], $inspection['relations']);
+        $this->assertSame('lazy_filter_option_records', $inspection['table']);
+        $this->assertSame('id', $inspection['primary_key']);
+        $this->assertContains('status', array_column($inspection['fields'], 'name'));
+        $this->assertSame([], $inspection['relations']);
     }
 
     public function test_resource_can_be_previewed_created_and_updated_with_exact_hashes(): void
@@ -68,32 +66,32 @@ final class AiResourceManagerTest extends TestCase
         $spec = $this->spec();
         $preview = $manager->preview($spec);
 
-        self::assertSame('create', $preview['operation']);
-        self::assertTrue($preview['writable']);
-        self::assertNull($preview['expected_sha']);
-        self::assertStringContainsString('+final class StatusesResource', $preview['diff']);
-        self::assertFileDoesNotExist($preview['path']);
+        $this->assertSame('create', $preview['operation']);
+        $this->assertTrue($preview['writable']);
+        $this->assertNull($preview['expected_sha']);
+        $this->assertStringContainsString('+final class StatusesResource', $preview['diff']);
+        $this->assertFileDoesNotExist($preview['path']);
 
         $created = $manager->create($spec, $preview['proposal_hash']);
-        self::assertSame($preview['path'], $created['path']);
-        self::assertFileExists($created['path']);
+        $this->assertSame($preview['path'], $created['path']);
+        $this->assertFileExists($created['path']);
 
         $source = (string) file_get_contents($created['path']);
-        self::assertStringContainsString('return \\Pepperfm\\Flashboard\\Tests\\Fixtures\\Models\\LazyFilterOptionRecord::class;', $source);
-        self::assertStringContainsString("Select::make('status', 'Status')->options(", $source);
-        self::assertStringContainsString("SelectFilter::make('status', 'Status')->options(", $source);
-        self::assertStringContainsString("TextInput::make('status_label', 'Status Label')", $source);
-        self::assertStringContainsString('// @flashboard-ai-fingerprint:', $source);
-        self::assertStringNotContainsString('DeleteAction::make(),', $source);
+        $this->assertStringContainsString('return \Pepperfm\Flashboard\Tests\Fixtures\Models\LazyFilterOptionRecord::class;', $source);
+        $this->assertStringContainsString("Select::make('status', 'Status')->options(", $source);
+        $this->assertStringContainsString("SelectFilter::make('status', 'Status')->options(", $source);
+        $this->assertStringContainsString("TextInput::make('status_label', 'Status Label')", $source);
+        $this->assertStringContainsString('// @flashboard-ai-fingerprint:', $source);
+        $this->assertStringNotContainsString('DeleteAction::make(),', $source);
 
         $spec['fields'][1]['label'] = 'Review Status';
         $updatePreview = $manager->preview($spec);
-        self::assertSame('update', $updatePreview['operation']);
-        self::assertTrue($updatePreview['writable']);
-        self::assertStringContainsString('-                Select::make', $updatePreview['diff']);
+        $this->assertSame('update', $updatePreview['operation']);
+        $this->assertTrue($updatePreview['writable']);
+        $this->assertStringContainsString('-                Select::make', $updatePreview['diff']);
 
         $manager->update($spec, $updatePreview['expected_sha'], $updatePreview['proposal_hash']);
-        self::assertStringContainsString('Review Status', (string) file_get_contents($created['path']));
+        $this->assertStringContainsString('Review Status', (string) file_get_contents($created['path']));
     }
 
     public function test_manual_edits_and_stale_preview_are_never_overwritten(): void
@@ -107,9 +105,9 @@ final class AiResourceManagerTest extends TestCase
         $updatePreview = $manager->preview($spec);
         file_put_contents($created['path'], "\n// local developer edit\n", FILE_APPEND);
 
-        self::assertFalse($manager->preview($spec)['writable']);
+        $this->assertFalse($manager->preview($spec)['writable']);
 
-        $this->expectException(RuntimeException::class);
+        $this->expectException(\RuntimeException::class);
         $manager->update($spec, $updatePreview['expected_sha'], $updatePreview['proposal_hash']);
     }
 
@@ -121,14 +119,14 @@ final class AiResourceManagerTest extends TestCase
 
         try {
             $manager->create($spec, str_repeat('0', 64));
-            self::fail('Unpreviewed hash should be rejected.');
-        } catch (InvalidArgumentException) {
-            self::assertFileDoesNotExist($preview['path']);
+            $this->fail('Unpreviewed hash should be rejected.');
+        } catch (\InvalidArgumentException) {
+            $this->assertFileDoesNotExist($preview['path']);
         }
 
         $manager->create($spec, $preview['proposal_hash']);
 
-        $this->expectException(RuntimeException::class);
+        $this->expectException(\RuntimeException::class);
         $manager->create($spec, $preview['proposal_hash']);
     }
 
@@ -142,8 +140,8 @@ final class AiResourceManagerTest extends TestCase
 
             try {
                 $manager->preview($spec);
-                self::fail("Field [$invalid] should not compile.");
-            } catch (InvalidArgumentException) {
+                $this->fail("Field [$invalid] should not compile.");
+            } catch (\InvalidArgumentException) {
                 // Validation belongs to the compiler, not the agent.
             }
         }
@@ -155,7 +153,7 @@ final class AiResourceManagerTest extends TestCase
         $spec['fields'][2]['name'] = 'id';
         $spec['fields'][2]['form'] = true;
 
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(\InvalidArgumentException::class);
         $manager->preview($spec);
     }
 
@@ -168,7 +166,7 @@ final class AiResourceManagerTest extends TestCase
         $spec = $this->spec();
         $spec['resource'] = 'LazyFilterOptions';
 
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(\InvalidArgumentException::class);
         $this->manager()->preview($spec);
     }
 
@@ -181,9 +179,9 @@ final class AiResourceManagerTest extends TestCase
         (new Filesystem())->ensureDirectoryExists($this->outputDirectory);
         file_put_contents($preview['path'], '<?php // handwritten resource');
 
-        self::assertFalse($manager->preview($spec)['writable']);
+        $this->assertFalse($manager->preview($spec)['writable']);
 
-        $this->expectException(RuntimeException::class);
+        $this->expectException(\RuntimeException::class);
         $manager->update($spec, hash('sha256', '<?php // handwritten resource'), $preview['proposal_hash']);
     }
 
@@ -193,15 +191,15 @@ final class AiResourceManagerTest extends TestCase
         $spec = $this->spec();
         $preview = $manager->preview($spec);
         (new Filesystem())->ensureDirectoryExists($this->outputDirectory);
-        $target = $this->outputDirectory.'/manual.php';
+        $target = $this->outputDirectory . '/manual.php';
         file_put_contents($target, 'manual file');
         symlink($target, $preview['path']);
 
         try {
             $manager->preview($spec);
-            self::fail('Preview must not follow symlinks.');
-        } catch (RuntimeException) {
-            self::assertSame('manual file', file_get_contents($target));
+            $this->fail('Preview must not follow symlinks.');
+        } catch (\RuntimeException) {
+            $this->assertSame('manual file', file_get_contents($target));
         }
 
         unlink($preview['path']);
@@ -211,15 +209,15 @@ final class AiResourceManagerTest extends TestCase
 
         try {
             $manager->create($spec, $preview['proposal_hash']);
-            self::fail('Schema drift must invalidate the preview.');
-        } catch (InvalidArgumentException) {
-            self::assertFileDoesNotExist($preview['path']);
+            $this->fail('Schema drift must invalidate the preview.');
+        } catch (\InvalidArgumentException) {
+            $this->assertFileDoesNotExist($preview['path']);
         }
     }
 
     public function test_model_namespace_is_enforced_before_generation(): void
     {
-        $this->expectException(InvalidArgumentException::class);
+        $this->expectException(\InvalidArgumentException::class);
         $this->manager()->preview([...$this->spec(), 'model' => \Illuminate\Database\Eloquent\Model::class]);
     }
 
@@ -241,9 +239,9 @@ final class AiResourceManagerTest extends TestCase
         foreach ($invalidSpecs as $invalid) {
             try {
                 $manager->preview($invalid);
-                self::fail('Invalid generation specification was accepted.');
-            } catch (InvalidArgumentException $exception) {
-                self::assertNotSame('', $exception->getMessage());
+                $this->fail('Invalid generation specification was accepted.');
+            } catch (\InvalidArgumentException $exception) {
+                $this->assertNotSame('', $exception->getMessage());
             }
         }
     }
@@ -275,7 +273,7 @@ final class AiResourceManagerTest extends TestCase
     {
         return new ModelCatalog(
             __DIR__ . '/../Fixtures/Models',
-            'Pepperfm\\Flashboard\\Tests\\Fixtures\\Models\\',
+            'Pepperfm\Flashboard\Tests\Fixtures\Models\\',
         );
     }
 

@@ -49,5 +49,4 @@ final class FlashboardMcpServer extends Server
 
         return parent::createContext();
     }
-
 }

@@ -7,9 +7,13 @@ namespace Pepperfm\Flashboard\Core\Runtime\Payloads;
 final readonly class TablePayload
 {
     private const string KEY_COLUMNS = 'columns';
+
     private const string KEY_FILTERS = 'filters';
+
     private const string KEY_SCOPES = 'scopes';
+
     private const string KEY_BULK_ACTIONS = 'bulk_actions';
+
     private const string KEY_PAGINATION = 'pagination';
 
     /**
@@ -68,10 +72,10 @@ final readonly class TablePayload
     public function searchableColumns(): array
     {
         return array_values(array_map(
-            static fn (array $column): string => (string) $column['key'],
+            static fn(array $column): string => (string) $column['key'],
             array_values(array_filter(
                 $this->columns(),
-                static fn (array $column): bool => ($column['searchable'] ?? false) === true,
+                static fn(array $column): bool => ($column['searchable'] ?? false) === true,
             )),
         ));
     }
@@ -82,10 +86,10 @@ final readonly class TablePayload
     public function sortableColumns(): array
     {
         return array_values(array_map(
-            static fn (array $column): string => (string) $column['key'],
+            static fn(array $column): string => (string) $column['key'],
             array_values(array_filter(
                 $this->columns(),
-                static fn (array $column): bool => ($column['sortable'] ?? false) === true,
+                static fn(array $column): bool => ($column['sortable'] ?? false) === true,
             )),
         ));
     }

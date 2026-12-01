@@ -42,16 +42,16 @@ final class BelongsToRelationResolverTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame('category_id', $metadata->fieldKey);
-        self::assertSame('category', $metadata->relationship);
-        self::assertSame(BelongsToCategory::class, $metadata->relatedModel);
-        self::assertSame(BelongsToCategoryResource::class, $metadata->relatedResource);
-        self::assertSame('category_id', $metadata->foreignKey);
-        self::assertSame('id', $metadata->ownerKey);
-        self::assertSame('id', $metadata->recordKeyName);
-        self::assertSame('belongs_to_categories', $metadata->relatedTable);
-        self::assertSame('name', $metadata->titleAttribute);
-        self::assertSame(['name', 'slug'], $metadata->searchColumns);
+        $this->assertSame('category_id', $metadata->fieldKey);
+        $this->assertSame('category', $metadata->relationship);
+        $this->assertSame(BelongsToCategory::class, $metadata->relatedModel);
+        $this->assertSame(BelongsToCategoryResource::class, $metadata->relatedResource);
+        $this->assertSame('category_id', $metadata->foreignKey);
+        $this->assertSame('id', $metadata->ownerKey);
+        $this->assertSame('id', $metadata->recordKeyName);
+        $this->assertSame('belongs_to_categories', $metadata->relatedTable);
+        $this->assertSame('name', $metadata->titleAttribute);
+        $this->assertSame(['name', 'slug'], $metadata->searchColumns);
     }
 
     public function test_resolves_foreign_key_when_field_key_is_relationship_name(): void
@@ -63,10 +63,10 @@ final class BelongsToRelationResolverTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame('category', $metadata->fieldKey);
-        self::assertSame('category', $metadata->relationship);
-        self::assertSame('category_id', $metadata->foreignKey);
-        self::assertSame('id', $metadata->ownerKey);
+        $this->assertSame('category', $metadata->fieldKey);
+        $this->assertSame('category', $metadata->relationship);
+        $this->assertSame('category_id', $metadata->foreignKey);
+        $this->assertSame('id', $metadata->ownerKey);
     }
 
     public function test_infers_relationship_from_foreign_key_when_model_fallback_is_explicit(): void
@@ -82,12 +82,12 @@ final class BelongsToRelationResolverTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame('author', $metadata->relationship);
-        self::assertSame(BelongsToCategory::class, $metadata->relatedModel);
-        self::assertSame('author_uuid', $metadata->foreignKey);
-        self::assertSame('uuid', $metadata->ownerKey);
-        self::assertSame('uuid', $metadata->recordKeyName);
-        self::assertTrue($metadata->allowModelFallback);
+        $this->assertSame('author', $metadata->relationship);
+        $this->assertSame(BelongsToCategory::class, $metadata->relatedModel);
+        $this->assertSame('author_uuid', $metadata->foreignKey);
+        $this->assertSame('uuid', $metadata->ownerKey);
+        $this->assertSame('uuid', $metadata->recordKeyName);
+        $this->assertTrue($metadata->allowModelFallback);
     }
 
     public function test_rejects_non_belongs_to_relationships(): void
@@ -140,7 +140,7 @@ final class BelongsToRelationResolverTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(BelongsToCategoryResource::class, $metadata->relatedResource);
+        $this->assertSame(BelongsToCategoryResource::class, $metadata->relatedResource);
     }
 
     private function resolver(): BelongsToRelationMetadataResolver

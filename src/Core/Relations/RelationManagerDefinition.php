@@ -10,22 +10,39 @@ use Pepperfm\Flashboard\Contracts\Resources\Resource;
 abstract class RelationManagerDefinition implements RelationDefinitionContract
 {
     public const string ATTRIBUTE_ATTACHABLE = 'attachable';
+
     public const string ATTRIBUTE_DETACHABLE = 'detachable';
+
     public const string ATTRIBUTE_FOREIGN_KEY = 'foreign_key';
+
     public const string ATTRIBUTE_LOCAL_KEY = 'local_key';
+
     public const string ATTRIBUTE_MODEL = 'related_model';
+
     public const string ATTRIBUTE_PER_PAGE = 'per_page';
+
     public const string ATTRIBUTE_READ_ONLY = 'read_only';
+
     public const string ATTRIBUTE_RECORD_KEY_NAME = 'record_key_name';
+
     public const string ATTRIBUTE_RELATED_RESOURCE = 'related_resource';
+
     public const string ATTRIBUTE_RELATIONSHIP = 'relationship';
+
     public const string ATTRIBUTE_REPLACEABLE = 'replaceable';
+
     public const string ATTRIBUTE_SEARCH_COLUMNS = 'search_columns';
+
     public const string ATTRIBUTE_SHOW_ON_DETAIL = 'show_on_detail';
+
     public const string ATTRIBUTE_SHOW_ON_EDIT = 'show_on_edit';
+
     public const string ATTRIBUTE_SYNCABLE = 'syncable';
+
     public const string ATTRIBUTE_TITLE_ATTRIBUTE = 'title_attribute';
+
     public const string ATTRIBUTE_TYPE = 'type';
+
     public const string ATTRIBUTE_VISIBLE = 'visible';
 
     public const int DEFAULT_PER_PAGE = 10;
@@ -43,7 +60,7 @@ abstract class RelationManagerDefinition implements RelationDefinitionContract
     private string $titleAttribute = 'name';
 
     /**
-     * @var list<string>|bool
+     * @var bool|list<string>
      */
     private array|bool $searchColumns = true;
 
@@ -105,7 +122,7 @@ abstract class RelationManagerDefinition implements RelationDefinitionContract
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function resource(string $resourceClass): static
     {
@@ -143,9 +160,9 @@ abstract class RelationManagerDefinition implements RelationDefinitionContract
     }
 
     /**
-     * @param list<string>|string|bool $columns
+     * @param bool|list<string>|string $columns
      */
-    public function searchable(array|string|bool $columns = true): static
+    public function searchable(array|bool|string $columns = true): static
     {
         if ($columns === false) {
             $this->searchColumns = [];
@@ -160,8 +177,8 @@ abstract class RelationManagerDefinition implements RelationDefinitionContract
 
         $columns = is_string($columns) ? [$columns] : $columns;
         $this->searchColumns = array_values(array_filter(
-            array_map(static fn (string $column): string => trim($column), $columns),
-            static fn (string $column): bool => $column !== '',
+            array_map(static fn(string $column): string => trim($column), $columns),
+            static fn(string $column): bool => $column !== '',
         ));
 
         return $this;

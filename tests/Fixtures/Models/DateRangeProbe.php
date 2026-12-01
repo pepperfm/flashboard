@@ -6,7 +6,7 @@ namespace Pepperfm\Flashboard\Tests\Fixtures\Models;
 
 final class DateRangeProbe extends \Illuminate\Database\Eloquent\Model
 {
-    protected $table = 'flashboard_range_probe';
-
     public $timestamps = false;
+
+    protected $table = 'flashboard_range_probe';
 }

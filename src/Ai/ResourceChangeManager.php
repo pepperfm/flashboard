@@ -23,6 +23,7 @@ final class ResourceChangeManager
 
     /**
      * @param array<string, mixed> $definition
+     *
      * @return array<string, mixed>
      */
     public function previewField(string $resource, array $definition): array
@@ -32,6 +33,7 @@ final class ResourceChangeManager
 
     /**
      * @param array<string, mixed> $definition
+     *
      * @return array<string, mixed>
      */
     public function previewRelation(string $resource, array $definition): array
@@ -41,6 +43,7 @@ final class ResourceChangeManager
 
     /**
      * @param array<string, mixed> $definition
+     *
      * @return array<string, mixed>
      */
     public function addField(string $resource, array $definition, string $expectedSha, string $proposalHash): array
@@ -50,6 +53,7 @@ final class ResourceChangeManager
 
     /**
      * @param array<string, mixed> $definition
+     *
      * @return array<string, mixed>
      */
     public function addRelation(string $resource, array $definition, string $expectedSha, string $proposalHash): array
@@ -59,6 +63,7 @@ final class ResourceChangeManager
 
     /**
      * @param array<string, mixed> $definition
+     *
      * @return array<string, mixed>
      */
     private function preview(string $resource, string $collection, array $definition): array
@@ -75,6 +80,7 @@ final class ResourceChangeManager
 
     /**
      * @param array<string, mixed> $definition
+     *
      * @return array<string, mixed>
      */
     private function apply(
@@ -96,6 +102,7 @@ final class ResourceChangeManager
 
     /**
      * @param array<string, mixed> $definition
+     *
      * @return array<string, mixed>
      */
     private function withAddedDefinition(string $resource, string $collection, array $definition): array

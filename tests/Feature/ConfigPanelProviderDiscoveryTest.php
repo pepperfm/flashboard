@@ -25,24 +25,24 @@ final class ConfigPanelProviderDiscoveryTest extends TestCase
         $fixtureDirectory = __DIR__ . '/../Fixtures/Flashboard';
 
         Flashboard::configure()
-            ->resource('Pepperfm\\Flashboard\\Tests\\Fixtures\\Flashboard\\UsersResource')
+            ->resource('Pepperfm\Flashboard\Tests\Fixtures\Flashboard\UsersResource')
             ->except('IgnoredResource')
             ->except('IconNavigationResource')
-            ->discover($fixtureDirectory, 'Pepperfm\\Flashboard\\Tests\\Fixtures\\Flashboard');
+            ->discover($fixtureDirectory, 'Pepperfm\Flashboard\Tests\Fixtures\Flashboard');
 
         $provider = new ConfigPanelProvider(
             PanelConfig::fromArray(Flashboard::resolvedConfig((array) config('flashboard'))),
             new AutoDiscoveryScanner($this->app->make('log')),
         );
 
-        self::assertSame(
-            ['Pepperfm\\Flashboard\\Tests\\Fixtures\\Flashboard\\UsersResource'],
+        $this->assertSame(
+            ['Pepperfm\Flashboard\Tests\Fixtures\Flashboard\UsersResource'],
             $provider->resources(),
         );
-        self::assertSame(
+        $this->assertSame(
             [
                 DashboardPage::class,
-                'Pepperfm\\Flashboard\\Tests\\Fixtures\\Flashboard\\ReviewQueuePage',
+                'Pepperfm\Flashboard\Tests\Fixtures\Flashboard\ReviewQueuePage',
             ],
             $provider->pages(),
         );

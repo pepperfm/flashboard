@@ -26,7 +26,7 @@ final class AuthorizedOptionPageTest extends TestCase
         }
 
         $paginator = new AuthorizedOptionPage();
-        $map = static fn (Model $model): ?array => $model->getKey() > 120 ? ['id' => $model->getKey()] : null;
+        $map = static fn(Model $model): ?array => $model->getKey() > 120 ? ['id' => $model->getKey()] : null;
         $query = AuthorizedPageRecord::query();
         $query->orderBy('id');
         $first = $paginator->resolve($query, 1, 10, $map, true);
@@ -37,9 +37,9 @@ final class AuthorizedOptionPageTest extends TestCase
         $query->orderBy('id');
         $third = $paginator->resolve($query, 3, 10, $map, true);
 
-        self::assertSame(range(121, 131), array_column($first, 'id'));
-        self::assertSame(range(131, 141), array_column($second, 'id'));
-        self::assertSame(range(141, 150), array_column($third, 'id'));
+        $this->assertSame(range(121, 131), array_column($first, 'id'));
+        $this->assertSame(range(131, 141), array_column($second, 'id'));
+        $this->assertSame(range(141, 150), array_column($third, 'id'));
     }
 }
 

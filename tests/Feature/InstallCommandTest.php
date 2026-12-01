@@ -17,15 +17,15 @@ final class InstallCommandTest extends TestCase
     {
         $attributes = new \ReflectionClass(InstallCommand::class)
             ->getAttributes(\Illuminate\Console\Attributes\Signature::class);
-        self::assertCount(1, $attributes);
+        $this->assertCount(1, $attributes);
 
         $signature = (string) $attributes[0]->getArguments()[0];
 
-        self::assertStringContainsString('{--bun ', $signature);
-        self::assertStringContainsString('{--npm ', $signature);
-        self::assertStringContainsString('{--pnpm ', $signature);
-        self::assertStringContainsString('{--yarn ', $signature);
-        self::assertStringContainsString('{--skip ', $signature);
+        $this->assertStringContainsString('{--bun ', $signature);
+        $this->assertStringContainsString('{--npm ', $signature);
+        $this->assertStringContainsString('{--pnpm ', $signature);
+        $this->assertStringContainsString('{--yarn ', $signature);
+        $this->assertStringContainsString('{--skip ', $signature);
     }
 
     public function test_provider_class_name_is_derived_from_panel_path(): void
@@ -35,10 +35,10 @@ final class InstallCommandTest extends TestCase
             ->getMethod('providerClassNameForPanelPath');
         $method->setAccessible(true);
 
-        self::assertSame('PanelPanelProvider', $method->invoke($command, 'panel'));
-        self::assertSame('AdminPanelProvider', $method->invoke($command, 'admin'));
-        self::assertSame('PartnerBalancePanelProvider', $method->invoke($command, 'partner-balance'));
-        self::assertSame('InternalOpsPanelProvider', $method->invoke($command, 'internal/ops'));
+        $this->assertSame('PanelPanelProvider', $method->invoke($command, 'panel'));
+        $this->assertSame('AdminPanelProvider', $method->invoke($command, 'admin'));
+        $this->assertSame('PartnerBalancePanelProvider', $method->invoke($command, 'partner-balance'));
+        $this->assertSame('InternalOpsPanelProvider', $method->invoke($command, 'internal/ops'));
     }
 
     public function test_panel_path_helper_returns_root_slash_for_empty_path(): void
@@ -48,8 +48,8 @@ final class InstallCommandTest extends TestCase
             ->getMethod('panelPath');
         $method->setAccessible(true);
 
-        self::assertSame('/', $method->invoke($command, ''));
-        self::assertSame('/panel', $method->invoke($command, 'panel'));
+        $this->assertSame('/', $method->invoke($command, ''));
+        $this->assertSame('/panel', $method->invoke($command, 'panel'));
     }
 
     public function test_default_package_manager_prefers_existing_lock_files(): void
@@ -69,11 +69,11 @@ final class InstallCommandTest extends TestCase
 
             $files->put($packageLockPath, '{}');
 
-            self::assertSame('npm', $method->invoke($command, $files, $testDirectory));
+            $this->assertSame('npm', $method->invoke($command, $files, $testDirectory));
 
             $files->put($bunLockPath, '');
 
-            self::assertSame('bun', $method->invoke($command, $files, $testDirectory));
+            $this->assertSame('bun', $method->invoke($command, $files, $testDirectory));
         } finally {
             if ($files->isDirectory($testDirectory)) {
                 $files->deleteDirectory($testDirectory);
@@ -88,10 +88,10 @@ final class InstallCommandTest extends TestCase
             ->getMethod('frontendInstallCommand');
         $method->setAccessible(true);
 
-        self::assertSame(['npm', 'install'], $method->invoke($command, 'npm'));
-        self::assertSame(['pnpm', 'install'], $method->invoke($command, 'pnpm'));
-        self::assertSame(['yarn', 'install'], $method->invoke($command, 'yarn'));
-        self::assertSame(['bun', 'install'], $method->invoke($command, 'bun'));
+        $this->assertSame(['npm', 'install'], $method->invoke($command, 'npm'));
+        $this->assertSame(['pnpm', 'install'], $method->invoke($command, 'pnpm'));
+        $this->assertSame(['yarn', 'install'], $method->invoke($command, 'yarn'));
+        $this->assertSame(['bun', 'install'], $method->invoke($command, 'bun'));
     }
 
     public function test_frontend_build_command_uses_selected_package_manager(): void
@@ -101,16 +101,15 @@ final class InstallCommandTest extends TestCase
             ->getMethod('frontendBuildCommand');
         $method->setAccessible(true);
 
-        self::assertSame(['npm', 'run', 'build'], $method->invoke($command, 'npm'));
-        self::assertSame(['pnpm', 'run', 'build'], $method->invoke($command, 'pnpm'));
-        self::assertSame(['yarn', 'run', 'build'], $method->invoke($command, 'yarn'));
-        self::assertSame(['bun', 'run', 'build'], $method->invoke($command, 'bun'));
+        $this->assertSame(['npm', 'run', 'build'], $method->invoke($command, 'npm'));
+        $this->assertSame(['pnpm', 'run', 'build'], $method->invoke($command, 'pnpm'));
+        $this->assertSame(['yarn', 'run', 'build'], $method->invoke($command, 'yarn'));
+        $this->assertSame(['bun', 'run', 'build'], $method->invoke($command, 'bun'));
     }
 
     public function test_build_assets_publish_refreshes_assets_without_forcing_views(): void
     {
-        $publisher = new class extends Command
-        {
+        $publisher = new class extends Command {
             use InteractsWithFrontendAssets;
 
             /**
@@ -133,9 +132,9 @@ final class InstallCommandTest extends TestCase
 
         $publisher->publishArtifacts();
 
-        self::assertCount(1, $publisher->calls);
-        self::assertSame('flashboard-assets', $publisher->calls[0][1]['--tag'] ?? null);
-        self::assertTrue($publisher->calls[0][1]['--force'] ?? false);
+        $this->assertCount(1, $publisher->calls);
+        $this->assertSame('flashboard-assets', $publisher->calls[0][1]['--tag'] ?? null);
+        $this->assertTrue($publisher->calls[0][1]['--force'] ?? false);
     }
 
     private function makeCommand(): InstallCommand

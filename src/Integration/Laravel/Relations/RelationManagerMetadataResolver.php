@@ -23,7 +23,7 @@ final readonly class RelationManagerMetadataResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, mixed> $definition
      */
     public function resolve(string $resourceClass, array $definition): RelationManagerMetadata
@@ -73,7 +73,7 @@ final readonly class RelationManagerMetadataResolver
             titleAttribute: $titleAttribute,
             searchColumns: $columns === [] ? $this->searchColumns($definition, $orderColumn)
                 : array_values(array_filter($this->searchColumns($definition, $orderColumn),
-                    static fn (string $column): bool => str_contains($column, '.') || in_array($column, $columns, true))),
+                    static fn(string $column): bool => str_contains($column, '.') || in_array($column, $columns, true))),
             perPage: $this->positiveIntegerValue($definition, RelationManagerDefinition::ATTRIBUTE_PER_PAGE)
                 ?? RelationManagerDefinition::DEFAULT_PER_PAGE,
             readOnly: $readOnly,
@@ -89,7 +89,7 @@ final readonly class RelationManagerMetadataResolver
         );
     }
 
-    private function resolveRelation(Model $model, string $relationship): EloquentHasOne|EloquentHasMany
+    private function resolveRelation(Model $model, string $relationship): EloquentHasMany|EloquentHasOne
     {
         if (!method_exists($model, $relationship)) {
             throw new \InvalidArgumentException(sprintf(
@@ -117,7 +117,7 @@ final readonly class RelationManagerMetadataResolver
     /**
      * @param array<string, mixed> $definition
      */
-    private function relationType(array $definition, EloquentHasOne|EloquentHasMany $relation): string
+    private function relationType(array $definition, EloquentHasMany|EloquentHasOne $relation): string
     {
         $type = $this->stringValue($definition, RelationManagerDefinition::ATTRIBUTE_TYPE);
         if ($type === HasOne::TYPE || $type === HasMany::TYPE) {
@@ -132,7 +132,7 @@ final readonly class RelationManagerMetadataResolver
      *
      * @return class-string<\Illuminate\Database\Eloquent\Model>
      */
-    private function relatedModel(array $definition, EloquentHasOne|EloquentHasMany $relation): string
+    private function relatedModel(array $definition, EloquentHasMany|EloquentHasOne $relation): string
     {
         $explicitModel = $this->stringValue($definition, RelationManagerDefinition::ATTRIBUTE_MODEL);
         if ($explicitModel !== null) {
@@ -154,7 +154,7 @@ final readonly class RelationManagerMetadataResolver
      * @param array<string, mixed> $definition
      * @param class-string<\Illuminate\Database\Eloquent\Model> $relatedModel
      *
-     * @return class-string<Resource>|null
+     * @return class-string<resource>|null
      */
     private function relatedResource(array $definition, string $relatedModel): ?string
     {
@@ -203,8 +203,8 @@ final readonly class RelationManagerMetadataResolver
         $columns = is_string($columns) ? [$columns] : (array) $columns;
 
         return array_values(array_filter(
-            array_map(static fn (mixed $column): string => trim((string) $column), $columns),
-            static fn (string $column): bool => $column !== '',
+            array_map(static fn(mixed $column): string => trim((string) $column), $columns),
+            static fn(string $column): bool => $column !== '',
         ));
     }
 

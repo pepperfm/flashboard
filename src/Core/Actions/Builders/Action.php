@@ -33,11 +33,20 @@ final class Action implements FormActionContract
 
     private ?\Closure $authorization = null;
 
-    private FormContract|\Closure|null $form = null;
+    private \Closure|FormContract|null $form = null;
 
     private ?string $modalDescription = null;
 
-    public function form(FormContract|callable $form): static
+    private ?string $successMessage = null;
+
+    private ?string $redirectTo = null;
+
+    private function __construct(
+        private readonly string $key,
+    ) {
+    }
+
+    public function form(callable|FormContract $form): static
     {
         $this->form = $form instanceof FormContract ? $form : $form(...);
 
@@ -59,15 +68,6 @@ final class Action implements FormActionContract
         $this->modalDescription = $description;
 
         return $this;
-    }
-
-    private ?string $successMessage = null;
-
-    private ?string $redirectTo = null;
-
-    private function __construct(
-        private readonly string $key,
-    ) {
     }
 
     public static function make(string $key): static

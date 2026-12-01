@@ -23,7 +23,7 @@ final class TableFilterPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(
+        $this->assertSame(
             [
                 [
                     'key' => 'created_at',
@@ -47,7 +47,7 @@ final class TableFilterPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'key' => 'published',
                 'label' => 'Published',
@@ -67,7 +67,7 @@ final class TableFilterPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(
+        $this->assertSame(
             [
                 [
                     'key' => 'email',
@@ -91,7 +91,7 @@ final class TableFilterPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'key' => 'email',
                 'label' => 'Email',
@@ -114,7 +114,7 @@ final class TableFilterPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'key' => 'email',
                 'label' => 'Email',
@@ -140,7 +140,7 @@ final class TableFilterPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame(
+        $this->assertSame(
             [
                 [
                     'key' => 'status',
@@ -172,7 +172,7 @@ final class TableFilterPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertTrue($payload->filters()[0]['searchable']);
+        $this->assertTrue($payload->filters()[0]['searchable']);
     }
 
     public function test_select_filters_can_target_a_different_query_column(): void
@@ -191,8 +191,8 @@ final class TableFilterPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame('id', $payload->filters()[0]['query_column']);
-        self::assertSame([
+        $this->assertSame('id', $payload->filters()[0]['query_column']);
+        $this->assertSame([
             1 => 'SKU-1',
             2 => 'SKU-2',
         ], $payload->filters()[0]['options']);
@@ -214,7 +214,7 @@ final class TableFilterPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'key' => 'status',
                 'label' => 'Status',
@@ -240,7 +240,7 @@ final class TableFilterPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'key' => 'status',
                 'label' => 'Status',
@@ -256,7 +256,7 @@ final class TableFilterPayloadTest extends TestCase
                 ->filters([
                     SelectFilter::make('status')
                         ->label('Status')
-                        ->lazy(static fn (): array => [
+                        ->lazy(static fn(): array => [
                             [
                                 'label' => 'Draft',
                                 'value' => 'draft',
@@ -266,7 +266,7 @@ final class TableFilterPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'key' => 'status',
                 'label' => 'Status',
@@ -291,7 +291,7 @@ final class TableFilterPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'key' => 'sku',
                 'label' => 'SKU',
@@ -318,7 +318,7 @@ final class TableFilterPayloadTest extends TestCase
                 ->toArray(),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'key' => 'status',
                 'label' => 'Status',

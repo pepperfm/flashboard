@@ -29,27 +29,11 @@ final class AiGeneratedResourceHttpTest extends TestCase
 {
     private string $directory;
 
-    protected function getPackageProviders($app): array
-    {
-        return [FlashboardServiceProvider::class];
-    }
-
-    protected function defineEnvironment($app): void
-    {
-        $app['config']->set('app.key', 'base64:'.base64_encode(random_bytes(32)));
-        $app['config']->set('session.driver', 'array');
-        $app['config']->set('database.default', 'testing');
-        $app['config']->set('database.connections.testing', [
-            'driver' => 'sqlite',
-            'database' => ':memory:',
-        ]);
-    }
-
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->directory = sys_get_temp_dir().'/flashboard-ai-http-'.bin2hex(random_bytes(8));
+        $this->directory = sys_get_temp_dir() . '/flashboard-ai-http-' . bin2hex(random_bytes(8));
         Schema::create('ai_probe_records', static function (Blueprint $table): void {
             $table->id();
             $table->string('name');
@@ -71,6 +55,22 @@ final class AiGeneratedResourceHttpTest extends TestCase
         parent::tearDown();
     }
 
+    protected function getPackageProviders($app): array
+    {
+        return [FlashboardServiceProvider::class];
+    }
+
+    protected function defineEnvironment($app): void
+    {
+        $app['config']->set('app.key', 'base64:' . base64_encode(random_bytes(32)));
+        $app['config']->set('session.driver', 'array');
+        $app['config']->set('database.default', 'testing');
+        $app['config']->set('database.connections.testing', [
+            'driver' => 'sqlite',
+            'database' => ':memory:',
+        ]);
+    }
+
     public function test_generated_read_only_resource_denies_standard_mutations(): void
     {
         $resource = $this->generate('AiReadOnlyProbe', true);
@@ -79,33 +79,33 @@ final class AiGeneratedResourceHttpTest extends TestCase
         ]);
         $base = '/admin/resources/ai_read_only_probe';
 
-        self::assertTrue($resource::isReadOnly());
-        self::assertSame([], $resource::form(Form::make())->fieldSchema());
-        self::assertSame([], $resource::actions());
+        $this->assertTrue($resource::isReadOnly());
+        $this->assertSame([], $resource::form(Form::make())->fieldSchema());
+        $this->assertSame([], $resource::actions());
         $this->getJson($base)->assertOk()
             ->assertJsonPath('payload.metrics.items.0.value', 1);
         $range = http_build_query(['filters' => ['occurred_on' => ['start' => '2026-11-25', 'end' => '2026-11-25']]]);
-        $this->getJson($base.'?'.$range)->assertOk()
+        $this->getJson($base . '?' . $range)->assertOk()
             ->assertJsonPath('payload.table.dataset.pagination.total', 0)
             ->assertJsonPath('payload.metrics.items.3.value', '0')
             ->assertJsonPath('payload.metrics.items.4.value', '0.0');
-        $this->getJson($base.'?filters[occurred_on][start]=2026-11-26')->assertStatus(422);
-        $this->getJson($base.'/'.$record->getKey())->assertOk();
-        self::assertFalse(Route::has('flashboard.resources.ai_read_only_probe.store'));
-        self::assertFalse(Route::has('flashboard.resources.ai_read_only_probe.update'));
-        self::assertFalse(Route::has('flashboard.resources.ai_read_only_probe.destroy'));
+        $this->getJson($base . '?filters[occurred_on][start]=2026-11-26')->assertStatus(422);
+        $this->getJson($base . '/' . $record->getKey())->assertOk();
+        $this->assertFalse(Route::has('flashboard.resources.ai_read_only_probe.store'));
+        $this->assertFalse(Route::has('flashboard.resources.ai_read_only_probe.update'));
+        $this->assertFalse(Route::has('flashboard.resources.ai_read_only_probe.destroy'));
         $this->postJson($base, [])->assertStatus(405);
-        $this->patchJson($base.'/'.$record->getKey(), ['name' => 'Changed'])->assertStatus(405);
-        $this->deleteJson($base.'/'.$record->getKey())->assertStatus(405);
-        self::assertSame('Original', $record->refresh()->getAttribute('name'));
+        $this->patchJson($base . '/' . $record->getKey(), ['name' => 'Changed'])->assertStatus(405);
+        $this->deleteJson($base . '/' . $record->getKey())->assertStatus(405);
+        $this->assertSame('Original', $record->refresh()->getAttribute('name'));
     }
 
     public function test_generated_enum_options_validate_backing_values_and_filters(): void
     {
-        $catalog = new ModelCatalog(null, 'Pepperfm\\Flashboard\\Tests\\Fixtures\\Models\\');
+        $catalog = new ModelCatalog(null, 'Pepperfm\Flashboard\Tests\Fixtures\Models\\');
         $state = collect($catalog->inspect(AiProbeRecord::class)['fields'])->firstWhere('name', 'state');
-        self::assertSame('int', $state['enum']['backing']);
-        self::assertSame([['value' => 0, 'label' => 'Draft'], ['value' => 1, 'label' => 'Published']], $state['enum']['cases']);
+        $this->assertSame('int', $state['enum']['backing']);
+        $this->assertSame([['value' => 0, 'label' => 'Draft'], ['value' => 1, 'label' => 'Published']], $state['enum']['cases']);
 
         $resource = $this->generate('AiWritableProbe', false);
         $field = collect($resource::form(Form::make())->fieldSchema())->firstWhere('key', 'state');
@@ -114,8 +114,8 @@ final class AiGeneratedResourceHttpTest extends TestCase
             ['value' => 0, 'label' => 'Draft'],
             ['value' => 1, 'label' => 'Published'],
         ];
-        self::assertSame($items, $field['options']);
-        self::assertSame($items, $filter['options']);
+        $this->assertSame($items, $field['options']);
+        $this->assertSame($items, $filter['options']);
         $base = '/admin/resources/ai_writable_probe';
         $payload = ['name' => 'Generated', 'state' => 1, 'occurred_on' => '2026-11-26'];
 
@@ -123,9 +123,9 @@ final class AiGeneratedResourceHttpTest extends TestCase
             ->assertJsonValidationErrors('state');
         $this->postJson($base, $payload)->assertRedirect();
         $this->assertDatabaseHas('ai_probe_records', ['name' => 'Generated', 'state' => 1]);
-        $this->getJson($base.'?filters[state]=1')->assertOk()
+        $this->getJson($base . '?filters[state]=1')->assertOk()
             ->assertJsonPath('payload.table.dataset.pagination.total', 1);
-        $this->getJson($base.'?filters[occurred_on]=2026-11-25')->assertOk()
+        $this->getJson($base . '?filters[occurred_on]=2026-11-25')->assertOk()
             ->assertJsonPath('payload.table.dataset.pagination.total', 0);
         $this->getJson($base)->assertOk()
             ->assertJsonPath('payload.metrics.items.2.points.0.label', 'Published');
@@ -173,7 +173,7 @@ final class AiGeneratedResourceHttpTest extends TestCase
             'name' => 'Original', 'state' => 0, 'occurred_on' => '2026-11-26',
         ]);
         $base = '/admin/resources/policy_read_only_probe';
-        $detail = $base.'/'.$record->getKey();
+        $detail = $base . '/' . $record->getKey();
 
         $this->getJson($base)->assertOk()
             ->assertJsonPath('payload.resource.routes.create', null)
@@ -182,14 +182,14 @@ final class AiGeneratedResourceHttpTest extends TestCase
         $this->getJson($detail)->assertOk()
             ->assertJsonPath('payload.resource.routes.edit', null)
             ->assertJsonPath('payload.detail.routes.edit', null);
-        $this->getJson($base.'/create')->assertForbidden();
-        $this->getJson($detail.'/edit')->assertForbidden();
+        $this->getJson($base . '/create')->assertForbidden();
+        $this->getJson($detail . '/edit')->assertForbidden();
     }
 
-    /** @return class-string<Resource> */
+    /** @return class-string<resource> */
     private function generate(string $name, bool $readOnly): string
     {
-        $catalog = new ModelCatalog(null, 'Pepperfm\\Flashboard\\Tests\\Fixtures\\Models\\');
+        $catalog = new ModelCatalog(null, 'Pepperfm\Flashboard\Tests\Fixtures\Models\\');
         $manager = new ResourceManager($catalog, new Filesystem(), $this->directory);
         $spec = [
             'resource' => $name,
@@ -213,7 +213,7 @@ final class AiGeneratedResourceHttpTest extends TestCase
         $result = $manager->create($spec, $preview['proposal_hash']);
         require $result['path'];
         $resource = $result['resource'];
-        self::assertTrue(is_subclass_of($resource, Resource::class));
+        $this->assertTrue(is_subclass_of($resource, Resource::class));
         $this->app->make(ResourceRegistry::class)->register($resource);
         $this->app->make(PanelRouteRegistrar::class)->register();
 

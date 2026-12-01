@@ -134,7 +134,7 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'label' => 'Software',
                 'value' => $this->software->getKey(),
@@ -146,8 +146,8 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
                 'url' => '/flashboard.resources.belongs_to_category.detail',
             ],
         ], $payload['items']);
-        self::assertTrue($payload['meta']['has_more']);
-        self::assertSame(2, $payload['meta']['next_page']);
+        $this->assertTrue($payload['meta']['has_more']);
+        $this->assertSame(2, $payload['meta']['next_page']);
 
         $searchedPayload = $this->dataSource($this->defaultRegistry())->resolve(
             BelongsToProductResource::class,
@@ -157,23 +157,23 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'label' => 'Software',
                 'value' => $this->software->getKey(),
                 'url' => '/flashboard.resources.belongs_to_category.detail',
             ],
         ], $searchedPayload['items']);
-        self::assertFalse($searchedPayload['meta']['has_more']);
-        self::assertNull($searchedPayload['meta']['next_page']);
+        $this->assertFalse($searchedPayload['meta']['has_more']);
+        $this->assertNull($searchedPayload['meta']['next_page']);
     }
 
     public function test_policy_filtered_options_paginate_visible_rows(): void
     {
-        $gate = new \Illuminate\Auth\Access\Gate($this->app, static fn () => null);
+        $gate = new \Illuminate\Auth\Access\Gate($this->app, static fn() => null);
         $gate->policy(BelongsToCategory::class, PagedRelationCategoryPolicy::class);
         $this->app->instance(Gate::class, $gate);
-        for ($i = 0; $i < 12; ++$i) {
+        for ($i = 0; $i < 12; $i++) {
             BelongsToCategory::query()->create(['name' => 'A denied ' . $i, 'visible' => false]);
         }
         $registry = $this->defaultRegistry();
@@ -185,11 +185,11 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
         $second = $dataSource->resolve(PagedRelationProductResource::class, 'category_id',
             \Illuminate\Http\Request::create('/', 'GET', ['page' => 2, 'per_page' => 1]));
 
-        self::assertSame(['Hardware'], array_column($first['items'], 'label'));
-        self::assertTrue($first['meta']['has_more']);
-        self::assertSame(2, $first['meta']['next_page']);
-        self::assertSame(['Software'], array_column($second['items'], 'label'));
-        self::assertFalse($second['meta']['has_more']);
+        $this->assertSame(['Hardware'], array_column($first['items'], 'label'));
+        $this->assertTrue($first['meta']['has_more']);
+        $this->assertSame(2, $first['meta']['next_page']);
+        $this->assertSame(['Software'], array_column($second['items'], 'label'));
+        $this->assertFalse($second['meta']['has_more']);
     }
 
     public function test_relation_options_reject_non_belongs_to_fields(): void
@@ -239,9 +239,9 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
 
         $labels = array_column($payload['items'], 'label');
 
-        self::assertNotContains('Hidden', $labels);
-        self::assertContains('Hardware', $labels);
-        self::assertContains('Software', $labels);
+        $this->assertNotContains('Hidden', $labels);
+        $this->assertContains('Hardware', $labels);
+        $this->assertContains('Software', $labels);
     }
 
     public function test_relation_options_respect_field_query_modifier_for_options_and_selected_values(): void
@@ -258,9 +258,9 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
         );
         $labels = array_column($payload['items'], 'label');
 
-        self::assertNotContains('Hidden', $labels);
-        self::assertContains('Hardware', $labels);
-        self::assertContains('Software', $labels);
+        $this->assertNotContains('Hidden', $labels);
+        $this->assertContains('Hardware', $labels);
+        $this->assertContains('Software', $labels);
     }
 
     public function test_relation_options_use_last_duplicate_field_query_modifier(): void
@@ -275,9 +275,9 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
         );
         $labels = array_column($payload['items'], 'label');
 
-        self::assertNotContains('Hidden', $labels);
-        self::assertContains('Hardware', $labels);
-        self::assertContains('Software', $labels);
+        $this->assertNotContains('Hidden', $labels);
+        $this->assertContains('Hardware', $labels);
+        $this->assertContains('Software', $labels);
     }
 
     public function test_belongs_to_many_options_are_searchable_paginated_and_hydrate_selected_values(): void
@@ -292,7 +292,7 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'label' => 'Software',
                 'value' => $this->tagSoftware->getKey(),
@@ -304,8 +304,8 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
                 'url' => '/flashboard.resources.belongs_to_many_tag.detail',
             ],
         ], $payload['items']);
-        self::assertTrue($payload['meta']['has_more']);
-        self::assertSame(2, $payload['meta']['next_page']);
+        $this->assertTrue($payload['meta']['has_more']);
+        $this->assertSame(2, $payload['meta']['next_page']);
 
         $searchedPayload = $this->dataSource($this->belongsToManyRegistry())->resolve(
             BelongsToManyProductResource::class,
@@ -315,15 +315,15 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'label' => 'Software',
                 'value' => $this->tagSoftware->getKey(),
                 'url' => '/flashboard.resources.belongs_to_many_tag.detail',
             ],
         ], $searchedPayload['items']);
-        self::assertFalse($searchedPayload['meta']['has_more']);
-        self::assertNull($searchedPayload['meta']['next_page']);
+        $this->assertFalse($searchedPayload['meta']['has_more']);
+        $this->assertNull($searchedPayload['meta']['next_page']);
     }
 
     public function test_belongs_to_many_options_respect_field_query_modifier_for_options_and_selected_values(): void
@@ -340,9 +340,9 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
         );
         $labels = array_column($payload['items'], 'label');
 
-        self::assertNotContains('Hidden', $labels);
-        self::assertContains('Hardware', $labels);
-        self::assertContains('Software', $labels);
+        $this->assertNotContains('Hidden', $labels);
+        $this->assertContains('Hardware', $labels);
+        $this->assertContains('Software', $labels);
     }
 
     public function test_belongs_to_many_options_use_last_duplicate_field_query_modifier(): void
@@ -357,9 +357,9 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
         );
         $labels = array_column($payload['items'], 'label');
 
-        self::assertNotContains('Hidden', $labels);
-        self::assertContains('Hardware', $labels);
-        self::assertContains('Software', $labels);
+        $this->assertNotContains('Hidden', $labels);
+        $this->assertContains('Hardware', $labels);
+        $this->assertContains('Software', $labels);
     }
 
     public function test_belongs_to_many_options_reject_inaccessible_related_resources(): void
@@ -388,7 +388,7 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'label' => 'Software',
                 'value' => $this->tagSoftware->getKey(),
@@ -398,8 +398,8 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
                 'value' => $this->tagHardware->getKey(),
             ],
         ], $payload['items']);
-        self::assertTrue($payload['meta']['has_more']);
-        self::assertSame(2, $payload['meta']['next_page']);
+        $this->assertTrue($payload['meta']['has_more']);
+        $this->assertSame(2, $payload['meta']['next_page']);
     }
 
     public function test_relation_options_can_use_explicit_model_fallback_without_related_resource(): void
@@ -415,7 +415,7 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
             ]),
         );
 
-        self::assertSame([
+        $this->assertSame([
             [
                 'label' => 'Hardware',
                 'value' => $this->hardware->getKey(),
@@ -429,7 +429,7 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
         $this->expectExceptionMessage('must return an Eloquent query builder');
 
         RelationQueryModifier::apply(
-            static fn (Builder $query) => null,
+            static fn(Builder $query) => null,
             BelongsToCategory::query(),
             'category_id',
         );
@@ -450,8 +450,7 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
 
     private function fakeUrlGenerator(): void
     {
-        $this->app->instance('url', new class()
-        {
+        $this->app->instance('url', new class {
             public function route(string $name, array $parameters = [], bool $absolute = true): string
             {
                 return '/' . ltrim($name, '/');
@@ -482,12 +481,10 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
 
     private function authenticator(): PanelAuthenticator
     {
-        return new PanelAuthenticator(new class() implements Factory
-        {
+        return new PanelAuthenticator(new class implements Factory {
             public function guard($name = null): Guard|StatefulGuard
             {
-                return new class() implements StatefulGuard
-                {
+                return new class implements StatefulGuard {
                     public function check(): bool
                     {
                         return false;
@@ -537,12 +534,12 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
                     {
                     }
 
-                    public function loginUsingId($id, $remember = false): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function loginUsingId($id, $remember = false): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }
 
-                    public function onceUsingId($id): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function onceUsingId($id): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }
@@ -566,8 +563,7 @@ final class ResourceRelationOptionsDataSourceTest extends TestCase
 
     private function fakeGateDenying(string $deniedAbility): void
     {
-        $this->app->instance(Gate::class, new class($deniedAbility) implements Gate
-        {
+        $this->app->instance(Gate::class, new class ($deniedAbility) implements Gate {
             public function __construct(private readonly string $deniedAbility)
             {
             }
@@ -798,7 +794,7 @@ final class ModifiedRelationOptionsProductResource extends Resource
             BelongsTo::make('category_id', 'Category')
                 ->resource(BelongsToCategoryResource::class)
                 ->titleAttribute('name')
-                ->modifyQueryUsing(static fn (Builder $query): Builder => $query->where('visible', true)),
+                ->modifyQueryUsing(static fn(Builder $query): Builder => $query->where('visible', true)),
         ]);
     }
 }
@@ -816,11 +812,11 @@ final class DuplicateModifierRelationOptionsProductResource extends Resource
             BelongsTo::make('category_id', 'Category')
                 ->resource(BelongsToCategoryResource::class)
                 ->titleAttribute('name')
-                ->modifyQueryUsing(static fn (Builder $query): Builder => $query->where('visible', false)),
+                ->modifyQueryUsing(static fn(Builder $query): Builder => $query->where('visible', false)),
             BelongsTo::make('category_id', 'Category')
                 ->resource(BelongsToCategoryResource::class)
                 ->titleAttribute('name')
-                ->modifyQueryUsing(static fn (Builder $query): Builder => $query->where('visible', true)),
+                ->modifyQueryUsing(static fn(Builder $query): Builder => $query->where('visible', true)),
         ]);
     }
 }
@@ -838,7 +834,7 @@ final class ModifiedBelongsToManyRelationOptionsProductResource extends Resource
             BelongsToMany::make('tags', 'Tags')
                 ->resource(BelongsToManyTagResource::class)
                 ->titleAttribute('name')
-                ->modifyQueryUsing(static fn (Builder $query): Builder => $query->where('visible', true)),
+                ->modifyQueryUsing(static fn(Builder $query): Builder => $query->where('visible', true)),
         ]);
     }
 }
@@ -856,11 +852,11 @@ final class DuplicateModifierBelongsToManyRelationOptionsProductResource extends
             BelongsToMany::make('tags', 'Tags')
                 ->resource(BelongsToManyTagResource::class)
                 ->titleAttribute('name')
-                ->modifyQueryUsing(static fn (Builder $query): Builder => $query->where('visible', false)),
+                ->modifyQueryUsing(static fn(Builder $query): Builder => $query->where('visible', false)),
             BelongsToMany::make('tags', 'Tags')
                 ->resource(BelongsToManyTagResource::class)
                 ->titleAttribute('name')
-                ->modifyQueryUsing(static fn (Builder $query): Builder => $query->where('visible', true)),
+                ->modifyQueryUsing(static fn(Builder $query): Builder => $query->where('visible', true)),
         ]);
     }
 }

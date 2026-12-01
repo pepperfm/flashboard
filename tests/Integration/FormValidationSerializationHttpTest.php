@@ -18,22 +18,6 @@ use Pepperfm\Flashboard\Tests\Fixtures\Resources\ValidationProbeResource;
 
 final class FormValidationSerializationHttpTest extends TestCase
 {
-    protected function getPackageProviders($app): array
-    {
-        return [FlashboardServiceProvider::class];
-    }
-
-    protected function defineEnvironment($app): void
-    {
-        $app['config']->set('app.key', 'base64:'.base64_encode(random_bytes(32)));
-        $app['config']->set('session.driver', 'array');
-        $app['config']->set('database.default', 'testing');
-        $app['config']->set('database.connections.testing', [
-            'driver' => 'sqlite',
-            'database' => ':memory:',
-        ]);
-    }
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -45,7 +29,7 @@ final class FormValidationSerializationHttpTest extends TestCase
             $table->date('occurred_on');
             $table->timestamps();
         });
-        Gate::define('accessFlashboard', static fn (GenericUser $user): bool => true);
+        Gate::define('accessFlashboard', static fn(GenericUser $user): bool => true);
         $this->actingAs(new GenericUser(['id' => 1]));
         $registry = $this->app->make(ResourceRegistry::class);
         $registry->register(ValidationProbeResource::class);
@@ -54,14 +38,30 @@ final class FormValidationSerializationHttpTest extends TestCase
         $this->app->make(PanelRouteRegistrar::class)->register();
     }
 
+    protected function getPackageProviders($app): array
+    {
+        return [FlashboardServiceProvider::class];
+    }
+
+    protected function defineEnvironment($app): void
+    {
+        $app['config']->set('app.key', 'base64:' . base64_encode(random_bytes(32)));
+        $app['config']->set('session.driver', 'array');
+        $app['config']->set('database.default', 'testing');
+        $app['config']->set('database.connections.testing', [
+            'driver' => 'sqlite',
+            'database' => ':memory:',
+        ]);
+    }
+
     public function test_html_inertia_and_api_never_expose_server_validation_rules(): void
     {
         ValidationOverrideProbeResource::$ruleCalls = 0;
         $record = AiProbeRecord::query()->create(['name' => 'Original', 'occurred_on' => '2026-11-26']);
 
         foreach (['validation_probe', 'validation_override_probe'] as $resource) {
-            $base = '/admin/resources/'.$resource;
-            foreach ([$base.'/create', $base.'/'.$record->getKey().'/edit'] as $url) {
+            $base = '/admin/resources/' . $resource;
+            foreach ([$base . '/create', $base . '/' . $record->getKey() . '/edit'] as $url) {
                 $this->get($url)->assertOk()->assertDontSee('server-only-rule-configuration')
                     ->assertDontSee('server-only-denied-name');
                 $this->get($url, ['X-Inertia' => 'true', 'Accept' => 'text/html'])
@@ -76,7 +76,7 @@ final class FormValidationSerializationHttpTest extends TestCase
                     ->assertDontSee('server-only-rule-configuration')->assertDontSee('server-only-denied-name');
             }
         }
-        self::assertSame(0, ValidationOverrideProbeResource::$ruleCalls);
+        $this->assertSame(0, ValidationOverrideProbeResource::$ruleCalls);
     }
 
     public function test_custom_page_can_publish_safe_form_metadata_in_component_and_workspace(): void
@@ -96,8 +96,8 @@ final class FormValidationSerializationHttpTest extends TestCase
     public function test_create_and_update_still_execute_all_rule_types(): void
     {
         foreach (['validation_probe', 'validation_override_probe'] as $resource) {
-            $base = '/admin/resources/'.$resource;
-            $payload = ['name' => 'Valid '.$resource, 'occurred_on' => '2026-11-26'];
+            $base = '/admin/resources/' . $resource;
+            $payload = ['name' => 'Valid ' . $resource, 'occurred_on' => '2026-11-26'];
             foreach (['reserved', 'class-denied', 'server-only-denied-name'] as $name) {
                 $this->postJson($base, [...$payload, 'name' => $name])
                     ->assertUnprocessable()->assertJsonValidationErrors('name');
@@ -106,7 +106,7 @@ final class FormValidationSerializationHttpTest extends TestCase
 
             $this->postJson($base, $payload)->assertRedirect();
             $record = AiProbeRecord::query()->where('name', $payload['name'])->firstOrFail();
-            $url = $base.'/'.$record->getKey();
+            $url = $base . '/' . $record->getKey();
             if ($resource === 'validation_override_probe') {
                 $this->postJson($base, $payload)->assertUnprocessable()->assertJsonValidationErrors('name');
                 $this->putJson($url, $payload)->assertRedirect();
@@ -114,10 +114,10 @@ final class FormValidationSerializationHttpTest extends TestCase
             foreach (['reserved', 'class-denied', 'server-only-denied-name'] as $name) {
                 $this->putJson($url, [...$payload, 'name' => $name])
                     ->assertUnprocessable()->assertJsonValidationErrors('name');
-                self::assertSame($payload['name'], $record->refresh()->getAttribute('name'));
+                $this->assertSame($payload['name'], $record->refresh()->getAttribute('name'));
             }
-            $this->putJson($url, [...$payload, 'name' => 'Updated '.$resource])->assertRedirect();
-            self::assertSame('Updated '.$resource, $record->refresh()->getAttribute('name'));
+            $this->putJson($url, [...$payload, 'name' => 'Updated ' . $resource])->assertRedirect();
+            $this->assertSame('Updated ' . $resource, $record->refresh()->getAttribute('name'));
         }
     }
 }

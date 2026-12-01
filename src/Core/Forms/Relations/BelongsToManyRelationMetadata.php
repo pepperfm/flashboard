@@ -10,7 +10,7 @@ final readonly class BelongsToManyRelationMetadata
 {
     /**
      * @param class-string<\Illuminate\Database\Eloquent\Model> $relatedModel
-     * @param class-string<Resource>|null $relatedResource
+     * @param class-string<resource>|null $relatedResource
      * @param list<string> $searchColumns
      */
     public function __construct(

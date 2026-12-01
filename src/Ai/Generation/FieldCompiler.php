@@ -112,7 +112,7 @@ final class FieldCompiler
             }
 
             $optionsPhp = '[' . implode(', ', array_map(
-                static fn (string|int $key, string $value): string => var_export($key, true) . ' => ' . var_export($value, true),
+                static fn(int|string $key, string $value): string => var_export($key, true) . ' => ' . var_export($value, true),
                 array_keys($options),
                 array_values($options),
             )) . ']';
@@ -121,7 +121,7 @@ final class FieldCompiler
                 static fn(int|string $key, string $label): string => "['value' => " . var_export($enum['backing'] === 'int' ? (int) $key : (string) $key, true) . ", 'label' => " . var_export($label, true) . ']',
                 array_keys($options),
                 array_values($options),
-            )).']';
+            )) . ']';
 
             if ($showTable) {
                 $columnType = $type === 'select' ? 'BadgeColumn' : 'TextColumn';

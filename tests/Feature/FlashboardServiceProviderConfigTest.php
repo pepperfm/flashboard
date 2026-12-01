@@ -49,8 +49,8 @@ final class FlashboardServiceProviderConfigTest extends TestCase
         /** @var PanelDefinitionContract $panel */
         $panel = $app->make(PanelDefinitionContract::class);
 
-        self::assertSame('panel', $panel->path());
-        self::assertSame('panel.', $panel->routeNamePrefix());
+        $this->assertSame('panel', $panel->path());
+        $this->assertSame('panel.', $panel->routeNamePrefix());
     }
 
     public function test_attribute_singleton_services_are_shared_after_provider_register(): void
@@ -66,7 +66,7 @@ final class FlashboardServiceProviderConfigTest extends TestCase
         $provider = new FlashboardServiceProvider($app);
         $provider->register();
 
-        self::assertSame($app->make(PanelRegistry::class), $app->make(PanelRegistry::class));
-        self::assertSame($app->make(FlashboardManager::class), $app->make(FlashboardManager::class));
+        $this->assertSame($app->make(PanelRegistry::class), $app->make(PanelRegistry::class));
+        $this->assertSame($app->make(FlashboardManager::class), $app->make(FlashboardManager::class));
     }
 }

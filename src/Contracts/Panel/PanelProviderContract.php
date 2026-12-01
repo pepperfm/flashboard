@@ -12,7 +12,7 @@ interface PanelProviderContract
     public function panel(): PanelDefinitionContract;
 
     /**
-     * @return list<class-string<Resource>>
+     * @return list<class-string<resource>>
      */
     public function resources(): array;
 

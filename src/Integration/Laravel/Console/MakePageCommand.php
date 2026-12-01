@@ -168,7 +168,7 @@ final class MakePageCommand extends \Illuminate\Console\Command
         return str_replace(
             ['{{ namespace }}', '{{ class }}', '{{ title }}', '{{ uri }}', '{{ description }}', '{{ component_methods }}'],
             [
-                'App\\Flashboard',
+                'App\Flashboard',
                 $className,
                 $title,
                 $uri,

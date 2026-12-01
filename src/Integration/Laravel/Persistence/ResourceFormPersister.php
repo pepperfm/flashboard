@@ -32,10 +32,15 @@ use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationOptionAccess;
 final readonly class ResourceFormPersister
 {
     private const string REDACTED_VALUE = '[redacted]';
+
     private const string SYNC_FIELD_KEY = 'field_key';
+
     private const string SYNC_IDS = 'ids';
+
     private const string SYNC_RELATIONSHIP = 'relationship';
+
     private const string SYNC_METADATA = 'metadata';
+
     private const string SYNC_MODIFIER = 'modifier';
 
     private RelationSelectionValidator $selectionValidator;
@@ -54,7 +59,7 @@ final readonly class ResourceFormPersister
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function create(string $resourceClass, array $payload, ?Authenticatable $user = null): Model
     {
@@ -101,7 +106,7 @@ final readonly class ResourceFormPersister
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function update(string $resourceClass, Model $record, array $payload, ?Authenticatable $user = null): Model
     {
@@ -147,7 +152,7 @@ final readonly class ResourceFormPersister
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function delete(string $resourceClass, Model $record): void
     {
@@ -275,7 +280,7 @@ final readonly class ResourceFormPersister
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, mixed> $payload
      * @param list<array<string, mixed>> $fields
      *
@@ -312,7 +317,7 @@ final readonly class ResourceFormPersister
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, mixed> $data
      * @param list<array<string, mixed>> $fields
      */
@@ -346,7 +351,6 @@ final readonly class ResourceFormPersister
         }
     }
 
-
     /**
      * @param array<string, mixed> $payload
      * @param list<array<string, mixed>> $fields
@@ -376,11 +380,11 @@ final readonly class ResourceFormPersister
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, mixed> $data
      * @param list<array<string, mixed>> $fields
      *
-     * @return array{0: array<string, mixed>, 1: list<array{field_key: string, relationship: string, ids: list<string|int|bool>, metadata: BelongsToManyRelationMetadata, modifier: \Closure|null}>}
+     * @return array{0: array<string, mixed>, 1: list<array{field_key: string, relationship: string, ids: list<bool|int|string>, metadata: BelongsToManyRelationMetadata, modifier: \Closure|null}>}
      */
     private function extractBelongsToManySyncs(
         string $resourceClass,
@@ -425,7 +429,7 @@ final readonly class ResourceFormPersister
     }
 
     /**
-     * @return list<string|int|bool>
+     * @return list<bool|int|string>
      */
     private function normalizeBelongsToManyValues(mixed $value, string $fieldKey, ?int $maxItems): array
     {
@@ -461,7 +465,7 @@ final readonly class ResourceFormPersister
     }
 
     /**
-     * @param list<array{field_key: string, relationship: string, ids: list<string|int|bool>, metadata: BelongsToManyRelationMetadata, modifier: \Closure|null}> $syncs
+     * @param list<array{field_key: string, relationship: string, ids: list<bool|int|string>, metadata: BelongsToManyRelationMetadata, modifier: \Closure|null}> $syncs
      */
     private function syncBelongsToManyRelations(Model $record, array $syncs, ?Authenticatable $user): void
     {
@@ -582,7 +586,6 @@ final readonly class ResourceFormPersister
 
         return is_int($value) && $value > 0 ? $value : null;
     }
-
 
     private function isEmptyFileFieldValue(mixed $value): bool
     {
@@ -763,7 +766,7 @@ final readonly class ResourceFormPersister
             return $value;
         }
 
-        return array_map(fn (mixed $item): mixed => $this->safeUploadedFilePayload($item), $value);
+        return array_map(fn(mixed $item): mixed => $this->safeUploadedFilePayload($item), $value);
     }
 
     /**

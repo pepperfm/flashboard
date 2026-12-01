@@ -12,7 +12,7 @@ use Pepperfm\Flashboard\Contracts\Resources\Resource;
 final class RuntimeHookDispatcher
 {
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, mixed> $context
      */
     public function dispatch(string $resourceClass, string $hook, array $context = []): void

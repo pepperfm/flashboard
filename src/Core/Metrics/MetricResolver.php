@@ -47,7 +47,7 @@ final readonly class MetricResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return array{period_days: int, items: list<array<string, mixed>>}
      */
@@ -59,7 +59,7 @@ final readonly class MetricResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return list<array<string, mixed>>
      */
@@ -142,7 +142,7 @@ final readonly class MetricResolver
                 ->get();
 
             return [
-                'points' => $rows->map(static fn ($row): array => [
+                'points' => $rows->map(static fn($row): array => [
                     'label' => $definition->resolveBreakdownLabel($row->$column),
                     'value' => (int) $row->aggregate,
                 ])->all(),

@@ -63,7 +63,7 @@ final readonly class PanelDiscovery
     {
         return array_values(array_filter(
             $this->app->getProviders(FlashboardPanelProvider::class),
-            static fn (mixed $provider): bool => $provider instanceof FlashboardPanelProvider,
+            static fn(mixed $provider): bool => $provider instanceof FlashboardPanelProvider,
         ));
     }
 

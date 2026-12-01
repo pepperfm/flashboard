@@ -30,7 +30,7 @@ final readonly class ResourceDetailDataSource
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return array<string, mixed>
      */

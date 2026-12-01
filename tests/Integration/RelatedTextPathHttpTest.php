@@ -34,7 +34,7 @@ final class RelatedTextPathHttpTest extends TestCase
 
     protected function defineEnvironment($app): void
     {
-        $app['config']->set('app.key', 'base64:'.base64_encode(random_bytes(32)));
+        $app['config']->set('app.key', 'base64:' . base64_encode(random_bytes(32)));
         $app['config']->set('session.driver', 'array');
         $app['config']->set('database.default', 'testing');
         $app['config']->set('database.connections.testing', ['driver' => 'sqlite', 'database' => ':memory:']);
@@ -93,47 +93,47 @@ final class RelatedTextPathHttpTest extends TestCase
                 ]);
             }
 
-            Gate::define('accessFlashboard', static fn (GenericUser $user): bool => true);
+            Gate::define('accessFlashboard', static fn(GenericUser $user): bool => true);
             $this->actingAs(new GenericUser(['id' => 1]));
             $registry = $this->app->make(ResourceRegistry::class);
             $registry->registerMany([DotRecordResource::class, DotPersonResource::class]);
             $this->app->make(PanelRouteRegistrar::class)->register();
             $base = '/admin/resources/dot_record';
 
-            $response = $this->getJson($base.'?search=sample&sort=user.name&direction=asc')->assertOk()
+            $response = $this->getJson($base . '?search=sample&sort=user.name&direction=asc')->assertOk()
                 ->assertJsonPath('payload.table.dataset.pagination.total', 2);
             $rows = $response->json('payload.table.dataset.rows');
-            self::assertSame([2, 1], array_column($rows, 'id'));
-            self::assertSame(['Alice', 'Zed 100%'], array_map(static fn (array $row): mixed => $row['attributes']['user.name'], $rows));
-            self::assertSame(['Profile A', 'Profile Z'], array_map(static fn (array $row): mixed => $row['attributes']['user.profile.label'], $rows));
+            $this->assertSame([2, 1], array_column($rows, 'id'));
+            $this->assertSame(['Alice', 'Zed 100%'], array_map(static fn(array $row): mixed => $row['attributes']['user.name'], $rows));
+            $this->assertSame(['Profile A', 'Profile Z'], array_map(static fn(array $row): mixed => $row['attributes']['user.profile.label'], $rows));
 
-            $this->getJson($base.'?search=sample&sort=user.name&direction=desc')->assertOk()
+            $this->getJson($base . '?search=sample&sort=user.name&direction=desc')->assertOk()
                 ->assertJsonPath('payload.table.dataset.rows.0.id', 1);
             foreach (['Alice' => 1, 'Profile Z' => 1, '%' => 1, 'Foreign person' => 0, 'Disabled person' => 0, 'hidden-label' => 0] as $search => $total) {
-                $this->getJson($base.'?'.http_build_query(['search' => $search]))->assertOk()
+                $this->getJson($base . '?' . http_build_query(['search' => $search]))->assertOk()
                     ->assertJsonPath('payload.table.dataset.pagination.total', $total);
             }
 
             $response = $this->getJson($base)->assertOk()->assertJsonPath('payload.table.dataset.pagination.total', 5);
             $rows = array_column($response->json('payload.table.dataset.rows'), 'attributes', 'id');
             foreach ([3, 4, 6] as $id) {
-                self::assertNull($rows[$id]['user.name']);
+                $this->assertNull($rows[$id]['user.name']);
             }
-            self::assertArrayNotHasKey('user.private_label', $rows[1]);
-            $detail = $this->getJson($base.'/1')->assertOk()->assertDontSee('hidden-json-marker')->assertDontSee('hidden-label');
+            $this->assertArrayNotHasKey('user.private_label', $rows[1]);
+            $detail = $this->getJson($base . '/1')->assertOk()->assertDontSee('hidden-json-marker')->assertDontSee('hidden-label');
             $entries = array_column($detail->json('payload.detail.entries'), 'value', 'key');
-            self::assertSame('Zed 100%', $entries['user.name']);
-            self::assertSame('Profile Z', $entries['user.profile.label']);
-            self::assertSame('ok', $entries['metadata']['status']);
-            self::assertStringContainsString('<script>probe</script>', $entries['metadata']['text']);
-            self::assertArrayNotHasKey('hidden_metadata', $entries);
-            self::assertArrayNotHasKey('user.private_label', $entries);
+            $this->assertSame('Zed 100%', $entries['user.name']);
+            $this->assertSame('Profile Z', $entries['user.profile.label']);
+            $this->assertSame('ok', $entries['metadata']['status']);
+            $this->assertStringContainsString('<script>probe</script>', $entries['metadata']['text']);
+            $this->assertArrayNotHasKey('hidden_metadata', $entries);
+            $this->assertArrayNotHasKey('user.private_label', $entries);
 
-            $this->get($base.'/1')->assertOk()->assertDontSee('<script>probe</script>', false);
-            $this->get($base.'/1', ['X-Inertia' => 'true', 'Accept' => 'text/html'])->assertOk()
+            $this->get($base . '/1')->assertOk()->assertDontSee('<script>probe</script>', false);
+            $this->get($base . '/1', ['X-Inertia' => 'true', 'Accept' => 'text/html'])->assertOk()
                 ->assertHeader('X-Inertia', 'true')->assertDontSee('hidden-json-marker');
-            $this->getJson($base.'/3')->assertOk()->assertDontSee('Foreign person');
-            $this->getJson($base.'/5')->assertNotFound();
+            $this->getJson($base . '/3')->assertOk()->assertDontSee('Foreign person');
+            $this->getJson($base . '/5')->assertNotFound();
         } finally {
             Schema::dropIfExists('dot_records');
             Schema::dropIfExists('dot_profiles');
@@ -144,9 +144,9 @@ final class RelatedTextPathHttpTest extends TestCase
 
 final class DotRecord extends Model
 {
-    protected $table = 'dot_records';
-
     public $timestamps = false;
+
+    protected $table = 'dot_records';
 
     protected $hidden = ['hidden_metadata'];
 
@@ -166,9 +166,9 @@ final class DotRecord extends Model
 
 final class DotPerson extends Model
 {
-    protected $table = 'dot_people';
-
     public $timestamps = false;
+
+    protected $table = 'dot_people';
 
     protected $hidden = ['private_label'];
 
@@ -180,9 +180,9 @@ final class DotPerson extends Model
 
 final class DotProfile extends Model
 {
-    protected $table = 'dot_profiles';
-
     public $timestamps = false;
+
+    protected $table = 'dot_profiles';
 }
 
 final class DotRecordResource extends Resource

@@ -61,6 +61,6 @@ final readonly class TimelinePresentation
 
         $text = (string) $value;
 
-        return strlen($text) > $maxBytes ? mb_strcut($text, 0, $maxBytes, 'UTF-8').'…' : $text;
+        return strlen($text) > $maxBytes ? mb_strcut($text, 0, $maxBytes, 'UTF-8') . '…' : $text;
     }
 }

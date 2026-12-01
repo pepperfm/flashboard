@@ -13,7 +13,7 @@ use Pepperfm\Flashboard\Contracts\Resources\Relations\RelationDefinitionContract
 final class RelationPayloadFactory
 {
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      *
      * @return list<array<string, mixed>>
      */
@@ -26,7 +26,7 @@ final class RelationPayloadFactory
             ),
             array_values(array_filter(
                 $resourceClass::relations(),
-                fn (RelationDefinitionContract $relation): bool => $this->isLegacyRelation($relation),
+                fn(RelationDefinitionContract $relation): bool => $this->isLegacyRelation($relation),
             )),
         ));
     }

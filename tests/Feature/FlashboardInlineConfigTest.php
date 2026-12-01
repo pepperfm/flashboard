@@ -21,8 +21,8 @@ final class FlashboardInlineConfigTest extends TestCase
         Flashboard::configure()
             ->path('panel')
             ->routeNamePrefix('panel')
-            ->resource('App\\Flashboard\\UsersResource')
-            ->page('App\\Flashboard\\ReviewQueuePage')
+            ->resource('App\Flashboard\UsersResource')
+            ->page('App\Flashboard\ReviewQueuePage')
             ->withoutDiscovery()
             ->reportBoot();
 
@@ -31,7 +31,7 @@ final class FlashboardInlineConfigTest extends TestCase
             'route_name_prefix' => 'flashboard.',
             'discovery' => [
                 'providers' => [],
-                'resources' => ['App\\Flashboard\\OrdersResource'],
+                'resources' => ['App\Flashboard\OrdersResource'],
                 'pages' => [],
             ],
             'logging' => [
@@ -39,16 +39,16 @@ final class FlashboardInlineConfigTest extends TestCase
             ],
         ]);
 
-        self::assertSame('panel', $resolved['path']);
-        self::assertSame('panel.', $resolved['route_name_prefix']);
-        self::assertSame(
-            ['App\\Flashboard\\OrdersResource', 'App\\Flashboard\\UsersResource'],
+        $this->assertSame('panel', $resolved['path']);
+        $this->assertSame('panel.', $resolved['route_name_prefix']);
+        $this->assertSame(
+            ['App\Flashboard\OrdersResource', 'App\Flashboard\UsersResource'],
             $resolved['discovery']['resources'],
         );
-        self::assertSame(
-            ['App\\Flashboard\\ReviewQueuePage'],
+        $this->assertSame(
+            ['App\Flashboard\ReviewQueuePage'],
             $resolved['discovery']['pages'],
         );
-        self::assertTrue($resolved['logging']['report_boot']);
+        $this->assertTrue($resolved['logging']['report_boot']);
     }
 }

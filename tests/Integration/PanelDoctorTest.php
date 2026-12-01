@@ -22,6 +22,14 @@ final class PanelDoctorTest extends TestCase
 {
     private string $publicDirectory;
 
+    protected function tearDown(): void
+    {
+        if (isset($this->publicDirectory)) {
+            (new Filesystem())->deleteDirectory($this->publicDirectory);
+        }
+        parent::tearDown();
+    }
+
     protected function getPackageProviders($app): array
     {
         return [FlashboardServiceProvider::class];
@@ -29,17 +37,9 @@ final class PanelDoctorTest extends TestCase
 
     protected function defineEnvironment($app): void
     {
-        $this->publicDirectory = sys_get_temp_dir().'/flashboard-doctor-'.bin2hex(random_bytes(8));
+        $this->publicDirectory = sys_get_temp_dir() . '/flashboard-doctor-' . bin2hex(random_bytes(8));
         (new Filesystem())->ensureDirectoryExists($this->publicDirectory);
         $app->usePublicPath($this->publicDirectory);
-    }
-
-    protected function tearDown(): void
-    {
-        if (isset($this->publicDirectory)) {
-            (new Filesystem())->deleteDirectory($this->publicDirectory);
-        }
-        parent::tearDown();
     }
 
     public function test_doctor_is_read_only_and_returns_machine_readable_diagnostics(): void
@@ -50,25 +50,25 @@ final class PanelDoctorTest extends TestCase
 
         $this->artisan('vendor:publish', ['--tag' => 'flashboard-assets', '--force' => true])->assertSuccessful();
         $kernel = $this->app->make(Kernel::class);
-        $manifest = $this->publicDirectory.'/vendor/flashboard/build/manifest.json';
+        $manifest = $this->publicDirectory . '/vendor/flashboard/build/manifest.json';
         $before = file_get_contents($manifest);
 
         $exitCode = $kernel->call('flashboard:doctor', ['--json' => true]);
         $raw = $kernel->output();
-        self::assertSame(0, $exitCode, $raw);
+        $this->assertSame(0, $exitCode, $raw);
         $output = json_decode($raw, true, flags: JSON_THROW_ON_ERROR);
-        self::assertContains('published_assets', array_column($output, 'code'));
-        self::assertContains('mcp', array_column($output, 'code'));
-        self::assertNotContains('error', array_column($output, 'severity'));
-        self::assertSame($before, file_get_contents($manifest));
+        $this->assertContains('published_assets', array_column($output, 'code'));
+        $this->assertContains('mcp', array_column($output, 'code'));
+        $this->assertNotContains('error', array_column($output, 'severity'));
+        $this->assertSame($before, file_get_contents($manifest));
 
-        file_put_contents($manifest, $before.PHP_EOL);
-        self::assertSame(1, $kernel->call('flashboard:doctor', ['--json' => true]));
-        self::assertStringContainsString('published_assets_stale', $kernel->output());
+        file_put_contents($manifest, $before . PHP_EOL);
+        $this->assertSame(1, $kernel->call('flashboard:doctor', ['--json' => true]));
+        $this->assertStringContainsString('published_assets_stale', $kernel->output());
 
         file_put_contents($manifest, '{}');
-        self::assertSame(1, $kernel->call('flashboard:doctor', ['--json' => true]));
-        self::assertSame('{}', file_get_contents($manifest));
+        $this->assertSame(1, $kernel->call('flashboard:doctor', ['--json' => true]));
+        $this->assertSame('{}', file_get_contents($manifest));
     }
 
     public function test_doctor_reports_resource_conflicts_and_missing_policy(): void
@@ -106,10 +106,11 @@ final class PanelDoctorTest extends TestCase
         $errors = array_filter($diagnostics, static fn(Diagnostic $item): bool => $item->severity === DiagnosticSeverity::Error);
         $codes = array_map(static fn(Diagnostic $item): string => $item->code, $errors);
 
-        self::assertContains('resource_conflict', $codes);
-        self::assertContains('resource_policy_missing', $codes);
-        self::assertContains('published_assets', $codes);
+        $this->assertContains('resource_conflict', $codes);
+        $this->assertContains('resource_policy_missing', $codes);
+        $this->assertContains('published_assets', $codes);
     }
+
     public function test_resource_policy_registration_is_checked_without_executing_policy(): void
     {
         $resource = (new class extends Resource {
@@ -130,10 +131,9 @@ final class PanelDoctorTest extends TestCase
         })::class;
 
         $checks = $this->app->make(ResourceDiagnosticChecks::class);
-        self::assertSame('resource_policy_unregistered', $checks->inspectResource($resource)[0]->code);
+        $this->assertSame('resource_policy_unregistered', $checks->inspectResource($resource)[0]->code);
 
         Gate::policy(BelongsToProduct::class, DoctorProbePolicy::class);
-        self::assertSame('resource_policy', $checks->inspectResource($resource)[0]->code);
+        $this->assertSame('resource_policy', $checks->inspectResource($resource)[0]->code);
     }
-
 }

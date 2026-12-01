@@ -9,11 +9,15 @@ use Pepperfm\Flashboard\Contracts\Forms\FieldRenderer;
 class RichText extends Field
 {
     public const string ATTRIBUTE_CONTENT_FORMAT = 'content_format';
+
     public const string ATTRIBUTE_MAX_LENGTH = 'max_length';
+
     public const string ATTRIBUTE_MIN_LENGTH = 'min_length';
 
     public const string FORMAT_HTML = 'html';
+
     public const string FORMAT_JSON = 'json';
+
     public const string FORMAT_MARKDOWN = 'markdown';
 
     public static function make(string $key, ?string $label = null): static

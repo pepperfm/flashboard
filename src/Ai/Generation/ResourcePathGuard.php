@@ -28,14 +28,14 @@ final readonly class ResourcePathGuard
         $tempRoot = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR);
         $canonicalTemp = realpath($tempRoot);
 
-        if ($canonicalTemp !== false && str_starts_with($path, $tempRoot.DIRECTORY_SEPARATOR)) {
+        if ($canonicalTemp !== false && str_starts_with($path, $tempRoot . DIRECTORY_SEPARATOR)) {
             $path = $canonicalTemp . substr($path, strlen($tempRoot));
         }
 
         clearstatcache(true);
         $current = $path;
 
-        do {
+        while (true) {
             if (is_link($current)) {
                 throw new \RuntimeException('Symlinked resource directories and files are not supported.');
             }
@@ -49,6 +49,6 @@ final readonly class ResourcePathGuard
             }
 
             $current = $parent;
-        } while (true);
+        }
     }
 }

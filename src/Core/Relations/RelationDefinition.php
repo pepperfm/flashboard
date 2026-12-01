@@ -24,7 +24,8 @@ final class RelationDefinition implements RelationDefinitionContract
 
     private function __construct(
         private readonly string $key,
-    ) {}
+    ) {
+    }
 
     public static function make(string $key, ?string $label = null, ?string $relationship = null): static
     {

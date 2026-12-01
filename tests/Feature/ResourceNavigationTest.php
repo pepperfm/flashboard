@@ -15,13 +15,13 @@ final class ResourceNavigationTest extends TestCase
     {
         $item = IconNavigationResource::navigationItem(NavigationItem::make('icon-navigation'))->toArray();
 
-        self::assertSame('lucide:annoyed', $item['icon']);
+        $this->assertSame('lucide:annoyed', $item['icon']);
     }
 
     public function test_resource_navigation_item_keeps_null_icon_by_default(): void
     {
         $item = UsersResource::navigationItem(NavigationItem::make('users'))->toArray();
 
-        self::assertNull($item['icon']);
+        $this->assertNull($item['icon']);
     }
 }

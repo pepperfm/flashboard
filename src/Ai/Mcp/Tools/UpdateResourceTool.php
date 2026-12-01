@@ -22,7 +22,7 @@ final class UpdateResourceTool extends HarnessTool
 
     public function handle(\Laravel\Mcp\Request $request): \Laravel\Mcp\Response
     {
-        return $this->respond(static fn (): array => app(\Pepperfm\Flashboard\Ai\ResourceManager::class)->update(
+        return $this->respond(static fn(): array => app(\Pepperfm\Flashboard\Ai\ResourceManager::class)->update(
             $request->all(),
             (string) $request->get('expected_sha', ''),
             (string) $request->get('proposal_hash', ''),

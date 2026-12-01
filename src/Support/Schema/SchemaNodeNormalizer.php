@@ -54,7 +54,7 @@ final class SchemaNodeNormalizer
     public static function normalizeKeyedNodes(array $nodes, string $fallbackKey = ''): array
     {
         return array_values(array_map(
-            static fn (array|KeyedSchemaNodeContract $node): array => self::normalizeKeyedNode($node, $fallbackKey),
+            static fn(array|KeyedSchemaNodeContract $node): array => self::normalizeKeyedNode($node, $fallbackKey),
             $nodes,
         ));
     }

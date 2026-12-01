@@ -7,8 +7,11 @@ namespace Pepperfm\Flashboard\Core\Runtime\Payloads;
 final readonly class DetailPayload
 {
     private const string KEY_SECTIONS = 'sections';
+
     private const string KEY_ENTRIES = 'entries';
+
     private const string KEY_ACTIONS = 'actions';
+
     private const string KEY_HEADER_ACTIONS = 'header_actions';
 
     /**

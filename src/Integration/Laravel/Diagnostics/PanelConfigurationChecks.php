@@ -64,7 +64,7 @@ final readonly class PanelConfigurationChecks
         ];
 
         foreach ($expected as $name => $controller) {
-            $route = $routes->getByName($prefix.$name);
+            $route = $routes->getByName($prefix . $name);
             if ($route === null || $route->getControllerClass() !== $controller) {
                 return new Diagnostic('panel_routes', DiagnosticSeverity::Error, 'A required panel route is missing or points to a different controller. Check route registration.');
             }

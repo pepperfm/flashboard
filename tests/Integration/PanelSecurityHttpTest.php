@@ -24,6 +24,18 @@ use Pepperfm\Flashboard\Integration\Laravel\Routing\PanelRouteRegistrar;
 
 final class PanelSecurityHttpTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Route::middleware(['web', 'flashboard.auth'])
+            ->get('/__flashboard_access_probe', static fn() => response('ok'));
+
+        Route::middleware(['web', 'flashboard.auth'])
+            ->post('/__flashboard_action_probe/{action}', ActionController::class)
+            ->defaults('flashboard.resource', DeniedActionResource::class);
+    }
+
     protected function getPackageProviders($app): array
     {
         return [FlashboardServiceProvider::class];
@@ -33,18 +45,6 @@ final class PanelSecurityHttpTest extends TestCase
     {
         $app['config']->set('app.key', 'base64:' . base64_encode(random_bytes(32)));
         $app['config']->set('session.driver', 'array');
-    }
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        Route::middleware(['web', 'flashboard.auth'])
-            ->get('/__flashboard_access_probe', static fn () => response('ok'));
-
-        Route::middleware(['web', 'flashboard.auth'])
-            ->post('/__flashboard_action_probe/{action}', ActionController::class)
-            ->defaults('flashboard.resource', DeniedActionResource::class);
     }
 
     public function test_panel_login_uses_package_root_view_even_when_host_has_inertia(): void
@@ -73,7 +73,7 @@ final class PanelSecurityHttpTest extends TestCase
 
     public function test_gate_authorized_users_can_access_panel(): void
     {
-        Gate::define('accessFlashboard', static fn (GenericUser $user): bool => $user->getAuthIdentifier() === 1);
+        Gate::define('accessFlashboard', static fn(GenericUser $user): bool => $user->getAuthIdentifier() === 1);
 
         $this->actingAs(new GenericUser(['id' => 1, 'email' => 'admin@example.test']))
             ->get('/__flashboard_access_probe')
@@ -82,7 +82,7 @@ final class PanelSecurityHttpTest extends TestCase
 
     public function test_collection_actions_cannot_bypass_resource_access(): void
     {
-        Gate::define('accessFlashboard', static fn (GenericUser $user): bool => true);
+        Gate::define('accessFlashboard', static fn(GenericUser $user): bool => true);
 
         $this->actingAs(new GenericUser(['id' => 1, 'email' => 'admin@example.test']))
             ->post('/__flashboard_action_probe/ping')
@@ -112,10 +112,10 @@ final class PanelSecurityHttpTest extends TestCase
     public function test_action_form_rules_remain_server_only(): void
     {
         $base = $this->actionFixture();
-        $url = $base.'/42/actions/validation_probe';
+        $url = $base . '/42/actions/validation_probe';
         $key = 'f7f1499b-e13d-4226-8689-4746aaea2461';
 
-        $this->getJson($url.'/form')->assertOk()->assertJsonMissingPath('rules')
+        $this->getJson($url . '/form')->assertOk()->assertJsonMissingPath('rules')
             ->assertDontSee('server-only-rule-configuration')->assertDontSee('server-only-denied-name');
         foreach (['reserved', 'class-denied', 'server-only-denied-name'] as $name) {
             $this->postJson($url, ['payload' => ['reason' => $name], 'idempotency_key' => $key])
@@ -156,12 +156,12 @@ final class PanelSecurityHttpTest extends TestCase
 
         $this->call('HEAD', $url . '/form', $input, [], [], ['HTTP_ACCEPT' => 'application/json'])->assertOk();
         $this->getJson($url . '/form')->assertOk();
-        self::assertSame(0, ActionProbeResource::$executions);
+        $this->assertSame(0, ActionProbeResource::$executions);
         $this->postJson($url, $input)->assertOk();
-        self::assertSame(1, ActionProbeResource::$executions);
+        $this->assertSame(1, ActionProbeResource::$executions);
 
         $response = $this->getJson($base . '/42/actions/credits/form')->assertOk();
-        self::assertInstanceOf(\stdClass::class, json_decode($response->getContent())->defaults);
+        $this->assertInstanceOf(\stdClass::class, json_decode($response->getContent())->defaults);
     }
 
     public function test_explicit_action_checks_fail_closed_even_with_legacy_scope(): void
@@ -209,7 +209,7 @@ final class PanelSecurityHttpTest extends TestCase
 
     private function actionFixture(): string
     {
-        Gate::define('accessFlashboard', static fn (GenericUser $user): bool => true);
+        Gate::define('accessFlashboard', static fn(GenericUser $user): bool => true);
         $this->actingAs(new GenericUser(['id' => 1]));
         $this->app->make(ResourceRegistry::class)->register(ActionProbeResource::class);
         $this->app->make(PanelRouteRegistrar::class)->register();
@@ -221,8 +221,8 @@ final class PanelSecurityHttpTest extends TestCase
     {
         $route = Route::getRoutes()->getByName('flashboard.auth.attempt');
 
-        self::assertNotNull($route);
-        self::assertContains('throttle:6,1', $route->gatherMiddleware());
+        $this->assertNotNull($route);
+        $this->assertContains('throttle:6,1', $route->gatherMiddleware());
     }
 }
 
@@ -240,14 +240,15 @@ final class DeniedActionResource extends Resource
 
     public static function actions(): array
     {
-        return [Action::make('ping')->handleUsing(static fn (): array => ['executed' => true])];
+        return [Action::make('ping')->handleUsing(static fn(): array => ['executed' => true])];
     }
 }
 
 final class ActionProbeRecord extends \Illuminate\Database\Eloquent\Model
 {
-    protected $keyType = 'string';
     public $incrementing = false;
+
+    protected $keyType = 'string';
 }
 
 class ActionProbeResource extends Resource
@@ -275,7 +276,7 @@ class ActionProbeResource extends Resource
 
     public static function actions(): array
     {
-        $form = static fn (): Form => Form::make()->schema([
+        $form = static fn(): Form => Form::make()->schema([
             NumberInput::make('days')->required(),
             Textarea::make('reason')->required(),
         ])->rules(['days' => ['integer', 'min:1', 'max:365']])->defaults(['days' => 7]);
@@ -283,19 +284,20 @@ class ActionProbeResource extends Resource
         return [
             Action::make('grant')->scope(ActionScope::Record)->form($form)
                 ->handleUsing(static function (array $context): array {
-                    ++self::$executions;
+                    self::$executions++;
                     return [
-                    'record' => $context['model']->getKey(),
-                    'days' => $context['payload']['days'],
-                    'idempotency_key' => $context['idempotency_key'],
-                    'user' => $context['user']->getAuthIdentifier(),
-                ]; }),
+                        'record' => $context['model']->getKey(),
+                        'days' => $context['payload']['days'],
+                        'idempotency_key' => $context['idempotency_key'],
+                        'user' => $context['user']->getAuthIdentifier(),
+                    ];
+                }),
             Action::make('credits')->scope(ActionScope::Record)->form(Form::make()->schema([
                 NumberInput::make('units')->required(),
                 DateInput::make('expiry')->required(),
                 Textarea::make('reason')->required(),
             ])->rules(['units' => ['integer', 'min:1']]))
-                ->handleUsing(static fn (array $context): array => $context['payload']),
+                ->handleUsing(static fn(array $context): array => $context['payload']),
             Action::make('validation_probe')->scope(ActionScope::Record)->form(Form::make()->schema([
                 Textarea::make('reason')->required(),
             ])->rules(['reason' => [
@@ -306,43 +308,89 @@ class ActionProbeResource extends Resource
                 },
                 new \Pepperfm\Flashboard\Tests\Fixtures\Rules\ServerOnlyNameRule(),
                 \Illuminate\Validation\Rule::notIn(['server-only-denied-name']),
-            ]]))->handleUsing(static fn (array $context): array => $context['payload']),
+            ]]))->handleUsing(static fn(array $context): array => $context['payload']),
             Action::make('hidden')->scope(ActionScope::Record)->form($form)->visible(false),
             Action::make('mapped'),
-            Action::make('denied_callback')->scope(ActionScope::Record)->form($form)->authorizeUsing(static fn (): bool => false),
+            Action::make('denied_callback')->scope(ActionScope::Record)->form($form)->authorizeUsing(static fn(): bool => false),
             Action::make('forbidden')->scope(ActionScope::Record)->ability('grant'),
-            Action::make('legacy')->handleUsing(static fn (array $context): array => $context['payload']),
+            Action::make('legacy')->handleUsing(static fn(array $context): array => $context['payload']),
             LegacyProbeAction::make('third_party'),
             Action::make('ping')->scope(ActionScope::Collection),
             Action::make('cancel')->scope(ActionScope::Record)->requiresConfirmation()
-                ->visibleWhen(static fn (array $context): bool => $context['model']?->getKey() === '42')
-                ->handleUsing(static fn (): ActionExecutionResult => new ActionExecutionResult(false, 'Cannot cancel.', null)),
+                ->visibleWhen(static fn(array $context): bool => $context['model']?->getKey() === '42')
+                ->handleUsing(static fn(): ActionExecutionResult => new ActionExecutionResult(false, 'Cannot cancel.', null)),
             Action::make('disable')->scope(ActionScope::Record)->requiresConfirmation()
-                ->handleUsing(static fn (array $context): array => ['payload' => $context['payload']]),
+                ->handleUsing(static fn(array $context): array => ['payload' => $context['payload']]),
         ];
     }
 }
 
-
 final class LegacyProbeAction implements \Pepperfm\Flashboard\Contracts\Actions\ActionContract
 {
-    private function __construct(private string $actionKey) {}
+    private function __construct(private string $actionKey)
+    {
+    }
 
-    public static function make(string $key): static { return new self($key); }
-    public function key(): string { return $this->actionKey; }
-    public function label(string $label): static { return $this; }
-    public function icon(?string $icon): static { return $this; }
-    public function color(?string $color): static { return $this; }
-    public function requiresConfirmation(bool $condition = true): static { return $this; }
-    public function modal(?string $modal): static { return $this; }
-    public function visible(bool $condition): static { return $this; }
-    public function handleUsing(?callable $handler): static { return $this; }
-    public function successMessage(?string $message): static { return $this; }
-    public function redirectTo(?string $url): static { return $this; }
+    public static function make(string $key): static
+    {
+        return new self($key);
+    }
+
+    public function key(): string
+    {
+        return $this->actionKey;
+    }
+
+    public function label(string $label): static
+    {
+        return $this;
+    }
+
+    public function icon(?string $icon): static
+    {
+        return $this;
+    }
+
+    public function color(?string $color): static
+    {
+        return $this;
+    }
+
+    public function requiresConfirmation(bool $condition = true): static
+    {
+        return $this;
+    }
+
+    public function modal(?string $modal): static
+    {
+        return $this;
+    }
+
+    public function visible(bool $condition): static
+    {
+        return $this;
+    }
+
+    public function handleUsing(?callable $handler): static
+    {
+        return $this;
+    }
+
+    public function successMessage(?string $message): static
+    {
+        return $this;
+    }
+
+    public function redirectTo(?string $url): static
+    {
+        return $this;
+    }
+
     public function execute(array $arguments = []): ActionExecutionResult
     {
         return new ActionExecutionResult(true, null, null, $arguments);
     }
+
     public function toArray(): array
     {
         return ['key' => $this->actionKey, 'label' => 'Legacy third party', 'visible' => true];
@@ -359,17 +407,31 @@ final class PolicyActionProbeResource extends ActionProbeResource
 
 final class ActionProbePolicy
 {
-    public function viewAny(GenericUser $user): bool { return true; }
-    public function view(GenericUser $user, ActionProbeRecord $record): bool { return true; }
-    public function grant(GenericUser $user, ActionProbeRecord $record): bool { return $record->getKey() === '42'; }
+    public function viewAny(GenericUser $user): bool
+    {
+        return true;
+    }
+
+    public function view(GenericUser $user, ActionProbeRecord $record): bool
+    {
+        return true;
+    }
+
+    public function grant(GenericUser $user, ActionProbeRecord $record): bool
+    {
+        return $record->getKey() === '42';
+    }
 }
 
 final class NativeUuidActionProbeRecord extends \Illuminate\Database\Eloquent\Model
 {
-    protected $connection = 'flashboard_pg_test';
-    protected $table = 'flashboard_action_probe';
-    protected $keyType = 'string';
     public $incrementing = false;
+
+    protected $connection = 'flashboard_pg_test';
+
+    protected $table = 'flashboard_action_probe';
+
+    protected $keyType = 'string';
 }
 
 final class NativeUuidActionProbeResource extends Resource
@@ -383,7 +445,7 @@ final class NativeUuidActionProbeResource extends Resource
     {
         return [
             Action::make('ping')->scope(ActionScope::Record)
-                ->handleUsing(static fn (array $context): array => ['record' => $context['record']]),
+                ->handleUsing(static fn(array $context): array => ['record' => $context['record']]),
         ];
     }
 }

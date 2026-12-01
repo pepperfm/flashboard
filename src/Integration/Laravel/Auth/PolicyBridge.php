@@ -13,7 +13,7 @@ use Pepperfm\Flashboard\Contracts\Resources\Resource;
 final class PolicyBridge implements ResourcePolicyGateContract
 {
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function allows(
         string $resourceClass,
@@ -40,7 +40,7 @@ final class PolicyBridge implements ResourcePolicyGateContract
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canViewAny(string $resourceClass, ?\Illuminate\Contracts\Auth\Authenticatable $user): bool
     {
@@ -48,7 +48,7 @@ final class PolicyBridge implements ResourcePolicyGateContract
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canView(string $resourceClass, ?\Illuminate\Contracts\Auth\Authenticatable $user, ?Model $record): bool
     {
@@ -60,7 +60,7 @@ final class PolicyBridge implements ResourcePolicyGateContract
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canCreate(string $resourceClass, ?\Illuminate\Contracts\Auth\Authenticatable $user): bool
     {
@@ -68,7 +68,7 @@ final class PolicyBridge implements ResourcePolicyGateContract
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canUpdate(string $resourceClass, ?\Illuminate\Contracts\Auth\Authenticatable $user, ?Model $record): bool
     {
@@ -80,7 +80,7 @@ final class PolicyBridge implements ResourcePolicyGateContract
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canDelete(string $resourceClass, ?\Illuminate\Contracts\Auth\Authenticatable $user, ?Model $record): bool
     {

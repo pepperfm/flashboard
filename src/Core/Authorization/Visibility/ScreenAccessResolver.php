@@ -39,7 +39,7 @@ final readonly class ScreenAccessResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canAccessResource(string $resourceClass, ?\Illuminate\Contracts\Auth\Authenticatable $user): bool
     {
@@ -47,7 +47,7 @@ final readonly class ScreenAccessResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canViewResourceInNavigation(
         string $resourceClass,
@@ -57,7 +57,7 @@ final readonly class ScreenAccessResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canViewRecord(
         string $resourceClass,
@@ -68,7 +68,7 @@ final readonly class ScreenAccessResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canCreateRecord(string $resourceClass, ?\Illuminate\Contracts\Auth\Authenticatable $user): bool
     {
@@ -76,7 +76,7 @@ final readonly class ScreenAccessResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canEditRecord(
         string $resourceClass,
@@ -87,7 +87,7 @@ final readonly class ScreenAccessResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canDeleteRecord(
         string $resourceClass,
@@ -98,7 +98,7 @@ final readonly class ScreenAccessResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canViewMetric(
         string $resourceClass,
@@ -110,7 +110,7 @@ final readonly class ScreenAccessResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canViewField(
         string $resourceClass,
@@ -123,7 +123,7 @@ final readonly class ScreenAccessResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canViewAction(
         string $resourceClass,
@@ -137,7 +137,7 @@ final readonly class ScreenAccessResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canExecuteAction(
         string $resourceClass,
@@ -170,7 +170,7 @@ final readonly class ScreenAccessResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function canViewRelation(
         string $resourceClass,
@@ -182,7 +182,7 @@ final readonly class ScreenAccessResolver
         return $ability === null || $this->policyGate->allows($resourceClass, $ability, $user);
     }
 
-    /** @param class-string<Resource> $resourceClass */
+    /** @param class-string<resource> $resourceClass */
     private function allowsExplicitActionAbility(
         string $resourceClass,
         string $ability,

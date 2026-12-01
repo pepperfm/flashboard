@@ -82,6 +82,7 @@ interface FormContract
 
     /**
      * @param array<string, mixed> $data
+     *
      * @return array<string, mixed>
      */
     public function mutateData(array $data, ?\Illuminate\Database\Eloquent\Model $record = null): array;

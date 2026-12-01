@@ -42,13 +42,13 @@ final class CustomPageComponentPayloadTest extends TestCase
 {
     public function test_custom_pages_default_to_workspace_only_rendering(): void
     {
-        self::assertNull(ReviewQueuePage::component());
-        self::assertSame([], ReviewQueuePage::componentProps(['query' => ['status' => 'open']]));
-        self::assertSame([
+        $this->assertNull(ReviewQueuePage::component());
+        $this->assertSame([], ReviewQueuePage::componentProps(['query' => ['status' => 'open']]));
+        $this->assertSame([
             'scripts' => [],
             'styles' => [],
         ], ReviewQueuePage::componentAssets());
-        self::assertSame([
+        $this->assertSame([
             'key' => 'review-queue-page',
             'title' => 'Review Queue',
             'description' => null,
@@ -77,16 +77,16 @@ final class CustomPageComponentPayloadTest extends TestCase
         $context = $this->runtimeContext($request);
         $payload = new PageComponentContextFactory()->make($context, $this->authenticatedUser(123));
 
-        self::assertSame('Review Queue Admin', $payload['metadata']['panel_name']);
-        self::assertSame('open', $payload['query']['status']);
-        self::assertSame(['priority' => 'high'], $payload['query']['filters']);
-        self::assertSame('42', $payload['route_parameters']['record']);
-        self::assertSame(ReviewQueuePage::class, $payload['page_class']);
-        self::assertSame('review-queue-page', $payload['page_key']);
-        self::assertSame(123, $payload['user_id']);
-        self::assertArrayNotHasKey('headers', $payload);
-        self::assertArrayNotHasKey('cookies', $payload);
-        self::assertArrayNotHasKey('session', $payload);
+        $this->assertSame('Review Queue Admin', $payload['metadata']['panel_name']);
+        $this->assertSame('open', $payload['query']['status']);
+        $this->assertSame(['priority' => 'high'], $payload['query']['filters']);
+        $this->assertSame('42', $payload['route_parameters']['record']);
+        $this->assertSame(ReviewQueuePage::class, $payload['page_class']);
+        $this->assertSame('review-queue-page', $payload['page_key']);
+        $this->assertSame(123, $payload['user_id']);
+        $this->assertArrayNotHasKey('headers', $payload);
+        $this->assertArrayNotHasKey('cookies', $payload);
+        $this->assertArrayNotHasKey('session', $payload);
     }
 
     public function test_component_page_payload_includes_component_props_and_assets(): void
@@ -103,7 +103,7 @@ final class CustomPageComponentPayloadTest extends TestCase
 
         $payload = $this->screenPayload(ComponentReviewQueuePage::class, $request);
 
-        self::assertSame([
+        $this->assertSame([
             'name' => 'review-queue',
             'props' => [
                 'initial_filters' => ['status' => 'open'],
@@ -128,25 +128,25 @@ final class CustomPageComponentPayloadTest extends TestCase
                 ],
             ],
         ], $payload['component']);
-        self::assertSame('Component Review Queue', $payload['page']['title']);
-        self::assertSame('Component Review Queue', $payload['workspace']['title']);
+        $this->assertSame('Component Review Queue', $payload['page']['title']);
+        $this->assertSame('Component Review Queue', $payload['workspace']['title']);
     }
 
     public function test_workspace_only_page_payload_keeps_component_null(): void
     {
         $payload = $this->screenPayload(ReviewQueuePage::class);
 
-        self::assertNull($payload['component']);
-        self::assertSame('Review Queue', $payload['workspace']['title']);
-        self::assertSame('Review Queue Admin', $payload['workspace']['context']['panel_name']);
-        self::assertArrayNotHasKey('query', $payload['workspace']['context']);
+        $this->assertNull($payload['component']);
+        $this->assertSame('Review Queue', $payload['workspace']['title']);
+        $this->assertSame('Review Queue Admin', $payload['workspace']['context']['panel_name']);
+        $this->assertArrayNotHasKey('query', $payload['workspace']['context']);
     }
 
     public function test_component_page_payload_can_omit_assets(): void
     {
         $payload = $this->screenPayload(ComponentWithoutAssetsPage::class);
 
-        self::assertSame([
+        $this->assertSame([
             'name' => 'assetless-review',
             'props' => [],
             'assets' => [
@@ -301,10 +301,10 @@ final class CustomPageComponentPayloadTest extends TestCase
 
     private function authenticator(): PanelAuthenticator
     {
-        return new PanelAuthenticator(new class () implements \Illuminate\Contracts\Auth\Factory {
+        return new PanelAuthenticator(new class implements \Illuminate\Contracts\Auth\Factory {
             public function guard($name = null): \Illuminate\Contracts\Auth\Guard|\Illuminate\Contracts\Auth\StatefulGuard
             {
-                return new class () implements \Illuminate\Contracts\Auth\StatefulGuard {
+                return new class implements \Illuminate\Contracts\Auth\StatefulGuard {
                     public function check(): bool
                     {
                         return false;
@@ -354,12 +354,12 @@ final class CustomPageComponentPayloadTest extends TestCase
                     {
                     }
 
-                    public function loginUsingId($id, $remember = false): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function loginUsingId($id, $remember = false): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }
 
-                    public function onceUsingId($id): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function onceUsingId($id): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }

@@ -52,7 +52,7 @@ final class ResourceRelationAuthorizationTest extends TestCase
             null,
         );
 
-        self::assertSame([], $payloads);
+        $this->assertSame([], $payloads);
     }
 
     public function test_inaccessible_parent_resource_is_rejected_at_http_boundary(): void
@@ -95,7 +95,7 @@ final class ResourceRelationAuthorizationTest extends TestCase
             null,
         );
 
-        self::assertNotContains('create', array_column($payloads[0]['actions'], 'key'));
+        $this->assertNotContains('create', array_column($payloads[0]['actions'], 'key'));
     }
 
     public function test_denied_related_update_policy_blocks_attach(): void
@@ -235,8 +235,7 @@ final class ResourceRelationAuthorizationTest extends TestCase
 
     private function bindUrlGenerator(): void
     {
-        $this->app->instance('url', new class()
-        {
+        $this->app->instance('url', new class {
             public function route(string $name, array $parameters = [], bool $absolute = true): string
             {
                 return '/' . ltrim($name, '/');
@@ -246,8 +245,7 @@ final class ResourceRelationAuthorizationTest extends TestCase
 
     private function bindGateDenying(string $deniedAbility): void
     {
-        $this->app->instance(Gate::class, new class($deniedAbility) implements Gate
-        {
+        $this->app->instance(Gate::class, new class ($deniedAbility) implements Gate {
             public function __construct(private readonly string $deniedAbility)
             {
             }
@@ -370,12 +368,10 @@ final class ResourceRelationAuthorizationTest extends TestCase
 
     private function authenticator(): PanelAuthenticator
     {
-        return new PanelAuthenticator(new class() implements Factory
-        {
+        return new PanelAuthenticator(new class implements Factory {
             public function guard($name = null): Guard|StatefulGuard
             {
-                return new class() implements StatefulGuard
-                {
+                return new class implements StatefulGuard {
                     public function check(): bool
                     {
                         return false;
@@ -425,12 +421,12 @@ final class ResourceRelationAuthorizationTest extends TestCase
                     {
                     }
 
-                    public function loginUsingId($id, $remember = false): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function loginUsingId($id, $remember = false): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }
 
-                    public function onceUsingId($id): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function onceUsingId($id): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }
@@ -625,8 +621,7 @@ final class ScopedAttachRelationManagerOrderItemResource extends Resource
     public static function queryExtensions(): array
     {
         return [
-            new class() implements QueryExtensionContract
-            {
+            new class implements QueryExtensionContract {
                 public function extend(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder
                 {
                     return $query->where('name', '!=', 'Hidden item');

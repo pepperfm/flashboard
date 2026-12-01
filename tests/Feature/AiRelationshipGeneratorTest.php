@@ -88,21 +88,21 @@ final class AiRelationshipGeneratorTest extends TestCase
         ];
 
         $preview = $manager->preview($spec);
-        self::assertSame('create', $preview['operation']);
-        self::assertTrue($preview['writable']);
+        $this->assertSame('create', $preview['operation']);
+        $this->assertTrue($preview['writable']);
 
         $created = $manager->create($spec, $preview['proposal_hash']);
         $source = (string) file_get_contents($created['path']);
 
-        self::assertStringContainsString("BelongsTo::make('customer_id', 'Customer')->relationship('customer')", $source);
-        self::assertStringContainsString("BelongsToMany::make('tags', 'Tags')", $source);
-        self::assertStringContainsString("HasMany::make('items', 'Items')", $source);
-        self::assertStringContainsString("HasOne::make('featuredItem', 'Featured Item')", $source);
-        self::assertStringContainsString('->readOnly()->showOnEdit()', $source);
-        self::assertStringNotContainsString("TextInput::make('customer_id'", $source);
-        self::assertStringContainsString('public static function relations(): array', $source);
-        self::assertStringContainsString('AiHarnessCustomerResource::class', $source);
-        self::assertCount(4, $manager->managedSpecification('Orders')['relations']);
+        $this->assertStringContainsString("BelongsTo::make('customer_id', 'Customer')->relationship('customer')", $source);
+        $this->assertStringContainsString("BelongsToMany::make('tags', 'Tags')", $source);
+        $this->assertStringContainsString("HasMany::make('items', 'Items')", $source);
+        $this->assertStringContainsString("HasOne::make('featuredItem', 'Featured Item')", $source);
+        $this->assertStringContainsString('->readOnly()->showOnEdit()', $source);
+        $this->assertStringNotContainsString("TextInput::make('customer_id'", $source);
+        $this->assertStringContainsString('public static function relations(): array', $source);
+        $this->assertStringContainsString('AiHarnessCustomerResource::class', $source);
+        $this->assertCount(4, $manager->managedSpecification('Orders')['relations']);
     }
 
     public function test_add_relation_tool_contract_requires_preview_hashes_and_preserves_existing_fields(): void
@@ -115,9 +115,9 @@ final class AiRelationshipGeneratorTest extends TestCase
         $relation = ['name' => 'customer', 'type' => 'belongs_to'];
 
         $relationPreview = $changes->previewRelation('Orders', $relation);
-        self::assertSame('update', $relationPreview['operation']);
-        self::assertTrue($relationPreview['writable']);
-        self::assertStringContainsString("+                BelongsTo::make('customer_id'", $relationPreview['diff']);
+        $this->assertSame('update', $relationPreview['operation']);
+        $this->assertTrue($relationPreview['writable']);
+        $this->assertStringContainsString("+                BelongsTo::make('customer_id'", $relationPreview['diff']);
 
         $this->expectException(\InvalidArgumentException::class);
         $changes->addRelation('Orders', $relation, str_repeat('0', 64), str_repeat('0', 64));
@@ -140,9 +140,9 @@ final class AiRelationshipGeneratorTest extends TestCase
         $changes->addField('Orders', $field, $second['expected_sha'], $second['proposal_hash']);
 
         $updated = $manager->managedSpecification('Orders');
-        self::assertCount(1, $updated['relations']);
-        self::assertCount(3, $updated['fields']);
-        self::assertSame('customer_id', $updated['fields'][2]['name']);
+        $this->assertCount(1, $updated['relations']);
+        $this->assertCount(3, $updated['fields']);
+        $this->assertSame('customer_id', $updated['fields'][2]['name']);
     }
 
     public function test_manually_edited_resource_is_not_incrementally_rewritten(): void
@@ -173,9 +173,9 @@ final class AiRelationshipGeneratorTest extends TestCase
 
         try {
             $this->manager()->preview($spec);
-            self::fail('Unknown relation must be rejected.');
+            $this->fail('Unknown relation must be rejected.');
         } catch (\InvalidArgumentException) {
-            //
+
         }
 
         $registry = new ResourceRegistry();
@@ -206,7 +206,7 @@ final class AiRelationshipGeneratorTest extends TestCase
     {
         $catalog = new ModelCatalog(
             __DIR__ . '/../Fixtures/Models',
-            'Pepperfm\\Flashboard\\Tests\\Fixtures\\Models\\',
+            'Pepperfm\Flashboard\Tests\Fixtures\Models\\',
         );
 
         return new ResourceManager($catalog, new Filesystem(), $this->outputDirectory);

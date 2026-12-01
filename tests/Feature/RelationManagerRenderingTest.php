@@ -12,11 +12,11 @@ final class RelationManagerRenderingTest extends TestCase
     {
         $content = $this->fixture('resources/js/components/flashboard/FlashboardScreenContent.vue');
 
-        self::assertStringContainsString('FBHasOneRelationManager', $content);
-        self::assertStringContainsString('FBHasManyRelationManager', $content);
-        self::assertStringContainsString('screenRelationManagers', $content);
-        self::assertStringContainsString('detailRelationManagers', $content);
-        self::assertStringContainsString('legacyDetailRelations', $content);
+        $this->assertStringContainsString('FBHasOneRelationManager', $content);
+        $this->assertStringContainsString('FBHasManyRelationManager', $content);
+        $this->assertStringContainsString('screenRelationManagers', $content);
+        $this->assertStringContainsString('detailRelationManagers', $content);
+        $this->assertStringContainsString('legacyDetailRelations', $content);
     }
 
     public function test_relation_manager_components_use_nuxt_ui_and_have_no_console_logging(): void
@@ -26,12 +26,12 @@ final class RelationManagerRenderingTest extends TestCase
         $confirm = $this->fixture('resources/js/components/flashboard/relations/RelationConfirmButton.vue');
         $requests = $this->fixture('resources/js/components/flashboard/relations/relationRequests.ts');
 
-        self::assertStringContainsString('<USelectMenu', $hasOne);
-        self::assertStringContainsString('<UAlert', $hasOne);
-        self::assertStringContainsString('<UPopover', $confirm);
-        self::assertStringContainsString('<UCheckbox', $hasMany);
-        self::assertStringContainsString('fetchRelationPayload', $requests);
-        self::assertStringNotContainsString('console.', $hasOne . $hasMany . $confirm . $requests);
+        $this->assertStringContainsString('<USelectMenu', $hasOne);
+        $this->assertStringContainsString('<UAlert', $hasOne);
+        $this->assertStringContainsString('<UPopover', $confirm);
+        $this->assertStringContainsString('<UCheckbox', $hasMany);
+        $this->assertStringContainsString('fetchRelationPayload', $requests);
+        $this->assertStringNotContainsString('console.', $hasOne . $hasMany . $confirm . $requests);
     }
 
     private function fixture(string $path): string

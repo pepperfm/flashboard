@@ -9,7 +9,7 @@ final class AssetManifestInspector
     private const string ENTRYPOINT = 'resources/js/flashboard.ts';
 
     /**
-     * @return list<string> Stable diagnostic codes, without exposing filesystem paths.
+     * @return list<string> stable diagnostic codes, without exposing filesystem paths
      */
     public function inspect(string $directory, bool $checkUnreferenced = false): array
     {
@@ -101,10 +101,10 @@ final class AssetManifestInspector
         }
 
         $root = realpath($directory);
-        $path = realpath($directory.'/'.$file);
+        $path = realpath($directory . '/' . $file);
 
         return $root !== false && $path !== false
-            && str_starts_with($path, $root.DIRECTORY_SEPARATOR) && is_file($path);
+            && str_starts_with($path, $root . DIRECTORY_SEPARATOR) && is_file($path);
     }
 
     /**

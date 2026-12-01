@@ -111,7 +111,7 @@ abstract class Resource
     }
 
     /**
-     * @return list<ActionContract|TableActionContract|array<string, mixed>>
+     * @return list<ActionContract|array<string, mixed>|TableActionContract>
      */
     public static function actions(): array
     {
@@ -374,6 +374,7 @@ abstract class Resource
 
     /**
      * @param array<string, mixed> $data
+     *
      * @return array<string, mixed>
      */
     public static function mutateFormDataBeforeSave(array $data, ?\Illuminate\Database\Eloquent\Model $record = null): array

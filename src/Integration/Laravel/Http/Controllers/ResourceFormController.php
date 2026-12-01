@@ -134,7 +134,7 @@ final readonly class ResourceFormController
      * Reject attempts to submit fields that were hidden by fieldAbilityMap().
      * Removing a field from the frontend alone does not protect a write endpoint.
      *
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function assertWritableRequestFields(
         string $resourceClass,
@@ -157,7 +157,7 @@ final readonly class ResourceFormController
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function resourceClass(\Illuminate\Http\Request $request): string
     {
@@ -168,14 +168,13 @@ final readonly class ResourceFormController
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function redirectAfterSave(
         string $resourceClass,
         Model $record,
         ?RelationCreateContext $relationCreateContext = null,
-    ): \Illuminate\Http\RedirectResponse
-    {
+    ): \Illuminate\Http\RedirectResponse {
         if ($relationCreateContext !== null) {
             return $this->redirectToParentAfterRelationCreate($relationCreateContext);
         }
@@ -192,7 +191,7 @@ final readonly class ResourceFormController
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function relationCreateContext(\Illuminate\Http\Request $request, string $resourceClass): ?RelationCreateContext
     {
@@ -236,14 +235,13 @@ final readonly class ResourceFormController
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function redirectBackAfterSaveFailure(
         \Illuminate\Database\QueryException $exception,
         string $resourceClass,
         ?Model $record = null,
-    ): \Illuminate\Http\RedirectResponse
-    {
+    ): \Illuminate\Http\RedirectResponse {
         if (!$this->isIntegrityConstraintViolation($exception)) {
             throw $exception;
         }
@@ -260,7 +258,7 @@ final readonly class ResourceFormController
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     private function redirectToResourceIndex(string $resourceClass): \Illuminate\Http\RedirectResponse
     {

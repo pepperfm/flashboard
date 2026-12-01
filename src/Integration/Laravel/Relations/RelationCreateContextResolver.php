@@ -19,7 +19,7 @@ final readonly class RelationCreateContextResolver
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      */
     public function resolve(\Illuminate\Http\Request $request, string $resourceClass): ?RelationCreateContext
     {

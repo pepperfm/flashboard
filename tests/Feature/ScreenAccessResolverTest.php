@@ -13,8 +13,7 @@ final class ScreenAccessResolverTest extends TestCase
 {
     public function test_resource_access_delegates_to_policy_gate_contract(): void
     {
-        $policyGate = new class implements ResourcePolicyGateContract
-        {
+        $policyGate = new class implements ResourcePolicyGateContract {
             public bool $canViewAnyCalled = false;
 
             public function allows(
@@ -62,15 +61,14 @@ final class ScreenAccessResolverTest extends TestCase
                 return true;
             }
         };
-        $resourceClass = get_class(new class extends Resource
-        {
+        $resourceClass = get_class(new class extends Resource {
             public static function model(): string
             {
                 return \Illuminate\Database\Eloquent\Model::class;
             }
         });
 
-        self::assertTrue(new ScreenAccessResolver($policyGate)->canAccessResource($resourceClass, null));
-        self::assertTrue($policyGate->canViewAnyCalled);
+        $this->assertTrue(new ScreenAccessResolver($policyGate)->canAccessResource($resourceClass, null));
+        $this->assertTrue($policyGate->canViewAnyCalled);
     }
 }

@@ -51,7 +51,7 @@ final class DateRangeConstraintTest extends TestCase
                     'tenant' => $tenant,
                     'day' => $day,
                     'occurred_at' => $time,
-                    'zoned_at' => $time.'+00:00',
+                    'zoned_at' => $time . '+00:00',
                 ]);
             }
 
@@ -61,14 +61,14 @@ final class DateRangeConstraintTest extends TestCase
             foreach (['day', 'occurred_at'] as $column) {
                 $query = DateRangeProbe::query()->where('tenant', 1);
                 $constraint->apply($query, $column, $range);
-                self::assertSame([2, 3], $query->orderBy('id')->pluck('id')->all());
+                $this->assertSame([2, 3], $query->orderBy('id')->pluck('id')->all());
             }
 
             if ($connection['driver'] === 'pgsql') {
                 $database->connection()->statement("SET TIME ZONE 'Europe/Amsterdam'");
                 $query = DateRangeProbe::query()->where('tenant', 1);
                 $constraint->apply($query, 'zoned_at', $range);
-                self::assertSame([2, 3], $query->orderBy('id')->pluck('id')->all());
+                $this->assertSame([2, 3], $query->orderBy('id')->pluck('id')->all());
             }
 
             $this->expectException(\InvalidArgumentException::class);

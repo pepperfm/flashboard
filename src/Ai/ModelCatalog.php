@@ -5,14 +5,13 @@ declare(strict_types=1);
 namespace Pepperfm\Flashboard\Ai;
 
 use Illuminate\Database\Eloquent\Model;
-
 use Pepperfm\Flashboard\Ai\Generation\EnumOptions;
 
 final readonly class ModelCatalog
 {
     public function __construct(
         private ?string $modelsDirectory = null,
-        private string $modelNamespace = 'App\\Models\\',
+        private string $modelNamespace = 'App\Models\\',
     ) {
     }
 
@@ -54,7 +53,7 @@ final readonly class ModelCatalog
             $models[] = ['class' => $class, 'table' => $model->getTable()];
         }
 
-        usort($models, static fn (array $a, array $b): int => strcmp($a['class'], $b['class']));
+        usort($models, static fn(array $a, array $b): int => strcmp($a['class'], $b['class']));
 
         return $models;
     }
@@ -63,7 +62,7 @@ final readonly class ModelCatalog
     {
         if (
             !str_starts_with($class, $this->modelNamespace)
-            || !preg_match('/^[A-Za-z_][A-Za-z0-9_]*(\\\\[A-Za-z_][A-Za-z0-9_]*)*$/D', $class)
+            || !preg_match('/^[A-Za-z_][A-Za-z0-9_]*(\\\[A-Za-z_][A-Za-z0-9_]*)*$/D', $class)
             || !class_exists($class)
             || !is_subclass_of($class, Model::class)
             || !(new \ReflectionClass($class))->isInstantiable()

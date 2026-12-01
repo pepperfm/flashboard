@@ -44,15 +44,21 @@
     "require-dev": {
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^13.4",
-        "laravel/pint": "^1.24",
         "orchestra/testbench": "^11.3"
     },
     "scripts": {
         "test": "vendor/bin/phpunit",
         "check-assets": "php scripts/check-assets.php",
         "analyse": "vendor/bin/phpstan analyse",
-        "style": "vendor/bin/pint",
-        "style:check": "vendor/bin/pint --test"
+        "style": [
+            "pun format",
+            "pun lint --fix",
+            "pun format"
+        ],
+        "style:check": [
+            "pun format --test",
+            "pun lint"
+        ]
     },
     "extra": {
         "laravel": {

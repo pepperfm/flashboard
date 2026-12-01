@@ -14,13 +14,13 @@ final class CustomPageComponentFrontendTest extends TestCase
         $registry = $this->fixture('resources/js/components/flashboard/custom-pages/pageComponentRegistry.ts');
         $types = $this->fixture('resources/js/inertia.d.ts');
 
-        self::assertStringContainsString('installFlashboardRuntime()', $entrypoint);
-        self::assertStringContainsString('registerPageComponent', $registry);
-        self::assertStringContainsString('resolvePageComponent', $registry);
-        self::assertStringContainsString('window.Flashboard', $registry);
-        self::assertStringContainsString('interface Window', $types);
-        self::assertStringContainsString('Flashboard?', $types);
-        self::assertStringNotContainsString('console.', $registry);
+        $this->assertStringContainsString('installFlashboardRuntime()', $entrypoint);
+        $this->assertStringContainsString('registerPageComponent', $registry);
+        $this->assertStringContainsString('resolvePageComponent', $registry);
+        $this->assertStringContainsString('window.Flashboard', $registry);
+        $this->assertStringContainsString('interface Window', $types);
+        $this->assertStringContainsString('Flashboard?', $types);
+        $this->assertStringNotContainsString('console.', $registry);
     }
 
     public function test_screen_content_delegates_component_pages_to_custom_renderer(): void
@@ -28,28 +28,28 @@ final class CustomPageComponentFrontendTest extends TestCase
         $screen = $this->fixture('resources/js/components/flashboard/FlashboardScreenContent.vue');
         $renderer = $this->fixture('resources/js/components/flashboard/custom-pages/FBCustomPageRenderer.vue');
 
-        self::assertStringContainsString('import FBCustomPageRenderer', $screen);
-        self::assertStringContainsString('payload.component?.name', $screen);
-        self::assertStringContainsString('<FBCustomPageRenderer', $screen);
-        self::assertStringContainsString(':component="payload.component"', $screen);
-        self::assertStringContainsString('loadPageComponentAssets', $renderer);
-        self::assertStringContainsString('resolvePageComponent', $renderer);
-        self::assertStringContainsString('<component', $renderer);
-        self::assertStringNotContainsString('console.', $renderer);
+        $this->assertStringContainsString('import FBCustomPageRenderer', $screen);
+        $this->assertStringContainsString('payload.component?.name', $screen);
+        $this->assertStringContainsString('<FBCustomPageRenderer', $screen);
+        $this->assertStringContainsString(':component="payload.component"', $screen);
+        $this->assertStringContainsString('loadPageComponentAssets', $renderer);
+        $this->assertStringContainsString('resolvePageComponent', $renderer);
+        $this->assertStringContainsString('<component', $renderer);
+        $this->assertStringNotContainsString('console.', $renderer);
     }
 
     public function test_component_asset_loader_appends_page_scripts_and_styles_once(): void
     {
         $loader = $this->fixture('resources/js/components/flashboard/custom-pages/pageAssets.ts');
 
-        self::assertStringContainsString("document.createElement('script')", $loader);
-        self::assertStringContainsString("document.createElement('link')", $loader);
-        self::assertStringContainsString('loadedScripts', $loader);
-        self::assertStringContainsString('loadedStyles', $loader);
-        self::assertStringContainsString('loadingScripts', $loader);
-        self::assertStringContainsString('loadingStyles', $loader);
-        self::assertStringContainsString('Failed to load custom page style asset.', $loader);
-        self::assertStringNotContainsString('console.', $loader);
+        $this->assertStringContainsString("document.createElement('script')", $loader);
+        $this->assertStringContainsString("document.createElement('link')", $loader);
+        $this->assertStringContainsString('loadedScripts', $loader);
+        $this->assertStringContainsString('loadedStyles', $loader);
+        $this->assertStringContainsString('loadingScripts', $loader);
+        $this->assertStringContainsString('loadingStyles', $loader);
+        $this->assertStringContainsString('Failed to load custom page style asset.', $loader);
+        $this->assertStringNotContainsString('console.', $loader);
     }
 
     private function fixture(string $path): string

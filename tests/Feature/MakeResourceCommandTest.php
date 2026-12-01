@@ -22,13 +22,13 @@ final class MakeResourceCommandTest extends TestCase
         $method->setAccessible(true);
         $command = $reflection->newInstanceWithoutConstructor();
 
-        self::assertSame(
+        $this->assertSame(
             'OrdersResource',
-            $method->invoke($command, 'App\\Models\\Order'),
+            $method->invoke($command, 'App\Models\Order'),
         );
-        self::assertSame(
+        $this->assertSame(
             'ProductCategoriesResource',
-            $method->invoke($command, 'App\\Models\\ProductCategory'),
+            $method->invoke($command, 'App\Models\ProductCategory'),
         );
     }
 
@@ -39,8 +39,8 @@ final class MakeResourceCommandTest extends TestCase
         $method->setAccessible(true);
         $command = $reflection->newInstanceWithoutConstructor();
 
-        self::assertTrue($method->invoke($command, 'App\\Models\\Order'));
-        self::assertFalse($method->invoke($command, 'OrdersResource'));
+        $this->assertTrue($method->invoke($command, 'App\Models\Order'));
+        $this->assertFalse($method->invoke($command, 'OrdersResource'));
     }
 
     public function test_render_stub_can_scaffold_minimal_id_only_resource(): void
@@ -51,41 +51,41 @@ final class MakeResourceCommandTest extends TestCase
             includeDetail: false,
         );
 
-        self::assertStringContainsString(
+        $this->assertStringContainsString(
             "                TextColumn::make('id')" . PHP_EOL
             . "                    ->label('ID')" . PHP_EOL
-            . "                    ->sortable()," . PHP_EOL
+            . '                    ->sortable(),' . PHP_EOL
             . '            ])',
             $content,
         );
-        self::assertStringContainsString(
+        $this->assertStringContainsString(
             "                TextInput::make('id')" . PHP_EOL
             . "                    ->label('ID')" . PHP_EOL
             . '                    ->required(),',
             $content,
         );
-        self::assertSame(1, substr_count($content, "TextColumn::make('id')"));
-        self::assertStringContainsString(
-            "    public static function navigationIcon(): string" . PHP_EOL
-            . "    {" . PHP_EOL
+        $this->assertSame(1, substr_count($content, "TextColumn::make('id')"));
+        $this->assertStringContainsString(
+            '    public static function navigationIcon(): string' . PHP_EOL
+            . '    {' . PHP_EOL
             . "        return 'lucide:panel-left';" . PHP_EOL
-            . "    }",
+            . '    }',
             $content,
         );
-        self::assertStringNotContainsString('email', $content);
-        self::assertStringNotContainsString('public static function detail(', $content);
-        self::assertStringNotContainsString('{{ title_field }}', $content);
-        self::assertStringContainsString("'id' => ['required', 'string'],", $content);
-        self::assertStringContainsString('use Pepperfm\\Flashboard\\Core\\Tables\\Actions\\DeleteAction;', $content);
-        self::assertStringContainsString('use Pepperfm\\Flashboard\\Core\\Tables\\Actions\\EditAction;', $content);
-        self::assertStringNotContainsString('->actions(', $content);
-        self::assertStringContainsString('public static function actions(): array', $content);
-        self::assertStringContainsString(
-            "            EditAction::make()," . PHP_EOL
-            . "            DeleteAction::make(),",
+        $this->assertStringNotContainsString('email', $content);
+        $this->assertStringNotContainsString('public static function detail(', $content);
+        $this->assertStringNotContainsString('{{ title_field }}', $content);
+        $this->assertStringContainsString("'id' => ['required', 'string'],", $content);
+        $this->assertStringContainsString('use Pepperfm\Flashboard\Core\Tables\Actions\DeleteAction;', $content);
+        $this->assertStringContainsString('use Pepperfm\Flashboard\Core\Tables\Actions\EditAction;', $content);
+        $this->assertStringNotContainsString('->actions(', $content);
+        $this->assertStringContainsString('public static function actions(): array', $content);
+        $this->assertStringContainsString(
+            '            EditAction::make(),' . PHP_EOL
+            . '            DeleteAction::make(),',
             $content,
         );
-        self::assertStringNotContainsString(PHP_EOL . PHP_EOL . PHP_EOL, $content);
+        $this->assertStringNotContainsString(PHP_EOL . PHP_EOL . PHP_EOL, $content);
     }
 
     public function test_render_stub_does_not_add_extra_blank_lines_when_optional_sections_are_enabled(): void
@@ -96,19 +96,19 @@ final class MakeResourceCommandTest extends TestCase
             includeDetail: true,
         );
 
-        self::assertStringContainsString(
+        $this->assertStringContainsString(
             "                TextColumn::make('name')" . PHP_EOL
             . "                    ->label('Name')" . PHP_EOL
-            . "                    ->sortable()" . PHP_EOL
-            . "                    ->searchable()," . PHP_EOL
+            . '                    ->sortable()' . PHP_EOL
+            . '                    ->searchable(),' . PHP_EOL
             . "                TextColumn::make('email')" . PHP_EOL
             . "                    ->label('Email')" . PHP_EOL
-            . "                    ->searchable()," . PHP_EOL
+            . '                    ->searchable(),' . PHP_EOL
             . '            ])',
             $content,
         );
-        self::assertStringContainsString(
-            "        return \$detail->entries([" . PHP_EOL
+        $this->assertStringContainsString(
+            '        return $detail->entries([' . PHP_EOL
             . "            TextEntry::make('id')" . PHP_EOL
             . "                ->label('ID')," . PHP_EOL
             . "            TextEntry::make('name')" . PHP_EOL
@@ -118,11 +118,11 @@ final class MakeResourceCommandTest extends TestCase
             . '        ]);',
             $content,
         );
-        self::assertStringContainsString(
+        $this->assertStringContainsString(
             '    }' . PHP_EOL . PHP_EOL . '    public static function form(FormContract $form): FormContract',
             $content,
         );
-        self::assertStringNotContainsString(PHP_EOL . PHP_EOL . PHP_EOL, $content);
+        $this->assertStringNotContainsString(PHP_EOL . PHP_EOL . PHP_EOL, $content);
     }
 
     public function test_render_stub_does_not_leave_empty_sections_when_optional_sections_are_disabled(): void
@@ -133,28 +133,28 @@ final class MakeResourceCommandTest extends TestCase
             includeDetail: false,
         );
 
-        self::assertStringNotContainsString('public static function navigationGroup()', $content);
-        self::assertStringNotContainsString('public static function detail(', $content);
-        self::assertStringContainsString('public static function actions(): array', $content);
-        self::assertStringContainsString('public static function form(FormContract $form): FormContract', $content);
-        self::assertStringContainsString('->schema([', $content);
-        self::assertStringNotContainsString('Section::make(', $content);
-        self::assertStringContainsString(
+        $this->assertStringNotContainsString('public static function navigationGroup()', $content);
+        $this->assertStringNotContainsString('public static function detail(', $content);
+        $this->assertStringContainsString('public static function actions(): array', $content);
+        $this->assertStringContainsString('public static function form(FormContract $form): FormContract', $content);
+        $this->assertStringContainsString('->schema([', $content);
+        $this->assertStringNotContainsString('Section::make(', $content);
+        $this->assertStringContainsString(
             '    }' . PHP_EOL . PHP_EOL . '    public static function table(TableContract $table): TableContract',
             $content,
         );
-        self::assertStringContainsString(
+        $this->assertStringContainsString(
             "                TextColumn::make('name')" . PHP_EOL
             . "                    ->label('Name')" . PHP_EOL
-            . "                    ->sortable()" . PHP_EOL
-            . "                    ->searchable()," . PHP_EOL
+            . '                    ->sortable()' . PHP_EOL
+            . '                    ->searchable(),' . PHP_EOL
             . '            ])',
             $content,
         );
-        self::assertStringContainsString("TextInput::make('name')", $content);
-        self::assertStringContainsString("->label('Name')", $content);
-        self::assertStringContainsString("->required(),", $content);
-        self::assertStringNotContainsString(PHP_EOL . PHP_EOL . PHP_EOL, $content);
+        $this->assertStringContainsString("TextInput::make('name')", $content);
+        $this->assertStringContainsString("->label('Name')", $content);
+        $this->assertStringContainsString('->required(),', $content);
+        $this->assertStringNotContainsString(PHP_EOL . PHP_EOL . PHP_EOL, $content);
     }
 
     public function test_render_stub_marks_notes_like_secondary_fields_with_textarea_field(): void
@@ -165,9 +165,9 @@ final class MakeResourceCommandTest extends TestCase
             includeDetail: false,
         );
 
-        self::assertStringContainsString('use Pepperfm\\Flashboard\\Core\\Forms\\Fields\\Textarea;', $content);
-        self::assertStringNotContainsString('use Pepperfm\\Flashboard\\Contracts\\Forms\\FieldRenderer;', $content);
-        self::assertStringContainsString(
+        $this->assertStringContainsString('use Pepperfm\Flashboard\Core\Forms\Fields\Textarea;', $content);
+        $this->assertStringNotContainsString('use Pepperfm\Flashboard\Contracts\Forms\FieldRenderer;', $content);
+        $this->assertStringContainsString(
             "                Textarea::make('notes')" . PHP_EOL
             . "                    ->label('Notes'),",
             $content,
@@ -183,18 +183,18 @@ final class MakeResourceCommandTest extends TestCase
         $ruleMethod->setAccessible(true);
         $command = $reflection->newInstanceWithoutConstructor();
 
-        self::assertSame(PasswordInput::class, $importMethod->invoke($command, 'password'));
-        self::assertSame(DateInput::class, $importMethod->invoke($command, 'published_date'));
-        self::assertSame(FileUpload::class, $importMethod->invoke($command, 'avatar'));
-        self::assertSame(RichText::class, $importMethod->invoke($command, 'body'));
-        self::assertSame(Textarea::class, $importMethod->invoke($command, 'notes'));
-        self::assertSame(TextInput::class, $importMethod->invoke($command, 'name'));
+        $this->assertSame(PasswordInput::class, $importMethod->invoke($command, 'password'));
+        $this->assertSame(DateInput::class, $importMethod->invoke($command, 'published_date'));
+        $this->assertSame(FileUpload::class, $importMethod->invoke($command, 'avatar'));
+        $this->assertSame(RichText::class, $importMethod->invoke($command, 'body'));
+        $this->assertSame(Textarea::class, $importMethod->invoke($command, 'notes'));
+        $this->assertSame(TextInput::class, $importMethod->invoke($command, 'name'));
 
-        self::assertSame(
+        $this->assertSame(
             "                'published_date' => ['required', 'date_format:Y-m-d'],",
             $ruleMethod->invoke($command, 'published_date', true),
         );
-        self::assertSame(
+        $this->assertSame(
             "                'avatar' => ['nullable', 'file'],",
             $ruleMethod->invoke($command, 'avatar', false),
         );
@@ -208,14 +208,14 @@ final class MakeResourceCommandTest extends TestCase
             includeDetail: false,
         );
 
-        self::assertStringContainsString('use Pepperfm\\Flashboard\\Core\\Forms\\Fields\\DateInput;', $content);
-        self::assertStringContainsString('use Pepperfm\\Flashboard\\Core\\Forms\\Fields\\FileUpload;', $content);
-        self::assertStringContainsString("DateInput::make('published_date')", $content);
-        self::assertStringContainsString("FileUpload::make('avatar')", $content);
-        self::assertStringContainsString("->directory('avatar')", $content);
-        self::assertStringContainsString("'published_date' => ['required', 'date_format:Y-m-d'],", $content);
-        self::assertStringContainsString("'avatar' => ['nullable', 'file'],", $content);
-        self::assertStringNotContainsString('use Pepperfm\\Flashboard\\Contracts\\Forms\\FieldRenderer;', $content);
+        $this->assertStringContainsString('use Pepperfm\Flashboard\Core\Forms\Fields\DateInput;', $content);
+        $this->assertStringContainsString('use Pepperfm\Flashboard\Core\Forms\Fields\FileUpload;', $content);
+        $this->assertStringContainsString("DateInput::make('published_date')", $content);
+        $this->assertStringContainsString("FileUpload::make('avatar')", $content);
+        $this->assertStringContainsString("->directory('avatar')", $content);
+        $this->assertStringContainsString("'published_date' => ['required', 'date_format:Y-m-d'],", $content);
+        $this->assertStringContainsString("'avatar' => ['nullable', 'file'],", $content);
+        $this->assertStringNotContainsString('use Pepperfm\Flashboard\Contracts\Forms\FieldRenderer;', $content);
     }
 
     public function test_render_stub_hashes_generated_password_fields(): void
@@ -226,11 +226,11 @@ final class MakeResourceCommandTest extends TestCase
             includeDetail: false,
         );
 
-        self::assertStringContainsString('use Pepperfm\\Flashboard\\Core\\Forms\\Fields\\PasswordInput;', $content);
-        self::assertStringContainsString("PasswordInput::make('password')", $content);
-        self::assertStringContainsString('public static function mutateFormDataBeforeSave', $content);
-        self::assertStringContainsString("\$data['password'] = \\Illuminate\\Support\\Facades\\Hash::make((string) \$data['password']);", $content);
-        self::assertStringNotContainsString(PHP_EOL . PHP_EOL . PHP_EOL, $content);
+        $this->assertStringContainsString('use Pepperfm\Flashboard\Core\Forms\Fields\PasswordInput;', $content);
+        $this->assertStringContainsString("PasswordInput::make('password')", $content);
+        $this->assertStringContainsString('public static function mutateFormDataBeforeSave', $content);
+        $this->assertStringContainsString("\$data['password'] = \\Illuminate\\Support\\Facades\\Hash::make((string) \$data['password']);", $content);
+        $this->assertStringNotContainsString(PHP_EOL . PHP_EOL . PHP_EOL, $content);
     }
 
     public function test_render_stub_does_not_expose_password_fields_in_table_or_detail(): void
@@ -241,14 +241,14 @@ final class MakeResourceCommandTest extends TestCase
             includeDetail: true,
         );
 
-        self::assertStringContainsString("PasswordInput::make('password')", $content);
-        self::assertStringContainsString("PasswordInput::make('current_password')", $content);
-        self::assertStringNotContainsString("TextColumn::make('password')", $content);
-        self::assertStringNotContainsString("TextColumn::make('current_password')", $content);
-        self::assertStringNotContainsString("TextEntry::make('password')", $content);
-        self::assertStringNotContainsString("TextEntry::make('current_password')", $content);
-        self::assertSame(1, substr_count($content, "TextColumn::make('id')"));
-        self::assertSame(1, substr_count($content, "TextEntry::make('id')"));
+        $this->assertStringContainsString("PasswordInput::make('password')", $content);
+        $this->assertStringContainsString("PasswordInput::make('current_password')", $content);
+        $this->assertStringNotContainsString("TextColumn::make('password')", $content);
+        $this->assertStringNotContainsString("TextColumn::make('current_password')", $content);
+        $this->assertStringNotContainsString("TextEntry::make('password')", $content);
+        $this->assertStringNotContainsString("TextEntry::make('current_password')", $content);
+        $this->assertSame(1, substr_count($content, "TextColumn::make('id')"));
+        $this->assertSame(1, substr_count($content, "TextEntry::make('id')"));
     }
 
     private function renderResourceStub(
@@ -265,7 +265,7 @@ final class MakeResourceCommandTest extends TestCase
             $command,
             file_get_contents(dirname(__DIR__, 2) . '/stubs/resource.stub'),
             'UsersResource',
-            'App\\Models\\User',
+            'App\Models\User',
             $titleField,
             $secondaryField,
             '',

@@ -25,15 +25,16 @@ final readonly class ResourceListFilters
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param list<array<string, mixed>> $filters
+     *
      * @return list<array<string, mixed>>
      */
     public function visibleFilters(string $resourceClass, array $filters, ?\Illuminate\Contracts\Auth\Authenticatable $user): array
     {
         return array_values(array_filter(
             $this->tableFilters($resourceClass, $filters),
-            fn (array $filter): bool => $this->canViewRangeFilter($resourceClass, $filter, $user),
+            fn(array $filter): bool => $this->canViewRangeFilter($resourceClass, $filter, $user),
         ));
     }
 
@@ -125,7 +126,7 @@ final readonly class ResourceListFilters
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, mixed> $filter
      */
     private function canViewRangeFilter(
@@ -177,7 +178,7 @@ final readonly class ResourceListFilters
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param list<array<string, mixed>> $filters
      *
      * @return list<array<string, mixed>>
@@ -249,7 +250,7 @@ final readonly class ResourceListFilters
     }
 
     /**
-     * @return list<string|int|float|bool>
+     * @return list<bool|float|int|string>
      */
     private function filterValues(mixed $value): array
     {
@@ -275,7 +276,7 @@ final readonly class ResourceListFilters
         return array_values($normalized);
     }
 
-    private function filterValue(mixed $value): string|int|float|bool|null
+    private function filterValue(mixed $value): bool|float|int|string|null
     {
         if (!is_scalar($value) || $value === '') {
             return null;

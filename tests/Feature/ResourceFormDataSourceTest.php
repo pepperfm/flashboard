@@ -51,9 +51,9 @@ final class ResourceFormDataSourceTest extends TestCase
 
         $payload = $this->makeDataSource()->resolve($this->visibilityAwareResourceClass());
 
-        self::assertSame(['email', 'is_active'], array_column($payload['fields'], 'key'));
-        self::assertSame(['email'], array_column($payload['schema'][0]['schema'], 'key'));
-        self::assertSame(['is_active'], array_column($payload['schema'][1]['tabs'][0]['schema'], 'key'));
+        $this->assertSame(['email', 'is_active'], array_column($payload['fields'], 'key'));
+        $this->assertSame(['email'], array_column($payload['schema'][0]['schema'], 'key'));
+        $this->assertSame(['is_active'], array_column($payload['schema'][1]['tabs'][0]['schema'], 'key'));
     }
 
     public function test_hidden_default_and_mutated_state_are_never_serialized(): void
@@ -61,8 +61,7 @@ final class ResourceFormDataSourceTest extends TestCase
         $this->fakeUrlGenerator();
         $this->fakeGateForFieldVisibility();
 
-        $resourceClass = get_class(new class extends Resource
-        {
+        $resourceClass = get_class(new class extends Resource {
             public static function model(): string
             {
                 return \Illuminate\Database\Eloquent\Model::class;
@@ -86,7 +85,7 @@ final class ResourceFormDataSourceTest extends TestCase
                 ])->defaults([
                     'email' => 'shown@example.test',
                     'secret' => 'never-expose',
-                ])->mutateDataUsing(static fn (array $state): array => [
+                ])->mutateDataUsing(static fn(array $state): array => [
                     ...$state,
                     'undeclared_internal' => 'private',
                 ]);
@@ -95,10 +94,10 @@ final class ResourceFormDataSourceTest extends TestCase
 
         $payload = $this->makeDataSource()->resolve($resourceClass);
 
-        self::assertSame(['email' => 'shown@example.test'], $payload['state']);
-        self::assertSame(['email' => 'shown@example.test'], $payload['defaults']);
-        self::assertStringNotContainsString('never-expose', json_encode($payload, JSON_THROW_ON_ERROR));
-        self::assertSame(['email'], array_column($payload['fields'], 'key'));
+        $this->assertSame(['email' => 'shown@example.test'], $payload['state']);
+        $this->assertSame(['email' => 'shown@example.test'], $payload['defaults']);
+        $this->assertStringNotContainsString('never-expose', json_encode($payload, JSON_THROW_ON_ERROR));
+        $this->assertSame(['email'], array_column($payload['fields'], 'key'));
     }
 
     public function test_boolean_fields_default_to_false_without_overriding_explicit_defaults_or_record_state(): void
@@ -109,12 +108,11 @@ final class ResourceFormDataSourceTest extends TestCase
         $resourceClass = $this->booleanDefaultsResourceClass();
         $createPayload = $this->makeDataSource()->resolve($resourceClass);
 
-        self::assertFalse($createPayload['state']['is_featured']);
-        self::assertTrue($createPayload['state']['is_active']);
-        self::assertNull($createPayload['state']['name']);
+        $this->assertFalse($createPayload['state']['is_featured']);
+        $this->assertTrue($createPayload['state']['is_active']);
+        $this->assertNull($createPayload['state']['name']);
 
-        $record = new class() extends \Illuminate\Database\Eloquent\Model
-        {
+        $record = new class extends \Illuminate\Database\Eloquent\Model {
             protected $guarded = [];
         };
         $record->forceFill([
@@ -126,9 +124,9 @@ final class ResourceFormDataSourceTest extends TestCase
 
         $editPayload = $this->makeDataSource()->resolve($resourceClass, $record);
 
-        self::assertTrue($editPayload['state']['is_featured']);
-        self::assertFalse($editPayload['state']['is_active']);
-        self::assertSame('Published product', $editPayload['state']['name']);
+        $this->assertTrue($editPayload['state']['is_featured']);
+        $this->assertFalse($editPayload['state']['is_active']);
+        $this->assertSame('Published product', $editPayload['state']['name']);
     }
 
     public function test_text_field_record_state_is_normalized_to_browser_form_strings(): void
@@ -139,14 +137,13 @@ final class ResourceFormDataSourceTest extends TestCase
         $resourceClass = $this->stringStateResourceClass();
         $createPayload = $this->makeDataSource()->resolve($resourceClass);
 
-        self::assertSame(['name', 'is_active'], array_column($createPayload['fields'], 'key'));
-        self::assertArrayNotHasKey('id', $createPayload['rules']);
-        self::assertArrayNotHasKey('id', $createPayload['state']);
-        self::assertNull($createPayload['state']['name']);
-        self::assertFalse($createPayload['state']['is_active']);
+        $this->assertSame(['name', 'is_active'], array_column($createPayload['fields'], 'key'));
+        $this->assertArrayNotHasKey('id', $createPayload['rules']);
+        $this->assertArrayNotHasKey('id', $createPayload['state']);
+        $this->assertNull($createPayload['state']['name']);
+        $this->assertFalse($createPayload['state']['is_active']);
 
-        $record = new class() extends \Illuminate\Database\Eloquent\Model
-        {
+        $record = new class extends \Illuminate\Database\Eloquent\Model {
             protected $guarded = [];
         };
         $record->forceFill([
@@ -158,10 +155,10 @@ final class ResourceFormDataSourceTest extends TestCase
 
         $payload = $this->makeDataSource()->resolve($resourceClass, $record);
 
-        self::assertSame(['id', 'name', 'is_active'], array_column($payload['fields'], 'key'));
-        self::assertSame('2', $payload['state']['id']);
-        self::assertSame('123', $payload['state']['name']);
-        self::assertTrue($payload['state']['is_active']);
+        $this->assertSame(['id', 'name', 'is_active'], array_column($payload['fields'], 'key'));
+        $this->assertSame('2', $payload['state']['id']);
+        $this->assertSame('123', $payload['state']['name']);
+        $this->assertTrue($payload['state']['is_active']);
     }
 
     public function test_advanced_edit_state_hides_passwords_files_and_normalizes_dates_and_rich_text(): void
@@ -169,8 +166,7 @@ final class ResourceFormDataSourceTest extends TestCase
         $this->fakeUrlGenerator();
         $this->fakeGateForFieldVisibility();
 
-        $record = new class() extends \Illuminate\Database\Eloquent\Model
-        {
+        $record = new class extends \Illuminate\Database\Eloquent\Model {
             protected $guarded = [];
         };
         $record->forceFill([
@@ -194,14 +190,14 @@ final class ResourceFormDataSourceTest extends TestCase
         $payload = $this->makeDataSource()->resolve($this->advancedStateResourceClass(), $record);
         $fields = array_column($payload['fields'], null, 'key');
 
-        self::assertSame('2026-05-28', $payload['state']['published_on']);
-        self::assertNull($payload['state']['password']);
-        self::assertNull($payload['state']['receipt']);
-        self::assertNull($payload['state']['attachments']);
-        self::assertSame('123', $payload['state']['body']);
-        self::assertSame(['type' => 'doc', 'content' => []], $payload['state']['content_json']);
+        $this->assertSame('2026-05-28', $payload['state']['published_on']);
+        $this->assertNull($payload['state']['password']);
+        $this->assertNull($payload['state']['receipt']);
+        $this->assertNull($payload['state']['attachments']);
+        $this->assertSame('123', $payload['state']['body']);
+        $this->assertSame(['type' => 'doc', 'content' => []], $payload['state']['content_json']);
 
-        self::assertSame(
+        $this->assertSame(
             [
                 [
                     'name' => 'order.pdf',
@@ -211,7 +207,7 @@ final class ResourceFormDataSourceTest extends TestCase
             ],
             $fields['receipt']['existing_files'],
         );
-        self::assertSame(
+        $this->assertSame(
             [
                 [
                     'name' => 'Invoice',
@@ -247,16 +243,16 @@ final class ResourceFormDataSourceTest extends TestCase
         $fields = array_column($payload['fields'], null, 'key');
         $field = $fields['category_id'];
 
-        self::assertSame($category->getKey(), $payload['state']['category_id']);
-        self::assertSame('belongs_to', $field['type']);
-        self::assertSame('relation_select', $field['renderer']);
-        self::assertSame('category', $field['relationship']);
-        self::assertSame(BelongsToCategory::class, $field['related_model']);
-        self::assertSame(BelongsToCategoryResource::class, $field['related_resource']);
-        self::assertSame('belongs_to_categories', $field['related_table']);
-        self::assertSame('/flashboard.resources.belongs_to_product.relations.options', $field['options_url']);
-        self::assertSame(['detail' => true], $field['related_routes']);
-        self::assertSame([
+        $this->assertSame($category->getKey(), $payload['state']['category_id']);
+        $this->assertSame('belongs_to', $field['type']);
+        $this->assertSame('relation_select', $field['renderer']);
+        $this->assertSame('category', $field['relationship']);
+        $this->assertSame(BelongsToCategory::class, $field['related_model']);
+        $this->assertSame(BelongsToCategoryResource::class, $field['related_resource']);
+        $this->assertSame('belongs_to_categories', $field['related_table']);
+        $this->assertSame('/flashboard.resources.belongs_to_product.relations.options', $field['options_url']);
+        $this->assertSame(['detail' => true], $field['related_routes']);
+        $this->assertSame([
             'label' => 'Hardware',
             'value' => $category->getKey(),
             'url' => '/flashboard.resources.belongs_to_category.detail',
@@ -282,10 +278,10 @@ final class ResourceFormDataSourceTest extends TestCase
         $fields = array_column($payload['fields'], null, 'key');
         $field = $fields['category'];
 
-        self::assertSame($category->getKey(), $payload['state']['category']);
-        self::assertArrayNotHasKey('category_id', $payload['state']);
-        self::assertSame('category_id', $field['foreign_key']);
-        self::assertSame([
+        $this->assertSame($category->getKey(), $payload['state']['category']);
+        $this->assertArrayNotHasKey('category_id', $payload['state']);
+        $this->assertSame('category_id', $field['foreign_key']);
+        $this->assertSame([
             'label' => 'Hardware',
             'value' => $category->getKey(),
             'url' => '/flashboard.resources.belongs_to_category.detail',
@@ -310,7 +306,7 @@ final class ResourceFormDataSourceTest extends TestCase
             ->resolve($this->queryModifiedBelongsToResourceClass(), $record);
         $fields = array_column($payload['fields'], null, 'key');
 
-        self::assertNull($fields['category_id']['selected_option']);
+        $this->assertNull($fields['category_id']['selected_option']);
     }
 
     public function test_belongs_to_metadata_is_enriched_recursively_in_sections_and_tabs(): void
@@ -321,10 +317,10 @@ final class ResourceFormDataSourceTest extends TestCase
         $payload = $this->makeDataSource($this->belongsToRegistry())
             ->resolve($this->nestedBelongsToResourceClass());
 
-        self::assertSame('relation_select', $payload['schema'][0]['schema'][0]['renderer']);
-        self::assertSame('belongs_to_categories', $payload['schema'][0]['schema'][0]['related_table']);
-        self::assertSame('relation_select', $payload['schema'][1]['tabs'][0]['schema'][0]['renderer']);
-        self::assertSame('belongs_to_categories', $payload['schema'][1]['tabs'][0]['schema'][0]['related_table']);
+        $this->assertSame('relation_select', $payload['schema'][0]['schema'][0]['renderer']);
+        $this->assertSame('belongs_to_categories', $payload['schema'][0]['schema'][0]['related_table']);
+        $this->assertSame('relation_select', $payload['schema'][1]['tabs'][0]['schema'][0]['renderer']);
+        $this->assertSame('belongs_to_categories', $payload['schema'][1]['tabs'][0]['schema'][0]['related_table']);
     }
 
     public function test_belongs_to_related_routes_and_selected_option_are_hidden_when_related_resource_is_inaccessible(): void
@@ -345,8 +341,8 @@ final class ResourceFormDataSourceTest extends TestCase
             ->resolve($this->inaccessibleRelatedResourceClass(), $record);
         $fields = array_column($payload['fields'], null, 'key');
 
-        self::assertArrayNotHasKey('related_routes', $fields['category_id']);
-        self::assertNull($fields['category_id']['selected_option']);
+        $this->assertArrayNotHasKey('related_routes', $fields['category_id']);
+        $this->assertNull($fields['category_id']['selected_option']);
     }
 
     public function test_belongs_to_many_fields_are_enriched_with_relation_metadata_and_selected_options(): void
@@ -369,17 +365,17 @@ final class ResourceFormDataSourceTest extends TestCase
         $fields = array_column($payload['fields'], null, 'key');
         $field = $fields['tags'];
 
-        self::assertSame([$tag->getKey()], $payload['state']['tags']);
-        self::assertSame('belongs_to_many', $field['type']);
-        self::assertSame('relation_multi_select', $field['renderer']);
-        self::assertSame('tags', $field['relationship']);
-        self::assertSame(BelongsToManyTag::class, $field['related_model']);
-        self::assertSame(BelongsToManyTagResource::class, $field['related_resource']);
-        self::assertSame('belongs_to_many_tags', $field['related_table']);
-        self::assertSame('belongs_to_many_product_tag', $field['pivot_table']);
-        self::assertSame('/flashboard.resources.belongs_to_many_product.relations.options', $field['options_url']);
-        self::assertSame(['detail' => true], $field['related_routes']);
-        self::assertSame([
+        $this->assertSame([$tag->getKey()], $payload['state']['tags']);
+        $this->assertSame('belongs_to_many', $field['type']);
+        $this->assertSame('relation_multi_select', $field['renderer']);
+        $this->assertSame('tags', $field['relationship']);
+        $this->assertSame(BelongsToManyTag::class, $field['related_model']);
+        $this->assertSame(BelongsToManyTagResource::class, $field['related_resource']);
+        $this->assertSame('belongs_to_many_tags', $field['related_table']);
+        $this->assertSame('belongs_to_many_product_tag', $field['pivot_table']);
+        $this->assertSame('/flashboard.resources.belongs_to_many_product.relations.options', $field['options_url']);
+        $this->assertSame(['detail' => true], $field['related_routes']);
+        $this->assertSame([
             [
                 'label' => 'Visible',
                 'value' => $tag->getKey(),
@@ -407,8 +403,8 @@ final class ResourceFormDataSourceTest extends TestCase
             ->resolve($this->queryModifiedBelongsToManyResourceClass(), $record);
         $fields = array_column($payload['fields'], null, 'key');
 
-        self::assertSame([], $fields['tags']['selected_options']);
-        self::assertSame([], $payload['state']['tags']);
+        $this->assertSame([], $fields['tags']['selected_options']);
+        $this->assertSame([], $payload['state']['tags']);
     }
 
     public function test_belongs_to_many_metadata_is_enriched_recursively_in_sections_and_tabs(): void
@@ -419,10 +415,10 @@ final class ResourceFormDataSourceTest extends TestCase
         $payload = $this->makeDataSource($this->belongsToManyRegistry())
             ->resolve($this->nestedBelongsToManyResourceClass());
 
-        self::assertSame('relation_multi_select', $payload['schema'][0]['schema'][0]['renderer']);
-        self::assertSame('belongs_to_many_product_tag', $payload['schema'][0]['schema'][0]['pivot_table']);
-        self::assertSame('relation_multi_select', $payload['schema'][1]['tabs'][0]['schema'][0]['renderer']);
-        self::assertSame('belongs_to_many_product_tag', $payload['schema'][1]['tabs'][0]['schema'][0]['pivot_table']);
+        $this->assertSame('relation_multi_select', $payload['schema'][0]['schema'][0]['renderer']);
+        $this->assertSame('belongs_to_many_product_tag', $payload['schema'][0]['schema'][0]['pivot_table']);
+        $this->assertSame('relation_multi_select', $payload['schema'][1]['tabs'][0]['schema'][0]['renderer']);
+        $this->assertSame('belongs_to_many_product_tag', $payload['schema'][1]['tabs'][0]['schema'][0]['pivot_table']);
     }
 
     public function test_belongs_to_many_related_routes_and_selected_options_are_hidden_when_related_resource_is_inaccessible(): void
@@ -444,9 +440,9 @@ final class ResourceFormDataSourceTest extends TestCase
             ->resolve($this->inaccessibleBelongsToManyRelatedResourceClass(), $record);
         $fields = array_column($payload['fields'], null, 'key');
 
-        self::assertArrayNotHasKey('related_routes', $fields['tags']);
-        self::assertSame([], $fields['tags']['selected_options']);
-        self::assertSame([], $payload['state']['tags']);
+        $this->assertArrayNotHasKey('related_routes', $fields['tags']);
+        $this->assertSame([], $fields['tags']['selected_options']);
+        $this->assertSame([], $payload['state']['tags']);
     }
 
     public function test_belongs_to_many_selected_options_can_use_explicit_model_fallback_without_related_resource(): void
@@ -468,11 +464,11 @@ final class ResourceFormDataSourceTest extends TestCase
             ->resolve($this->modelFallbackBelongsToManyResourceClass(), $record);
         $fields = array_column($payload['fields'], null, 'key');
 
-        self::assertSame([$tag->getKey()], $payload['state']['tags']);
-        self::assertNull($fields['tags']['related_resource']);
-        self::assertTrue($fields['tags']['allow_model_fallback']);
-        self::assertArrayNotHasKey('related_routes', $fields['tags']);
-        self::assertSame([
+        $this->assertSame([$tag->getKey()], $payload['state']['tags']);
+        $this->assertNull($fields['tags']['related_resource']);
+        $this->assertTrue($fields['tags']['allow_model_fallback']);
+        $this->assertArrayNotHasKey('related_routes', $fields['tags']);
+        $this->assertSame([
             [
                 'label' => 'Visible',
                 'value' => $tag->getKey(),
@@ -482,8 +478,7 @@ final class ResourceFormDataSourceTest extends TestCase
 
     private function fakeUrlGenerator(): void
     {
-        $this->app->instance('url', new class()
-        {
+        $this->app->instance('url', new class {
             public function route(string $name, array $parameters = [], bool $absolute = true): string
             {
                 return '/' . ltrim($name, '/');
@@ -493,8 +488,7 @@ final class ResourceFormDataSourceTest extends TestCase
 
     private function fakeGateForFieldVisibility(): void
     {
-        $this->app->instance(Gate::class, new class() implements Gate
-        {
+        $this->app->instance(Gate::class, new class implements Gate {
             public function has($ability): bool
             {
                 return true;
@@ -594,12 +588,10 @@ final class ResourceFormDataSourceTest extends TestCase
         return new ResourceFormDataSource(
             new FormPayloadAssembler(),
             new ScreenAccessResolver(new PolicyBridge()),
-            new PanelAuthenticator(new class() implements Factory
-            {
+            new PanelAuthenticator(new class implements Factory {
                 public function guard($name = null): Guard|StatefulGuard
                 {
-                    return new class() implements StatefulGuard
-                    {
+                    return new class implements StatefulGuard {
                         public function check(): bool
                         {
                             return false;
@@ -649,12 +641,12 @@ final class ResourceFormDataSourceTest extends TestCase
                         {
                         }
 
-                        public function loginUsingId($id, $remember = false): \Illuminate\Contracts\Auth\Authenticatable|false
+                        public function loginUsingId($id, $remember = false): false|\Illuminate\Contracts\Auth\Authenticatable
                         {
                             return false;
                         }
 
-                        public function onceUsingId($id): \Illuminate\Contracts\Auth\Authenticatable|false
+                        public function onceUsingId($id): false|\Illuminate\Contracts\Auth\Authenticatable
                         {
                             return false;
                         }
@@ -746,12 +738,11 @@ final class ResourceFormDataSourceTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function visibilityAwareResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return \Illuminate\Database\Eloquent\Model::class;
@@ -789,12 +780,11 @@ final class ResourceFormDataSourceTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function booleanDefaultsResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return ResourceFormDataSourceGeneratedKeyModel::class;
@@ -816,12 +806,11 @@ final class ResourceFormDataSourceTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function stringStateResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return ResourceFormDataSourceGeneratedKeyModel::class;
@@ -839,12 +828,11 @@ final class ResourceFormDataSourceTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function advancedStateResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return ResourceFormDataSourceGeneratedKeyModel::class;
@@ -865,12 +853,11 @@ final class ResourceFormDataSourceTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function nestedBelongsToResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return BelongsToProduct::class;
@@ -894,12 +881,11 @@ final class ResourceFormDataSourceTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function relationshipKeyBelongsToResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return BelongsToProduct::class;
@@ -917,12 +903,11 @@ final class ResourceFormDataSourceTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function nestedBelongsToManyResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return BelongsToManyProduct::class;
@@ -946,12 +931,11 @@ final class ResourceFormDataSourceTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function inaccessibleRelatedResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return BelongsToProduct::class;
@@ -969,12 +953,11 @@ final class ResourceFormDataSourceTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function inaccessibleBelongsToManyRelatedResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return BelongsToManyProduct::class;
@@ -992,12 +975,11 @@ final class ResourceFormDataSourceTest extends TestCase
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function queryModifiedBelongsToResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return BelongsToProduct::class;
@@ -1009,19 +991,18 @@ final class ResourceFormDataSourceTest extends TestCase
                     BelongsTo::make('category_id', 'Category')
                         ->resource(BelongsToCategoryResource::class)
                         ->titleAttribute('name')
-                        ->modifyQueryUsing(static fn (Builder $query): Builder => $query->where('slug', '!=', 'hidden')),
+                        ->modifyQueryUsing(static fn(Builder $query): Builder => $query->where('slug', '!=', 'hidden')),
                 ]);
             }
         });
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function queryModifiedBelongsToManyResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return BelongsToManyProduct::class;
@@ -1033,19 +1014,18 @@ final class ResourceFormDataSourceTest extends TestCase
                     BelongsToMany::make('tags', 'Tags')
                         ->resource(BelongsToManyTagResource::class)
                         ->titleAttribute('name')
-                        ->modifyQueryUsing(static fn (Builder $query): Builder => $query->where('slug', '!=', 'hidden')),
+                        ->modifyQueryUsing(static fn(Builder $query): Builder => $query->where('slug', '!=', 'hidden')),
                 ]);
             }
         });
     }
 
     /**
-     * @return class-string<Resource>
+     * @return class-string<resource>
      */
     private function modelFallbackBelongsToManyResourceClass(): string
     {
-        return get_class(new class() extends Resource
-        {
+        return get_class(new class extends Resource {
             public static function model(): string
             {
                 return BelongsToManyProduct::class;

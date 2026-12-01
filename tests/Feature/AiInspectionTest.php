@@ -63,12 +63,12 @@ final class AiInspectionTest extends TestCase
         $inspector = new ResourceInspector(new RegisteredResourceLocator($registry));
 
         $result = $inspector->inspect('inspection_probe');
-        self::assertSame($resource, $result['class']);
-        self::assertSame('status', $result['fields'][0]['key']);
-        self::assertSame('record', $result['actions'][0]['scope']);
-        self::assertTrue($result['actions'][0]['has_form']);
-        self::assertSame('not_evaluated', $result['runtime_authorization']);
-        self::assertStringNotContainsString('sentinel', json_encode($result, JSON_THROW_ON_ERROR));
+        $this->assertSame($resource, $result['class']);
+        $this->assertSame('status', $result['fields'][0]['key']);
+        $this->assertSame('record', $result['actions'][0]['scope']);
+        $this->assertTrue($result['actions'][0]['has_form']);
+        $this->assertSame('not_evaluated', $result['runtime_authorization']);
+        $this->assertStringNotContainsString('sentinel', json_encode($result, JSON_THROW_ON_ERROR));
     }
 
     public function test_unregistered_class_is_not_inspected(): void
@@ -83,13 +83,13 @@ final class AiInspectionTest extends TestCase
     {
         $capabilities = (new CapabilityCatalog())->describe();
 
-        self::assertNotSame('', $capabilities['package_version']);
-        self::assertSame('stdio', $capabilities['transport']);
-        self::assertSame(['count', 'trend', 'breakdown', 'sum', 'avg'], $capabilities['features']['generation']['metrics']);
-        self::assertSame(['count', 'trend', 'breakdown', 'sum', 'avg'], $capabilities['features']['manual_dsl']['metrics']);
-        self::assertTrue($capabilities['features']['manual_dsl']['timeline']);
-        self::assertTrue($capabilities['features']['manual_dsl']['json_entry']);
-        self::assertNotContains('timeline', $capabilities['features']['generation']['relations']);
-        self::assertFalse($capabilities['write_safety']['business_record_access']);
+        $this->assertNotSame('', $capabilities['package_version']);
+        $this->assertSame('stdio', $capabilities['transport']);
+        $this->assertSame(['count', 'trend', 'breakdown', 'sum', 'avg'], $capabilities['features']['generation']['metrics']);
+        $this->assertSame(['count', 'trend', 'breakdown', 'sum', 'avg'], $capabilities['features']['manual_dsl']['metrics']);
+        $this->assertTrue($capabilities['features']['manual_dsl']['timeline']);
+        $this->assertTrue($capabilities['features']['manual_dsl']['json_entry']);
+        $this->assertNotContains('timeline', $capabilities['features']['generation']['relations']);
+        $this->assertFalse($capabilities['write_safety']['business_record_access']);
     }
 }

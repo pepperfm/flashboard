@@ -51,7 +51,7 @@ final class MakeResourceCommand extends \Illuminate\Console\Command
 
         $modelClass = (string) ($modelArgument ?: text(
             label: 'Eloquent model class',
-            placeholder: 'App\\Models\\Order',
+            placeholder: 'App\Models\Order',
             required: true,
         ));
         $className = $this->qualifyResourceClassName(
@@ -169,10 +169,10 @@ final class MakeResourceCommand extends \Illuminate\Console\Command
                 '{{ detail_method }}',
             ],
             [
-                'App\\Flashboard',
+                'App\Flashboard',
                 $modelClass,
                 class_basename($modelClass),
-                implode(PHP_EOL, array_map(static fn (string $import): string => 'use ' . $import . ';', $imports)),
+                implode(PHP_EOL, array_map(static fn(string $import): string => 'use ' . $import . ';', $imports)),
                 $className,
                 $this->renderNavigationGroupMethod($navigationGroup),
                 $this->primaryTableColumns($titleField),
@@ -332,7 +332,7 @@ final class MakeResourceCommand extends \Illuminate\Console\Command
             $rules[] = 'string';
         }
 
-        $rulesList = implode(', ', array_map(static fn (string $rule): string => "'$rule'", $rules));
+        $rulesList = implode(', ', array_map(static fn(string $rule): string => "'$rule'", $rules));
 
         return "                '$field' => [$rulesList],";
     }
@@ -370,7 +370,7 @@ final class MakeResourceCommand extends \Illuminate\Console\Command
     {
         $passwordFields = array_values(array_unique(array_filter(
             [$titleField, $secondaryField],
-            fn (string $field): bool => $this->usesPasswordField($field) && !str_ends_with($field, '_confirmation'),
+            fn(string $field): bool => $this->usesPasswordField($field) && !str_ends_with($field, '_confirmation'),
         )));
 
         if ($passwordFields === []) {
@@ -390,7 +390,7 @@ final class MakeResourceCommand extends \Illuminate\Console\Command
 
         foreach ($passwordFields as $field) {
             $lines[] = "        if (isset(\$data['$field']) && \$data['$field'] !== '') {";
-            $lines[] = "            \$data['$field'] = \Illuminate\Support\Facades\Hash::make((string) \$data['$field']);";
+            $lines[] = "            \$data['$field'] = \\Illuminate\\Support\\Facades\\Hash::make((string) \$data['$field']);";
             $lines[] = '        }';
             $lines[] = '';
         }

@@ -31,7 +31,6 @@ use Pepperfm\Flashboard\Integration\Laravel\Http\Controllers\ResourceFormControl
 use Pepperfm\Flashboard\Integration\Laravel\Persistence\ResourceFormPersister;
 use Pepperfm\Flashboard\Tests\Fixtures\Models\RelationManagerOrder;
 use Pepperfm\Flashboard\Tests\Fixtures\Models\RelationManagerOrderItem;
-use Pepperfm\Flashboard\Tests\Fixtures\Models\RelationManagerProfile;
 use Pepperfm\Flashboard\Tests\Fixtures\Resources\RelationManagerOrderItemResource;
 use Pepperfm\Flashboard\Tests\Fixtures\Resources\RelationManagerOrderResource;
 use Pepperfm\Flashboard\Tests\Fixtures\Resources\RelationManagerProfileResource;
@@ -62,10 +61,10 @@ final class ResourceRelationCreateContextTest extends TestCase
 
         $payload = $this->formDataSource()->resolve(RelationManagerOrderItemResource::class, null, $request);
 
-        self::assertSame((string) $order->getKey(), (string) $payload['state']['order_id']);
-        self::assertStringContainsString('parent_resource=relation_manager_order', $payload['submit']['url']);
-        self::assertStringContainsString('relation=items', $payload['submit']['url']);
-        self::assertSame(
+        $this->assertSame((string) $order->getKey(), (string) $payload['state']['order_id']);
+        $this->assertStringContainsString('parent_resource=relation_manager_order', $payload['submit']['url']);
+        $this->assertStringContainsString('relation=items', $payload['submit']['url']);
+        $this->assertSame(
             '/flashboard.resources.relation_manager_order.edit?record=' . $order->getKey(),
             $payload['cancel']['url'],
         );
@@ -87,9 +86,9 @@ final class ResourceRelationCreateContextTest extends TestCase
         $response = $this->controller()->store($request);
         $record = RelationManagerOrderItem::query()->where('name', 'Nested item')->firstOrFail();
 
-        self::assertSame((string) $order->getKey(), (string) $record->getAttribute('order_id'));
-        self::assertSame(302, $response->getStatusCode());
-        self::assertSame(
+        $this->assertSame((string) $order->getKey(), (string) $record->getAttribute('order_id'));
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertSame(
             '/flashboard.resources.relation_manager_order.edit',
             $response->headers->get('location'),
         );
@@ -108,12 +107,12 @@ final class ResourceRelationCreateContextTest extends TestCase
 
         try {
             $this->controller($this->inaccessibleParentRegistry())->store($request);
-            self::fail('Expected nested create to reject an inaccessible parent.');
+            $this->fail('Expected nested create to reject an inaccessible parent.');
         } catch (\Symfony\Component\HttpKernel\Exception\HttpException $exception) {
-            self::assertSame(403, $exception->getStatusCode());
+            $this->assertSame(403, $exception->getStatusCode());
         }
 
-        self::assertSame(0, RelationManagerOrderItem::query()->count());
+        $this->assertSame(0, RelationManagerOrderItem::query()->count());
     }
 
     public function test_missing_parent_record_fails_closed(): void
@@ -157,7 +156,7 @@ final class ResourceRelationCreateContextTest extends TestCase
             null,
         );
 
-        self::assertSame(['attach', 'detach'], array_column($payloads[0]['actions'], 'key'));
+        $this->assertSame(['attach', 'detach'], array_column($payloads[0]['actions'], 'key'));
     }
 
     public function test_read_only_relation_rejects_nested_create_and_hides_action(): void
@@ -179,7 +178,7 @@ final class ResourceRelationCreateContextTest extends TestCase
             $order,
             null,
         );
-        self::assertSame([], $relations[0]['actions']);
+        $this->assertSame([], $relations[0]['actions']);
 
         foreach ([
             fn() => $this->formDataSource($registry)->resolve(
@@ -191,13 +190,13 @@ final class ResourceRelationCreateContextTest extends TestCase
         ] as $operation) {
             try {
                 $operation();
-                self::fail('Read-only relation must reject nested creation.');
+                $this->fail('Read-only relation must reject nested creation.');
             } catch (\Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException $exception) {
-                self::assertSame(403, $exception->getStatusCode());
+                $this->assertSame(403, $exception->getStatusCode());
             }
         }
 
-        self::assertSame(0, RelationManagerOrderItem::query()->count());
+        $this->assertSame(0, RelationManagerOrderItem::query()->count());
     }
 
     private function formDataSource(?ResourceRegistry $registry = null): ResourceFormDataSource
@@ -284,8 +283,7 @@ final class ResourceRelationCreateContextTest extends TestCase
 
     private function bindUrlGenerator(): void
     {
-        $this->app->instance('url', new class()
-        {
+        $this->app->instance('url', new class {
             public function route(string $name, array $parameters = [], bool $absolute = true): string
             {
                 $query = $parameters === [] ? '' : '?' . http_build_query($parameters);
@@ -297,16 +295,14 @@ final class ResourceRelationCreateContextTest extends TestCase
 
     private function bindRedirector(): void
     {
-        $this->app->instance('redirect', new class() extends Redirector
-        {
+        $this->app->instance('redirect', new class extends Redirector {
             public function __construct()
             {
             }
 
             public function route($route, $parameters = [], $status = 302, $headers = []): RedirectResponse
             {
-                return new class('/' . ltrim((string) $route, '/'), $status, $headers) extends RedirectResponse
-                {
+                return new class ('/' . ltrim((string) $route, '/'), $status, $headers) extends RedirectResponse {
                     public function with($key, $value = null)
                     {
                         return $this;
@@ -362,12 +358,10 @@ final class ResourceRelationCreateContextTest extends TestCase
 
     private function authenticator(): PanelAuthenticator
     {
-        return new PanelAuthenticator(new class() implements Factory
-        {
+        return new PanelAuthenticator(new class implements Factory {
             public function guard($name = null): Guard|StatefulGuard
             {
-                return new class() implements StatefulGuard
-                {
+                return new class implements StatefulGuard {
                     public function check(): bool
                     {
                         return false;
@@ -417,12 +411,12 @@ final class ResourceRelationCreateContextTest extends TestCase
                     {
                     }
 
-                    public function loginUsingId($id, $remember = false): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function loginUsingId($id, $remember = false): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }
 
-                    public function onceUsingId($id): \Illuminate\Contracts\Auth\Authenticatable|false
+                    public function onceUsingId($id): false|\Illuminate\Contracts\Auth\Authenticatable
                     {
                         return false;
                     }

@@ -7,12 +7,15 @@ namespace Pepperfm\Flashboard\Contracts\Tables\Filters;
 final readonly class SelectFilterOptionsResult
 {
     private const string KEY_ITEMS = 'items';
+
     private const string KEY_META = 'meta';
+
     private const string KEY_HAS_MORE = 'has_more';
+
     private const string KEY_NEXT_PAGE = 'next_page';
 
     /**
-     * @param list<array{label: string, value: string|int|bool}> $items
+     * @param list<array{label: string, value: bool|int|string}> $items
      */
     public function __construct(
         public array $items,
@@ -22,7 +25,7 @@ final readonly class SelectFilterOptionsResult
     }
 
     /**
-     * @param list<array{label: string, value: string|int|bool}> $items
+     * @param list<array{label: string, value: bool|int|string}> $items
      */
     public static function make(array $items, bool $hasMore = false, ?int $nextPage = null): self
     {
@@ -30,7 +33,7 @@ final readonly class SelectFilterOptionsResult
     }
 
     /**
-     * @return array{items: list<array{label: string, value: string|int|bool}>, meta: array{has_more: bool, next_page: int|null}}
+     * @return array{items: list<array{label: string, value: bool|int|string}>, meta: array{has_more: bool, next_page: int|null}}
      */
     public function toArray(): array
     {

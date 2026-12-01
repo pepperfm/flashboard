@@ -12,9 +12,9 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 final class AiHarnessOrder extends Model
 {
-    protected $table = 'ai_harness_orders';
-
     public $timestamps = false;
+
+    protected $table = 'ai_harness_orders';
 
     protected $guarded = [];
 

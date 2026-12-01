@@ -10,14 +10,31 @@ namespace Pepperfm\Flashboard\Core\Metrics;
 final class Metric
 {
     private string $label;
+
     private ?string $column = null;
+
     private string $chart = 'line';
+
     private ?int $span = null;
 
     /** @var array<int|string, string> */
     private array $breakdownLabels = [];
 
     private ?\Closure $breakdownLabel = null;
+
+    private function __construct(
+        private readonly string $kind,
+        private readonly string $key,
+    ) {
+        if (preg_match('/^[a-z][a-z0-9_-]*$/', $key) !== 1) {
+            throw new \InvalidArgumentException('Metric keys must contain lowercase letters, numbers, hyphens or underscores.');
+        }
+
+        $this->label = str($key)->headline()->value();
+        if ($kind === 'breakdown') {
+            $this->chart = 'bar';
+        }
+    }
 
     /** @param array<int|string, string> $labels */
     public function breakdownLabels(array $labels): self
@@ -42,20 +59,6 @@ final class Metric
         }
 
         return $value === null ? '—' : ($this->breakdownLabels[(string) $value] ?? (string) $value);
-    }
-
-    private function __construct(
-        private readonly string $kind,
-        private readonly string $key,
-    ) {
-        if (preg_match('/^[a-z][a-z0-9_-]*$/', $key) !== 1) {
-            throw new \InvalidArgumentException('Metric keys must contain lowercase letters, numbers, hyphens or underscores.');
-        }
-
-        $this->label = str($key)->headline()->value();
-        if ($kind === 'breakdown') {
-            $this->chart = 'bar';
-        }
     }
 
     public static function count(string $key): self

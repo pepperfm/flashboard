@@ -21,7 +21,7 @@ final readonly class RelationOptionAccess
     }
 
     public function canQuery(
-        BelongsToRelationMetadata|BelongsToManyRelationMetadata $metadata,
+        BelongsToManyRelationMetadata|BelongsToRelationMetadata $metadata,
         ?Authenticatable $user,
     ): bool {
         return $metadata->relatedResource === null
@@ -31,7 +31,7 @@ final readonly class RelationOptionAccess
 
     /** @return Builder<Model> */
     public function query(
-        BelongsToRelationMetadata|BelongsToManyRelationMetadata $metadata,
+        BelongsToManyRelationMetadata|BelongsToRelationMetadata $metadata,
         ?\Closure $modifier,
     ): Builder {
         $resource = $metadata->relatedResource;
@@ -47,7 +47,7 @@ final readonly class RelationOptionAccess
     }
 
     public function canView(
-        BelongsToRelationMetadata|BelongsToManyRelationMetadata $metadata,
+        BelongsToManyRelationMetadata|BelongsToRelationMetadata $metadata,
         Model $record,
         ?Authenticatable $user,
     ): bool {

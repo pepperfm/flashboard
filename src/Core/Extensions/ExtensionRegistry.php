@@ -14,7 +14,7 @@ use Pepperfm\Flashboard\Contracts\Resources\Resource;
 final class ExtensionRegistry
 {
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param \Illuminate\Database\Eloquent\Builder<\Illuminate\Database\Eloquent\Model> $query
      *
      * @return \Illuminate\Database\Eloquent\Builder<\Illuminate\Database\Eloquent\Model>
@@ -33,7 +33,7 @@ final class ExtensionRegistry
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param array<string, mixed> $payload
      *
      * @return array<string, mixed>
@@ -50,7 +50,7 @@ final class ExtensionRegistry
     }
 
     /**
-     * @param class-string<Resource> $resourceClass
+     * @param class-string<resource> $resourceClass
      * @param list<array<string, mixed>> $actions
      *
      * @return list<array<string, mixed>>

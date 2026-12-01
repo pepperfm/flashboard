@@ -41,7 +41,7 @@ final class MetricCompiler
             }
 
             $seen[$key] = true;
-            $line = "            Metric::$kind(".var_export($key, true).')';
+            $line = "            Metric::$kind(" . var_export($key, true) . ')';
             $column = $definition['column'] ?? ($kind === 'trend' ? $model->getCreatedAtColumn() : null);
 
             if ($kind !== 'count') {

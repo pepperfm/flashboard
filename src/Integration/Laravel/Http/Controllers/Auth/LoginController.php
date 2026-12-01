@@ -24,7 +24,7 @@ final readonly class LoginController
             (string) config('flashboard.auth.remember_key', 'remember') => ['sometimes', 'boolean'],
         ]);
 
-        if (! $this->authenticator->attempt($credentials)) {
+        if (!$this->authenticator->attempt($credentials)) {
             return redirect()->back()
                 ->withInput($request->except($password))
                 ->withErrors([
@@ -34,6 +34,6 @@ final readonly class LoginController
 
         $request->session()->regenerate();
 
-        return redirect()->route((string) config('flashboard.route_name_prefix', 'flashboard.').'home');
+        return redirect()->route((string) config('flashboard.route_name_prefix', 'flashboard.') . 'home');
     }
 }
