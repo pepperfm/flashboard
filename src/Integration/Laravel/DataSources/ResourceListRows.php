@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Pepperfm\Flashboard\Integration\Laravel\DataSources;
 
 use Illuminate\Support\Arr;
+use Pepperfm\Flashboard\Support\DateValue;
 use Pepperfm\Flashboard\Contracts\Actions\ActionScope;
 use Pepperfm\Flashboard\Contracts\Actions\ContextualActionContract;
 use Pepperfm\Flashboard\Contracts\Resources\Resource;
@@ -328,41 +329,8 @@ final readonly class ResourceListRows
         $key = $this->getColumnKey($column);
         $value = data_get($record, $key);
 
-        if (!$this->usesDateColumnFormat($column)) {
-            return $value;
-        }
-
-        return $this->formatDateColumnValue($value, (string) $column['format']);
-    }
-
-    /**
-     * @param array<string, mixed> $column
-     */
-    private function usesDateColumnFormat(array $column): bool
-    {
-        return Arr::get($column, 'type') === DateColumn::TYPE
-            && is_string(Arr::get($column, 'format'))
-            && Arr::get($column, 'format') !== '';
-    }
-
-    private function formatDateColumnValue(mixed $value, string $format): mixed
-    {
-        if ($value === null || $value === '') {
-            return $value;
-        }
-
-        if ($value instanceof \DateTimeInterface) {
-            return $value->format($format);
-        }
-
-        if (!is_string($value)) {
-            return $value;
-        }
-
-        try {
-            return (new \DateTimeImmutable($value))->format($format);
-        } catch (\DateMalformedStringException) {
-            return $value;
-        }
+        return ($column['type'] ?? null) === DateColumn::TYPE
+            ? DateValue::format($value, $column)
+            : $value;
     }
 }

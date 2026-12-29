@@ -12,9 +12,12 @@ use Pepperfm\Flashboard\Core\Authorization\Visibility\ScreenAccessResolver;
 use Pepperfm\Flashboard\Core\Extensions\ExtensionRegistry;
 use Pepperfm\Flashboard\Core\Runtime\Assemblers\DetailPayloadAssembler;
 use Pepperfm\Flashboard\Core\Detail\Builders\Detail;
+use Pepperfm\Flashboard\Core\Detail\Entries\BooleanEntry;
+use Pepperfm\Flashboard\Core\Detail\Entries\DateEntry;
 use Pepperfm\Flashboard\Core\Detail\Normalization\JsonEntryValue;
 use Pepperfm\Flashboard\Core\Relations\RelationPayloadFactory;
 use Pepperfm\Flashboard\Integration\Laravel\Auth\PanelAuthenticator;
+use Pepperfm\Flashboard\Support\DateValue;
 
 #[Singleton]
 final readonly class ResourceDetailDataSource
@@ -37,7 +40,10 @@ final readonly class ResourceDetailDataSource
     public function resolve(string $resourceClass, ?Model $record, string $relationPlacement = 'detail'): array
     {
         $detail = $resourceClass::detail(Detail::make());
-        $schema = $this->detailPayloadAssembler->assemble($resourceClass);
+        $schema = $this->detailPayloadAssembler->fromDetail($detail);
+        $formatters = $relationPlacement === 'detail'
+            ? $this->detailPayloadAssembler->stateFormatters($detail)
+            : [];
         $entries = [];
         $user = $this->authenticator->user();
 
@@ -63,7 +69,11 @@ final readonly class ResourceDetailDataSource
                     continue;
                 }
 
-                if (($entry['type'] ?? null) === 'text' && $relatedPaths->isRelationPath($record, $key)) {
+                $type = $entry['type'] ?? null;
+                if (
+                    in_array($type, ['text', DateEntry::TYPE, BooleanEntry::TYPE], true)
+                    && $relatedPaths->isRelationPath($record, $key)
+                ) {
                     $query = $record->newModelQuery()->whereKey($record->getKey());
                     $subquery = $relatedPaths->query($resourceClass, $query, $key, $user);
                     if ($subquery === null) {
@@ -71,16 +81,24 @@ final readonly class ResourceDetailDataSource
                     }
 
                     $query->selectSub($subquery, 'related_value');
-                    $entries[] = array_merge($entry, [
-                        'value' => $query->toBase()->value('related_value'),
-                    ]);
-
-                    continue;
+                    $value = $query->toBase()->value('related_value');
+                } else {
+                    $value = data_get($record, $key);
                 }
 
-                $entries[] = array_merge($entry, [
-                    'value' => data_get($record, $key),
-                ]);
+                $entry['value'] = match ($type) {
+                    DateEntry::TYPE => DateValue::format($value, $entry, 'd.m.Y H:i'),
+                    BooleanEntry::TYPE => match ($value) {
+                        true, 1, '1', 'true', 't' => $entry['true_label'] ?? 'Yes',
+                        false, 0, '0', 'false', 'f' => $entry['false_label'] ?? 'No',
+                        default => $value,
+                    },
+                    'text' => $value !== null && isset($formatters[$key])
+                        ? $formatters[$key]($value, $record)
+                        : $value,
+                    default => $value,
+                };
+                $entries[] = $entry;
             }
         }
 

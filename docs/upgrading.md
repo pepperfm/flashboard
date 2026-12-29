@@ -1,5 +1,11 @@
 # Upgrading
 
+## 0.6.0
+
+Update the Composer constraint to `^0.6` if your application requires `^0.5`. No database migration or change to existing detail builders is required. The screen envelope remains `2026-03-v1`.
+
+Use [formatted detail entries](resources.md#formatted-detail-entries-060) to opt into date, boolean or custom text presentation. Existing text entries retain their original values. A panel-wide `date_format` also applies to date columns without an explicit format. Leave it unset to preserve the existing table defaults. Set `timezone` to an IANA timezone when the panel should display timestamps in a specific zone.
+
 ## Before Upgrading
 
 - read `CHANGELOG.md`

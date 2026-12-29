@@ -39,7 +39,7 @@ Call `DateColumn::make()` when a column represents a date-like value:
     ->sortable();
 ```
 
-Date columns render the payload value as-is by default. Use `format()` when the backend should format a date value before it reaches the table:
+Date columns render the payload value as-is by default. Setting a panel-wide date format opts all date columns into formatting. An explicit column format takes precedence. Formatted columns also use the panel timezone unless overridden with `->timezone('UTC')`. Use `format()` when the backend should format a date value before it reaches the table:
 
 ```php
 \Pepperfm\Flashboard\Core\Tables\Columns\DateColumn::make('created_at', 'Created')

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 - 2026-12-30
+
+- Format timestamps on detail screens with `DateEntry` and customize true and false labels with `BooleanEntry`.
+- Set the panel date format and timezone once, with per-field overrides for `DateEntry` and `DateColumn`.
+- Format text with server-side `TextEntry::formatStateUsing()` callbacks after field and relation authorization. Existing `DetailContract` implementations remain compatible.
+- Reuse the assembled detail data for relations to avoid evaluating formatters twice.
+- Report the current package version in panel responses.
+
 ## 0.5.1 - 2026-11-26
 
 - separate the dashboard metric layout from resource spans; group compact counters, trends and labeled breakdowns without changing metric payloads

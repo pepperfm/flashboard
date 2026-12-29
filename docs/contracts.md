@@ -47,6 +47,7 @@ Flashboard currently exposes a beta contract surface.
 
 - resource configuration is split into dedicated surfaces: `table()`, `form()`, `detail()`, `infolist()`, `actions()`, and `pages()`
 - `detail()` remains supported and `infolist()` is its friendly alias for concept-aligned resource APIs
+- custom detail builders can implement `FormattableDetailContract` to supply server-only callbacks keyed by field name through `stateFormatters()`. Existing `DetailContract` implementations continue to work without callbacks.
 - typed schema nodes are the preferred package-facing API for columns, fields, sections, tabs, filters, scopes, and entries
 - keyed typed schema factories accept `make(string $key, ?string $label = null)`; use the second argument for static labels and `->label()` for later overrides
 - `BelongsTo::make(string $key, ?string $label = null, ?string $relationship = null)` adds an optional third relationship override while preserving the same label convention

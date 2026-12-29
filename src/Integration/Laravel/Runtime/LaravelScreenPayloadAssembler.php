@@ -113,6 +113,10 @@ final readonly class LaravelScreenPayloadAssembler
             abort(403);
         }
 
+        $detail = $resourcePage === 'detail'
+            ? $this->resourceDetailDataSource->resolve($resourceClass, $record)
+            : null;
+
         $payload = [
             'metadata' => $context->metadata()->toArray(),
             'page' => null,
@@ -134,9 +138,7 @@ final readonly class LaravelScreenPayloadAssembler
             'form' => in_array($resourcePage, ['create', 'edit'], true)
                 ? $this->resourceFormDataSource->resolve($resourceClass, $record, $context->request())
                 : null,
-            'detail' => $resourcePage === 'detail'
-                ? $this->resourceDetailDataSource->resolve($resourceClass, $record)
-                : null,
+            'detail' => $detail,
             'actions' => $this->extensionRegistry->extendActions(
                 $resourceClass,
                 $this->assembleActions(
@@ -157,7 +159,7 @@ final readonly class LaravelScreenPayloadAssembler
                 NavigationItem::make($resourceClass::key()),
             )->toArray(),
             'relations' => $resourceClass::relations() !== [] && $record !== null
-                ? $this->resourceDetailDataSource->resolve($resourceClass, $record, $resourcePage)['relations']
+                ? ($detail ?? $this->resourceDetailDataSource->resolve($resourceClass, $record, $resourcePage))['relations']
                 : [],
             'workspace' => null,
             'metrics' => $resourcePage === 'index'

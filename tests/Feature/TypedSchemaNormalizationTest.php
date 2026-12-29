@@ -204,6 +204,40 @@ final class TypedSchemaNormalizationTest extends TestCase
         $this->assertSame('status', $payload->entries()[0]['key']);
     }
 
+    public function test_detail_formatters_are_optional_for_existing_detail_implementations(): void
+    {
+        $detail = $this->createStub(DetailContract::class);
+        $detail->method('toArray')->willReturn(['entries' => [['key' => 'status']]]);
+        $assembler = new DetailPayloadAssembler();
+
+        $this->assertSame([], $assembler->stateFormatters($detail));
+        $this->assertSame([['key' => 'status']], $assembler->fromDetail($detail)->entries());
+    }
+
+    public function test_text_formatters_stay_server_side_and_follow_entry_overrides(): void
+    {
+        $formatter = static fn(string $state): string => strtoupper($state);
+        $detail = Detail::make()
+            ->entries([
+                TextEntry::make('label')->formatStateUsing($formatter),
+                TextEntry::make('status')->formatStateUsing($formatter),
+            ])
+            ->sections([
+                DetailSection::make('summary')->schema([
+                    ['key' => 'status', 'type' => 'text'],
+                    TextEntry::make('plan')->formatStateUsing($formatter),
+                ]),
+            ]);
+
+        $assembler = new DetailPayloadAssembler();
+        $this->assertSame(['label' => $formatter, 'plan' => $formatter], $assembler->stateFormatters($detail));
+        $this->assertSame(['key' => 'label', 'label' => 'Label', 'type' => 'text'], $detail->entrySchema()[0]);
+        $this->assertSame(
+            ['key' => 'plan', 'label' => 'Plan', 'type' => 'text'],
+            $detail->toArray()['sections'][0]['schema'][1],
+        );
+    }
+
     public function test_detail_payload_assembler_reads_infolist_surface(): void
     {
         $resourceClass = get_class(new class extends Resource {

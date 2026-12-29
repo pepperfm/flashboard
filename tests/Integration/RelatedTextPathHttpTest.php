@@ -17,7 +17,10 @@ use Orchestra\Testbench\TestCase;
 use Pepperfm\Flashboard\Contracts\Detail\DetailContract;
 use Pepperfm\Flashboard\Contracts\Resources\Resource;
 use Pepperfm\Flashboard\Contracts\Tables\TableContract;
+use Pepperfm\Flashboard\Core\Detail\Entries\BooleanEntry;
+use Pepperfm\Flashboard\Core\Detail\Entries\DateEntry;
 use Pepperfm\Flashboard\Core\Detail\Entries\JsonEntry;
+use Pepperfm\Flashboard\Core\Detail\Layout\Section;
 use Pepperfm\Flashboard\Core\Detail\Entries\TextEntry;
 use Pepperfm\Flashboard\Core\Registry\ResourceRegistry;
 use Pepperfm\Flashboard\Core\Tables\Columns\TextColumn;
@@ -60,17 +63,22 @@ final class RelatedTextPathHttpTest extends TestCase
             $table->string('name');
             $table->string('private_label');
             $table->boolean('enabled');
+            $table->string('expires_at')->default('2027-01-12 19:56:22+00');
+            $table->string('display_name')->default('Zed 100%');
         });
         Schema::create('dot_profiles', static function (Blueprint $table): void {
             $table->increments('id');
             $table->integer('person_id');
             $table->string('label');
+            $table->string('expires_at')->default('2027-01-12 19:56:22+00');
         });
         Schema::create('dot_records', static function (Blueprint $table): void {
             $table->increments('id');
             $table->integer('tenant');
             $table->integer('user_id')->nullable();
             $table->string('title');
+            $table->timestamp('registered_at')->default('2026-12-29 19:56:22');
+            $table->boolean('active')->default(false);
             $table->text('metadata')->nullable();
             $table->text('hidden_metadata')->nullable();
         });
@@ -120,10 +128,28 @@ final class RelatedTextPathHttpTest extends TestCase
                 $this->assertNull($rows[$id]['user.name']);
             }
             $this->assertArrayNotHasKey('user.private_label', $rows[1]);
+            $this->app['config']->set('flashboard.timezone', 'Europe/Moscow');
+            $this->app['config']->set('flashboard.date_format', 'd.m.Y H:i');
             $detail = $this->getJson($base . '/1')->assertOk()->assertDontSee('hidden-json-marker')->assertDontSee('hidden-label');
             $entries = array_column($detail->json('payload.detail.entries'), 'value', 'key');
             $this->assertSame('Zed 100%', $entries['user.name']);
             $this->assertSame('Profile Z', $entries['user.profile.label']);
+            $this->assertSame('29.12.2026 22:56', $entries['registered_at']);
+            $this->assertSame('12.01.2027 22:56', $entries['user.profile.expires_at']);
+            $this->assertSame('19:56 UTC', $entries['user.expires_at']);
+            $this->assertSame('Да', $entries['user.enabled']);
+            $this->assertSame('Нет', $entries['active']);
+            $this->assertSame('sample #1', $entries['title']);
+            $this->assertSame('ZED 100%', $entries['user.display_name']);
+            $this->assertSame(
+                ['key' => 'title', 'label' => 'Title', 'type' => 'text'],
+                $detail->json('payload.detail.sections.0.schema.0'),
+            );
+            $missing = $this->getJson($base . '/3')->assertOk();
+            $missingEntries = array_column($missing->json('payload.detail.entries'), 'value', 'key');
+            $this->assertNull($missingEntries['user.enabled']);
+            $this->assertNull($missingEntries['user.expires_at']);
+            $this->assertNull($missingEntries['user.display_name']);
             $this->assertSame('ok', $entries['metadata']['status']);
             $this->assertStringContainsString('<script>probe</script>', $entries['metadata']['text']);
             $this->assertArrayNotHasKey('hidden_metadata', $entries);
@@ -132,7 +158,7 @@ final class RelatedTextPathHttpTest extends TestCase
             $this->get($base . '/1')->assertOk()->assertDontSee('<script>probe</script>', false);
             $this->get($base . '/1', ['X-Inertia' => 'true', 'Accept' => 'text/html'])->assertOk()
                 ->assertHeader('X-Inertia', 'true')->assertDontSee('hidden-json-marker');
-            $this->getJson($base . '/3')->assertOk()->assertDontSee('Foreign person');
+            $missing->assertDontSee('Foreign person');
             $this->getJson($base . '/5')->assertNotFound();
         } finally {
             Schema::dropIfExists('dot_records');
@@ -152,7 +178,7 @@ final class DotRecord extends Model
 
     protected function casts(): array
     {
-        return ['metadata' => 'array'];
+        return ['metadata' => 'array', 'active' => 'boolean', 'registered_at' => 'immutable_datetime'];
     }
 
     public function user(): BelongsTo
@@ -217,9 +243,19 @@ final class DotRecordResource extends Resource
         return $detail->entries([
             TextEntry::make('user.name'),
             TextEntry::make('user.profile.label'),
-            TextEntry::make('user.private_label'),
+            TextEntry::make('user.private_label')->formatStateUsing(static fn() => throw new \LogicException('Denied field')),
+            TextEntry::make('user.display_name')->formatStateUsing(static fn(string $name): string => strtoupper($name)),
+            DateEntry::make('registered_at'),
+            DateEntry::make('user.profile.expires_at'),
+            BooleanEntry::make('user.enabled')->labels('Да', 'Нет'),
             JsonEntry::make('metadata'),
             JsonEntry::make('hidden_metadata'),
+        ])->sections([
+            Section::make('summary')->schema([
+                TextEntry::make('title')->formatStateUsing(static fn(string $title, DotRecord $record): string => $title . ' #' . $record->getKey()),
+                BooleanEntry::make('active')->labels('Да', 'Нет'),
+                DateEntry::make('user.expires_at')->format('H:i T')->timezone('UTC'),
+            ]),
         ]);
     }
 }

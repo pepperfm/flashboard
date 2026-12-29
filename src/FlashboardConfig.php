@@ -17,6 +17,10 @@ final class FlashboardConfig
 
     private ?string $guard = null;
 
+    private ?string $dateFormat = null;
+
+    private ?string $timezone = null;
+
     /**
      * @var list<string>|null
      */
@@ -90,6 +94,20 @@ final class FlashboardConfig
     public function guard(?string $guard): static
     {
         $this->guard = $guard;
+
+        return $this;
+    }
+
+    public function dateFormat(string $format): static
+    {
+        $this->dateFormat = $format;
+
+        return $this;
+    }
+
+    public function timezone(string $timezone): static
+    {
+        $this->timezone = $timezone;
 
         return $this;
     }
@@ -261,6 +279,12 @@ final class FlashboardConfig
         if ($this->guard !== null) {
             $config['guard'] = $this->guard;
         }
+        if ($this->dateFormat !== null) {
+            $config['date_format'] = $this->dateFormat;
+        }
+        if ($this->timezone !== null) {
+            $config['timezone'] = $this->timezone;
+        }
         if ($this->webMiddleware !== null) {
             $config['middleware']['web'] = $this->webMiddleware;
         }
@@ -317,6 +341,8 @@ final class FlashboardConfig
         $this->path = null;
         $this->routeNamePrefix = null;
         $this->guard = null;
+        $this->dateFormat = null;
+        $this->timezone = null;
         $this->webMiddleware = null;
         $this->authMiddleware = null;
         $this->loginPath = null;

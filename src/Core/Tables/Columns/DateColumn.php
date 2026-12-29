@@ -13,6 +13,11 @@ class DateColumn extends Column
         return parent::make($key, $label)->type(self::TYPE);
     }
 
+    public function timezone(string $timezone): static
+    {
+        return $this->attribute('timezone', $timezone);
+    }
+
     public function format(string $format): static
     {
         return $this->attribute('format', $format);

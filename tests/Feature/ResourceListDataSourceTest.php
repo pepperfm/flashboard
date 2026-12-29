@@ -639,6 +639,18 @@ final class ResourceListDataSourceTest extends TestCase
         $this->assertSame('20.05.2026', $payload['rows'][0]['attributes']['reviewed_at']);
     }
 
+    public function test_date_column_formats_override_the_panel_default(): void
+    {
+        $this->app['config']->set('flashboard.date_format', 'd/m/Y');
+        $payload = $this->dataSource()->resolve(
+            LazyFilterOptionsResource::class,
+            \Illuminate\Http\Request::create('/'),
+        );
+
+        $this->assertSame('21/05/2026', $payload['rows'][0]['attributes']['published_on']);
+        $this->assertSame('20.05.2026', $payload['rows'][0]['attributes']['reviewed_at']);
+    }
+
     public function test_resource_lists_limit_multiple_filter_values(): void
     {
         $values = array_merge(

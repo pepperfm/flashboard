@@ -6,10 +6,12 @@ namespace Pepperfm\Flashboard\Core\Detail\Builders;
 
 use Pepperfm\Flashboard\Contracts\Actions\ActionContract;
 use Pepperfm\Flashboard\Contracts\Schema\KeyedSchemaNodeContract;
-use Pepperfm\Flashboard\Contracts\Detail\DetailContract;
+use Pepperfm\Flashboard\Contracts\Detail\FormattableDetailContract;
+use Pepperfm\Flashboard\Core\Detail\Entries\TextEntry;
 use Pepperfm\Flashboard\Core\Detail\Normalization\DetailSchemaNormalizer;
+use Pepperfm\Flashboard\Support\Schema\SchemaNodeNormalizer;
 
-final class Detail implements DetailContract
+final class Detail implements FormattableDetailContract
 {
     /**
      * @var list<array<string, mixed>|KeyedSchemaNodeContract>
@@ -64,9 +66,33 @@ final class Detail implements DetailContract
         return $this;
     }
 
+    /**
+     * Keep callbacks outside the public schema, matching its last-definition-wins order.
+     *
+     * @return array<string, \Closure>
+     */
+    public function stateFormatters(): array
+    {
+        $entries = $this->entries;
+        foreach ($this->sections as $section) {
+            $schema = SchemaNodeNormalizer::normalizeNode($section)['schema'] ?? [];
+            if (is_array($schema)) {
+                array_push($entries, ...array_values($schema));
+            }
+        }
+
+        $formatters = [];
+        foreach ($entries as $entry) {
+            $key = SchemaNodeNormalizer::normalizeKeyedNode($entry)['key'] ?? '';
+            $formatters[$key] = $entry instanceof TextEntry ? $entry->stateFormatter() : null;
+        }
+
+        return array_filter($formatters);
+    }
+
     public function toArray(): array
     {
-        return (new DetailSchemaNormalizer())->normalize([
+        return new DetailSchemaNormalizer()->normalize([
             'sections' => $this->sections,
             'entries' => $this->entries,
             'actions' => $this->normalizeActions($this->actions),

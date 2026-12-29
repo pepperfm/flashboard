@@ -7,6 +7,8 @@ return [
     'path' => env('FLASHBOARD_PATH', 'admin'),
     'route_name_prefix' => 'flashboard.',
     'guard' => env('FLASHBOARD_GUARD'),
+    'date_format' => null,
+    'timezone' => null,
     'middleware' => [
         'web' => ['web'],
         'auth' => ['flashboard.auth'],

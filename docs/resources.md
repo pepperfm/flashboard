@@ -400,6 +400,31 @@ For large datasets, apply authorization restrictions in the resource query where
 
 Override `public static function isReadOnly(): bool` to return true. Flashboard omits standard create/edit/store/update/delete, relation mutation and custom action routes and denies mutation authorization checks. Table, detail, metrics and read-only relation managers remain available. Host-owned query scopes and policies still determine record visibility.
 
+### Formatted detail entries (0.6.0)
+
+Use these entries in an infolist or a detail section. The server formats the value after checking field and relation access. Both direct attributes and supported related paths work.
+
+```php
+use Pepperfm\Flashboard\Core\Detail\Entries\BooleanEntry;
+use Pepperfm\Flashboard\Core\Detail\Entries\DateEntry;
+use Pepperfm\Flashboard\Core\Detail\Entries\TextEntry;
+
+return $detail->entries([
+    DateEntry::make('created_at', 'Registered'),
+    DateEntry::make('subscription.ends_at', 'Expires')->format('d.m.Y H:i')->timezone('Europe/Moscow'),
+    BooleanEntry::make('enabled', 'Access')->labels('Allowed', 'Disabled'),
+    TextEntry::make('status')->formatStateUsing(static fn(string $state): string => match ($state) {
+        'trial' => 'Trial period',
+        'active' => 'Active',
+        default => $state,
+    }),
+]);
+```
+
+Set panel defaults in a panel provider with `$this->panelConfig()->dateFormat('d.m.Y H:i')->timezone('Europe/Moscow')` or set `date_format` and `timezone` in `config/flashboard.php`. Explicit field options take precedence. Date entries default to `d.m.Y H:i` and preserve the input timezone unless configured. PHP parses timestamps without an offset in the application's default timezone. Calendar strings in YYYY-MM-DD format keep their date.
+
+Boolean labels default to Yes and No, in that order. Null values keep the empty placeholder. Text formatters receive the non-null value and optionally the current Eloquent record. Return a display string. The closure stays on the server and ordinary text entries keep their existing behavior.
+
 ### Structured JSON detail entry (development)
 
 ```php
