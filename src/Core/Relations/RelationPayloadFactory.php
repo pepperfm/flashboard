@@ -22,13 +22,29 @@ final class RelationPayloadFactory
         return array_values(array_map(
             fn(RelationDefinitionContract $relation): array => array_merge(
                 $relation->toArray(),
-                ['records' => $this->relationRecords($relation, $record)],
+                [
+                    'records' => $this->relationRecords($relation, $record),
+                    'empty_state' => self::emptyState(),
+                ],
             ),
             array_values(array_filter(
                 $resourceClass::relations(),
                 fn(RelationDefinitionContract $relation): bool => $this->isLegacyRelation($relation),
             )),
         ));
+    }
+
+    /** @return array{title: string, description: string} */
+    public static function emptyState(): array
+    {
+        if (app()->bound('translator')) {
+            $state = trans('flashboard::relations.empty');
+            if (is_array($state)) {
+                return $state;
+            }
+        }
+
+        return (require dirname(__DIR__, 3) . '/resources/lang/en/relations.php')['empty'];
     }
 
     private function isLegacyRelation(RelationDefinitionContract $relation): bool

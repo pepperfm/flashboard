@@ -16,6 +16,7 @@ use Pepperfm\Flashboard\Core\Registry\ResourceRegistry;
 use Pepperfm\Flashboard\Core\Relations\HasMany;
 use Pepperfm\Flashboard\Core\Relations\HasOne;
 use Pepperfm\Flashboard\Core\Relations\RelationManagerDefinition;
+use Pepperfm\Flashboard\Core\Relations\RelationPayloadFactory;
 use Pepperfm\Flashboard\Core\Resources\ResourceSurfaceResolver;
 use Pepperfm\Flashboard\Integration\Laravel\Auth\PanelAuthenticator;
 use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationManagerMetadata;
@@ -134,10 +135,7 @@ final readonly class ResourceRelationRecordsDataSource
                 'has_more' => $hasMore,
                 'next_page' => $hasMore ? $page + 1 : null,
             ] : null,
-            'empty_state' => [
-                'title' => 'No related records',
-                'description' => 'No related records are available yet.',
-            ],
+            'empty_state' => RelationPayloadFactory::emptyState(),
             'read_only' => $metadata->readOnly,
         ]);
     }

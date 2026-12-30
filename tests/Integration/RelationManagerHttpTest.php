@@ -12,7 +12,9 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
 use Orchestra\Testbench\TestCase;
+use Pepperfm\Flashboard\Contracts\Detail\DetailContract;
 use Pepperfm\Flashboard\Contracts\Resources\Resource;
+use Pepperfm\Flashboard\Core\Detail\Entries\TextEntry;
 use Pepperfm\Flashboard\Core\Registry\ResourceRegistry;
 use Pepperfm\Flashboard\Core\Relations\HasMany;
 use Pepperfm\Flashboard\Core\Relations\HasOne;
@@ -69,6 +71,26 @@ final class RelationManagerHttpTest extends TestCase
             'database' => ':memory:',
             'prefix' => '',
         ]);
+    }
+
+    public function test_empty_relations_use_the_current_host_locale_on_initial_load_and_refresh(): void
+    {
+        $parent = RelationHttpParent::query()->create(['id' => 'empty']);
+        $base = '/admin/resources/relation_http_parent/' . $parent->getKey();
+
+        $this->app->setLocale('ru');
+        $this->getJson($base)->assertOk()
+            ->assertJsonPath('payload.detail.relations.0.empty_state.title', 'Нет связанных записей');
+        foreach (['items', 'profile', 'history'] as $name) {
+            $this->getJson("$base/_relations/$name")->assertOk()
+                ->assertJsonPath('empty_state.title', 'Нет связанных записей')
+                ->assertJsonPath('empty_state.description', '');
+        }
+
+        $this->app->setLocale('en');
+        $this->getJson("$base/_relations/items")->assertOk()
+            ->assertJsonPath('empty_state.title', 'No related records')
+            ->assertJsonPath('empty_state.description', 'No related records are available yet.');
     }
 
     public function test_sync_with_incomplete_or_stale_snapshot_leaves_membership_unchanged(): void
@@ -249,6 +271,11 @@ final class RelationHttpParentResource extends Resource
     public static function model(): string
     {
         return RelationHttpParent::class;
+    }
+
+    public static function infolist(DetailContract $detail): DetailContract
+    {
+        return $detail->entries([TextEntry::make('id')]);
     }
 
     public static function relations(): array

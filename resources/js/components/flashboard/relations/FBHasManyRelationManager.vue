@@ -195,12 +195,9 @@ function recordIsSelected(record: RelationRecordShape): boolean {
 <template>
   <section class="relation-manager">
     <header class="relation-manager__header">
-      <div>
-        <p class="relation-manager__kicker">Has many</p>
-        <h3 class="relation-manager__title">
-          {{ manager.label ?? manager.key }}
-        </h3>
-      </div>
+      <h3 class="relation-manager__title">
+        {{ manager.label ?? manager.key }}
+      </h3>
       <div class="relation-manager__actions">
         <UBadge
           color="neutral"
@@ -253,10 +250,7 @@ function recordIsSelected(record: RelationRecordShape): boolean {
           size="sm"
           @update:model-value="updateSelectedKey(record, $event)"
         />
-        <div class="relation-record__main">
-          <span class="relation-record__title">{{ record.title }}</span>
-          <span v-if="String(record.key) !== record.title" class="relation-record__key">{{ record.key }}</span>
-        </div>
+        <span class="relation-record__title">{{ record.title }}</span>
         <div class="relation-record__actions">
           <UTooltip v-if="record.links?.detail" text="Open">
             <UButton
@@ -457,14 +451,6 @@ function recordIsSelected(record: RelationRecordShape): boolean {
   gap: 0.75rem;
 }
 
-.relation-manager__kicker {
-  margin: 0 0 0.25rem;
-  color: var(--ui-text-muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
 .relation-manager__title {
   margin: 0;
   font-size: 1rem;
@@ -493,28 +479,13 @@ function recordIsSelected(record: RelationRecordShape): boolean {
   border-bottom: 0;
 }
 
-.relation-record__main {
+.relation-record__title {
   min-width: 0;
   flex: 1;
-  display: grid;
-  gap: 0.125rem;
-}
-
-.relation-record__title,
-.relation-record__key {
-  min-width: 0;
   overflow: hidden;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.relation-record__title {
-  font-weight: 600;
-}
-
-.relation-record__key {
-  color: var(--ui-text-muted);
-  font-size: 0.8rem;
 }
 
 .relation-picker__select {

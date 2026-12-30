@@ -126,12 +126,9 @@ function openRecord(record: RelationRecordShape, routeKey: 'detail' | 'edit') {
 <template>
   <section class="relation-manager">
     <header class="relation-manager__header">
-      <div>
-        <p class="relation-manager__kicker">Has one</p>
-        <h3 class="relation-manager__title">
-          {{ manager.label ?? manager.key }}
-        </h3>
-      </div>
+      <h3 class="relation-manager__title">
+        {{ manager.label ?? manager.key }}
+      </h3>
       <div class="relation-manager__actions">
         <UButton
           v-if="createAction"
@@ -167,10 +164,7 @@ function openRecord(record: RelationRecordShape, routeKey: 'detail' | 'edit') {
     />
 
     <div v-if="selectedRecord" class="relation-record">
-      <div class="relation-record__main">
-        <span class="relation-record__title">{{ selectedRecord.title }}</span>
-        <span v-if="String(selectedRecord.key) !== selectedRecord.title" class="relation-record__key">{{ selectedRecord.key }}</span>
-      </div>
+      <span class="relation-record__title">{{ selectedRecord.title }}</span>
       <div class="relation-record__actions">
         <UTooltip v-if="selectedRecord.links?.detail" text="Open">
           <UButton
@@ -293,14 +287,6 @@ function openRecord(record: RelationRecordShape, routeKey: 'detail' | 'edit') {
   gap: 0.75rem;
 }
 
-.relation-manager__kicker {
-  margin: 0 0 0.25rem;
-  color: var(--ui-text-muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
 .relation-manager__title {
   margin: 0;
   font-size: 1rem;
@@ -314,27 +300,13 @@ function openRecord(record: RelationRecordShape, routeKey: 'detail' | 'edit') {
   gap: 0.375rem;
 }
 
-.relation-record__main {
+.relation-record__title {
   min-width: 0;
-  display: grid;
-  gap: 0.125rem;
-}
-
-.relation-record__title,
-.relation-record__key {
-  min-width: 0;
+  flex: 1;
   overflow: hidden;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.relation-record__title {
-  font-weight: 600;
-}
-
-.relation-record__key {
-  color: var(--ui-text-muted);
-  font-size: 0.8rem;
 }
 
 .relation-picker__select {

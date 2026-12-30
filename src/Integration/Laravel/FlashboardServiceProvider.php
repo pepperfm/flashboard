@@ -75,6 +75,7 @@ final class FlashboardServiceProvider extends \Illuminate\Support\ServiceProvide
 
         $this->loadRoutesFrom($this->routesPath());
         $this->loadViewsFrom($this->viewsPath(), 'flashboard');
+        $this->loadTranslationsFrom(dirname(__DIR__, 3) . '/resources/lang', 'flashboard');
 
         if ($this->app->runningInConsole()) {
             $this->publishes([

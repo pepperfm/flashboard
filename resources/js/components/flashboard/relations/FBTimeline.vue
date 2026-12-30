@@ -81,7 +81,7 @@ async function loadMore() {
         <span v-else>{{ item.title }}</span>
       </template>
     </UTimeline>
-    <p v-else class="text-sm text-muted">{{ manager.empty_state?.description ?? 'No related records are available yet.' }}</p>
+    <p v-else class="text-sm text-muted">{{ manager.empty_state?.description || manager.empty_state?.title || 'No related records are available yet.' }}</p>
 
     <div v-if="manager.pagination?.has_more || failed" class="mt-4 space-y-2">
       <UAlert v-if="failed" color="error" variant="subtle" description="Could not load more records." />

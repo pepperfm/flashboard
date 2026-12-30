@@ -1024,7 +1024,7 @@ function formatValue(value: unknown): string {
             v-else
             color="neutral"
             variant="subtle"
-            description="No related records available yet."
+            :description="relation.empty_state?.description || relation.empty_state?.title || 'No related records available yet.'"
           />
         </UCard>
       </div>

@@ -54,6 +54,7 @@ export type RelationManagerPayload = {
 }
 
 export type LegacyRelationPayload = {
+  empty_state?: RelationEmptyStateShape
   key?: string
   label?: string
   records?: Array<{

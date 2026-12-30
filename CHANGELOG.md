@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1 - 2026-12-30
+
+- Show relation labels without the technical Has one and Has many headings or redundant IDs below record titles.
+- Localize empty relation messages using the Laravel application locale. English and Russian translations are included.
+
 ## 0.6.0 - 2026-12-30
 
 - Format timestamps on detail screens with `DateEntry` and customize true and false labels with `BooleanEntry`.

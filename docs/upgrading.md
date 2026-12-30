@@ -1,5 +1,11 @@
 # Upgrading
 
+## 0.6.1
+
+Refresh the bundled panel assets with `php artisan vendor:publish --tag=flashboard-assets --force` after updating Composer. No database migration is needed. Relation keys remain available for actions and links. The screen envelope remains `2026-03-v1`.
+
+Empty relation messages follow the Laravel locale. Override `empty.title` and `empty.description` in `lang/vendor/flashboard/{locale}/relations.php` to customize the copy.
+
 ## 0.6.0
 
 Update the Composer constraint to `^0.6` if your application requires `^0.5`. No database migration or change to existing detail builders is required. The screen envelope remains `2026-03-v1`.
