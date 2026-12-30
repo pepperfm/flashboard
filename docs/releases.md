@@ -8,10 +8,12 @@
 ## Beta Release Process
 
 1. Run package checks
-2. Verify docs and changelog
+2. Replace candidate and unreleased labels with the final version and date in the package and companion documentation. Check the roadmap and release checklist.
 3. Validate host-app example
 4. Confirm schema version expectations
-5. Publish tagged release
+5. After release approval, tag the exact commit that passed CI and verify the tag workflow.
+6. Confirm the Packagist source reference, install the published version in a temporary Laravel host and compare published assets with the tag.
+7. Check direct page URLs, raw Markdown and MCP in the deployed docs. Record completed checks in the [release checklist](beta-checklist.md) and leave unverified items open.
 
 ## Release Diagnostics
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.2 (unreleased)
+## 0.6.2 - 2026-12-31
 
 - Show server validation errors on standalone Inertia forms and retain error props supplied by the host.
 - Let users clear one static select filter without losing other filters, search or zero-valued options.

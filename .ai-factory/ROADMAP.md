@@ -19,7 +19,7 @@
 
 - [x] **13. Resource Action Runtime Stabilization** — named routing, record/collection scope, record-aware authorization/visibility, metric enum support, typed search and relation title safety.
 - [x] **14. Parameterized Resource Actions** — existing form schema and Nuxt UI renderers, validated input, authorized context, result/feedback and retry lifecycle without host domain logic.
-- [ ] **15. Compatibility and Release** — package CI includes database, asset, dependency and browser checks. Complete the independent upgrade and production acceptance matrix before stable beta.
+- [ ] **15. Compatibility and Release** — verified a clean Packagist installation and an independent 0.6.1 to 0.6.2 upgrade. The target application and production browser matrix still need acceptance.
 - [x] **16. Read-only History Resource Presentation** — read-only resource routes and related history delivered in 0.4.0. Generated read-only infolists gain a View action in 0.6.2.
 - [x] **17. Structured JSON Detail Presentation** — bounded, escaped JSON detail entries with controlled copy behavior in 0.4.0.
 - [x] **18. Timeline Presentation** — scoped, ordered, paginated, read-only relation timeline in 0.4.0.
@@ -31,9 +31,9 @@
 
 ## Release status and plan index
 
-Latest published package in this checkout is 0.6.1. The 0.6.2 candidate addresses validation feedback, generated detail links, clearable filters, mobile tables and English/Russian UI. Local browser coverage now includes a disposable host, compiled assets, an AI-generated resource and a 390 px touch viewport. See [the release checklist](../docs/beta-checklist.md) for the scope of validation.
+Flashboard [0.6.2](https://github.com/pepperfm/flashboard/tree/0.6.2) was published on 2026-12-31 at `caddd20`. Both the branch and tag CI runs passed. An independent Laravel 13.50.0 host installed 0.6.2 from Packagist and published all 51 build files unchanged. See [the release checklist](../docs/beta-checklist.md) for evidence and outstanding acceptance work.
 
-Checked feature milestones indicate delivered scope. The production acceptance deferred for analytics and history is tracked under 15 and 23. The plan index below records original targets. It does not imply publication of the current candidate.
+The [documentation site](https://flashboard.pepperfm.com/release/changelog) serves 0.6.2. Direct page requests, canonical URLs, raw Markdown and documentation MCP tools passed after deployment. Production acceptance for analytics and history in a consuming application remains under 15 and 23. The plan index records the original targets.
 
 | Order | Target | Milestones | Plan | Dependency |
 |---|---|---|---|---|

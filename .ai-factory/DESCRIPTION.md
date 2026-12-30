@@ -24,8 +24,8 @@ The package is intended to turn declarative resource definitions into a ready-to
 - **Database:** Host application database; the package should avoid owning a mandatory database schema by default
 - **ORM:** Eloquent in the consuming Laravel application
 - **Frontend/UI:** Backend-driven admin UI runtime rendered through Inertia + Vue with Nuxt UI, VueUse interaction helpers, and a Vite asset pipeline
-- **Integrations:** Panel auth, permissions, routing, notifications, browser automation tooling via MCP
-- **Dev Tooling:** PHPUnit, PHPStan, demo resource stub, and playground guidance
+- **Integrations:** Panel auth, permissions, routing, notifications and an opt-in local MCP server for resource authoring
+- **Dev Tooling:** PHPUnit, PHPStan, Pun, Bun, vue-tsc, Vite and Playwright with a disposable Laravel host
 
 ## Product Goals
 - Ship a package that can be installed and expose a working `/admin` panel quickly

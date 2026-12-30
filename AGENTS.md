@@ -4,7 +4,7 @@
 
 ## Project Overview
 Flashboard is a backend-driven admin runtime package for Laravel applications. Its typed Resource DSL, Eloquent tables, forms, detail screens, relations, actions and Inertia/Vue UI already exist, together with a guarded local AI Harness.
-The project remains a **demo/alpha-MVP**. Work from the current implementation rather than assuming undocumented production-ready behavior.
+The package follows the **0.x beta** release track. The local AI Harness remains **alpha**. Use the current implementation and `docs/beta-checklist.md` to distinguish verified behavior from open production acceptance.
 
 ## Tech Stack
 - **Language:** PHP 8.5+
@@ -158,7 +158,7 @@ Read [docs/ai-harness.md](docs/ai-harness.md) before operating Flashboard MCP to
 - Do not run migrations, `migrate:fresh`, seeders, destructive CRUD, or inspect user data just to scaffold a Resource. Request explicit authorization for any such work.
 - Never copy credentials/secrets into prompts, tool outputs or generated PHP.
 - The MCP process runs with the host application's environment privileges even though no HTTP MCP endpoint is exposed. Recommend a trusted local agent and development database for experiments.
-- This is still an alpha/MVP: keep changes small, avoid speculative architecture, and distinguish confirmed functionality from assumptions.
+- The AI Harness is still alpha. Keep changes small, avoid speculative architecture, and distinguish confirmed functionality from assumptions.
 
 ### Incremental AI Harness operations
 

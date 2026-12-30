@@ -1,6 +1,6 @@
 # Upgrading
 
-## 0.6.2 (release candidate)
+## 0.6.2
 
 After updating the Composer package, refresh the panel assets and check the installation.
 
