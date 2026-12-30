@@ -18,6 +18,7 @@ use Pepperfm\Flashboard\Core\Detail\Normalization\JsonEntryValue;
 use Pepperfm\Flashboard\Core\Relations\RelationPayloadFactory;
 use Pepperfm\Flashboard\Integration\Laravel\Auth\PanelAuthenticator;
 use Pepperfm\Flashboard\Support\DateValue;
+use Pepperfm\Flashboard\Support\PanelText;
 
 #[Singleton]
 final readonly class ResourceDetailDataSource
@@ -89,8 +90,8 @@ final readonly class ResourceDetailDataSource
                 $entry['value'] = match ($type) {
                     DateEntry::TYPE => DateValue::format($value, $entry, 'd.m.Y H:i'),
                     BooleanEntry::TYPE => match ($value) {
-                        true, 1, '1', 'true', 't' => $entry['true_label'] ?? 'Yes',
-                        false, 0, '0', 'false', 'f' => $entry['false_label'] ?? 'No',
+                        true, 1, '1', 'true', 't' => $entry['true_label'] ?? PanelText::get('yes'),
+                        false, 0, '0', 'false', 'f' => $entry['false_label'] ?? PanelText::get('no'),
                         default => $value,
                     },
                     'text' => $value !== null && isset($formatters[$key])

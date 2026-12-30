@@ -22,6 +22,7 @@ use Pepperfm\Flashboard\Integration\Laravel\Auth\PanelAuthenticator;
 use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationManagerMetadata;
 use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationManagerMetadataResolver;
 use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationQueryModifier;
+use Pepperfm\Flashboard\Support\PanelText;
 
 #[Singleton]
 final readonly class ResourceRelationRecordsDataSource
@@ -272,14 +273,14 @@ final readonly class ResourceRelationRecordsDataSource
         $payload['actions'] = array_values(array_filter([
             $payload['links']['detail'] !== null ? [
                 'key' => 'view',
-                'label' => 'View',
+                'label' => PanelText::get('view'),
                 'icon' => 'i-lucide-eye',
                 'method' => 'get',
                 'url' => $payload['links']['detail'],
             ] : null,
             $payload['links']['edit'] !== null ? [
                 'key' => 'edit',
-                'label' => 'Edit',
+                'label' => PanelText::get('edit'),
                 'icon' => 'i-lucide-pencil',
                 'method' => 'get',
                 'url' => $payload['links']['edit'],
@@ -346,7 +347,7 @@ final readonly class ResourceRelationRecordsDataSource
         return array_values(array_filter([
             $canCreateRelated ? [
                 'key' => 'create',
-                'label' => 'Create',
+                'label' => PanelText::get('create'),
                 'icon' => 'i-lucide-plus',
                 'method' => 'get',
                 'url' => $this->createUrl($metadata, $resourceClass, $record),
@@ -355,7 +356,7 @@ final readonly class ResourceRelationRecordsDataSource
             ] : null,
             $metadata->attachable ? [
                 'key' => 'attach',
-                'label' => 'Attach',
+                'label' => PanelText::get('attach'),
                 'icon' => 'i-lucide-link',
                 'method' => 'post',
                 'url' => $this->mutationUrl($resourceClass, $record, $metadata, 'attach'),
@@ -364,7 +365,7 @@ final readonly class ResourceRelationRecordsDataSource
             ] : null,
             $metadata->detachable ? [
                 'key' => 'detach',
-                'label' => 'Detach',
+                'label' => PanelText::get('detach'),
                 'icon' => 'i-lucide-unlink',
                 'method' => 'delete',
                 'url' => $this->mutationUrl($resourceClass, $record, $metadata, 'detach'),
@@ -373,7 +374,7 @@ final readonly class ResourceRelationRecordsDataSource
             ] : null,
             $metadata->replaceable ? [
                 'key' => 'replace',
-                'label' => 'Replace',
+                'label' => PanelText::get('replace'),
                 'icon' => 'i-lucide-refresh-cw',
                 'method' => 'patch',
                 'url' => $this->mutationUrl($resourceClass, $record, $metadata, 'replace'),
@@ -382,7 +383,7 @@ final readonly class ResourceRelationRecordsDataSource
             ] : null,
             $metadata->syncable ? [
                 'key' => 'sync',
-                'label' => 'Sync',
+                'label' => PanelText::get('sync'),
                 'icon' => 'i-lucide-list-checks',
                 'method' => 'patch',
                 'url' => $this->mutationUrl($resourceClass, $record, $metadata, 'sync'),

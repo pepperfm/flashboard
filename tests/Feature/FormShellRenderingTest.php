@@ -12,10 +12,10 @@ final class FormShellRenderingTest extends TestCase
     {
         $content = $this->fixture('resources/js/components/flashboard/FlashboardScreenContent.vue');
 
-        $this->assertStringContainsString('import SimpleFormShell', $content);
+        $this->assertStringContainsString("import('@/components/flashboard/forms/layout/SimpleFormShell.vue')", $content);
         $this->assertStringContainsString('<SimpleFormShell', $content);
-        $this->assertStringNotContainsString('import SectionedFormShell', $content);
-        $this->assertStringNotContainsString('import TabbedFormShell', $content);
+        $this->assertStringNotContainsString('SectionedFormShell.vue', $content);
+        $this->assertStringNotContainsString('TabbedFormShell.vue', $content);
         $this->assertStringContainsString(':schema="formSchema"', $content);
         $this->assertStringNotContainsString('hasTabbedFormLayout', $content);
         $this->assertStringNotContainsString('hasSectionedFormLayout', $content);

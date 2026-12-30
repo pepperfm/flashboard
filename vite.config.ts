@@ -12,11 +12,18 @@ export default defineConfig({
       refresh: true,
     }),
     vue(),
-    ui(),
+    ui({
+      icon: {
+        clientBundle: {
+          scan: { globInclude: ['resources/js/**/*.{vue,ts}', 'src/**/*.php'] },
+        },
+      },
+    }),
   ],
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'resources/js'),
+      '@': resolve(import.meta.dirname, 'resources/js'),
+      '@css': resolve(import.meta.dirname, 'resources/css'),
     },
   },
 });

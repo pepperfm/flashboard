@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import { ref } from 'vue'
 
 const props = withDefaults(defineProps<{
@@ -11,8 +12,8 @@ const props = withDefaults(defineProps<{
 }>(), {
   color: 'warning',
   disabled: false,
-  message: 'Continue?',
-  submitLabel: 'Continue',
+  message: t('Continue?'),
+  submitLabel: t('Continue'),
 })
 
 const emit = defineEmits<{
@@ -53,7 +54,7 @@ function confirm() {
         <div class="flex justify-end gap-2">
           <UButton
             color="neutral"
-            label="Cancel"
+            :label="t('Cancel')"
             size="xs"
             variant="ghost"
             @click="open = false"

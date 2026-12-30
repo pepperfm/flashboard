@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import { chipColorMap, themeOptionLabel } from '@/components/flashboard/themeOptions'
 
 type ThemeMode = 'light' | 'dark' | 'system'
@@ -36,7 +37,7 @@ function chipStyle(color: string) {
     <div class="theme-panel">
       <section class="theme-section">
         <div class="theme-heading">
-          <h3>Primary</h3>
+          <h3>{{ t('Primary') }}</h3>
         </div>
 
         <div class="theme-grid">
@@ -60,7 +61,7 @@ function chipStyle(color: string) {
 
       <section class="theme-section">
         <div class="theme-heading">
-          <h3>Neutral</h3>
+          <h3>{{ t('Neutral') }}</h3>
         </div>
 
         <div class="theme-grid">
@@ -84,7 +85,7 @@ function chipStyle(color: string) {
 
       <section class="theme-section">
         <div class="theme-heading">
-          <h3>Radius</h3>
+          <h3>{{ t('Radius') }}</h3>
         </div>
 
         <div class="radius-grid">
@@ -104,7 +105,7 @@ function chipStyle(color: string) {
 
       <section class="theme-section">
         <div class="theme-heading">
-          <h3>Appearance</h3>
+          <h3>{{ t('Appearance') }}</h3>
         </div>
 
         <div class="appearance-grid">
@@ -116,7 +117,7 @@ function chipStyle(color: string) {
             class="appearance-option"
             @click="emit('update:themeMode', 'light')"
           >
-            Light
+            {{ t('Light') }}
           </UButton>
 
           <UButton
@@ -127,7 +128,7 @@ function chipStyle(color: string) {
             class="appearance-option"
             @click="emit('update:themeMode', 'dark')"
           >
-            Dark
+            {{ t('Dark') }}
           </UButton>
 
           <UButton
@@ -138,7 +139,7 @@ function chipStyle(color: string) {
             class="appearance-option"
             @click="emit('update:themeMode', 'system')"
           >
-            System
+            {{ t('System') }}
           </UButton>
         </div>
       </section>

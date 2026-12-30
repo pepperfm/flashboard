@@ -14,6 +14,7 @@ use Pepperfm\Flashboard\Integration\Laravel\Auth\PanelAuthenticator;
 use Pepperfm\Flashboard\Integration\Laravel\Persistence\ResourceFormPersister;
 use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationCreateContext;
 use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationCreateContextResolver;
+use Pepperfm\Flashboard\Support\PanelText;
 
 final readonly class ResourceFormController
 {
@@ -70,7 +71,7 @@ final readonly class ResourceFormController
         }
 
         return $this->redirectAfterSave($resourceClass, $record, $relationCreateContext)
-            ->with('success', 'Record saved successfully.');
+            ->with('success', PanelText::get('saved'));
     }
 
     public function update(\Illuminate\Http\Request $request): \Illuminate\Http\RedirectResponse
@@ -95,7 +96,7 @@ final readonly class ResourceFormController
         }
 
         return $this->redirectAfterSave($resourceClass, $record)
-            ->with('success', 'Record saved successfully.');
+            ->with('success', PanelText::get('saved'));
     }
 
     public function destroy(\Illuminate\Http\Request $request): \Illuminate\Http\RedirectResponse
@@ -123,11 +124,11 @@ final readonly class ResourceFormController
             ]);
 
             return $this->redirectToResourceIndex($resourceClass)
-                ->with('error', 'Record could not be deleted because related records still reference it.');
+                ->with('error', PanelText::get('delete_conflict'));
         }
 
         return $this->redirectToResourceIndex($resourceClass)
-            ->with('success', 'Record deleted successfully.');
+            ->with('success', PanelText::get('deleted'));
     }
 
     /**
@@ -249,12 +250,12 @@ final readonly class ResourceFormController
         logger()->warning('Resource record save was blocked by database constraints.', [
             'resource' => $resourceClass,
             'record' => $record?->getKey(),
-            'sql_state' => \Illuminate\Support\Arr::get($exception->errorInfo ?? [], 0),
+            'sql_state' => Arr::get($exception->errorInfo ?? [], 0),
         ]);
 
-        return redirect()->back()
+        return back()
             ->withInput()
-            ->with('error', 'Record could not be saved because the submitted values conflict with existing data.');
+            ->with('error', PanelText::get('save_conflict'));
     }
 
     /**

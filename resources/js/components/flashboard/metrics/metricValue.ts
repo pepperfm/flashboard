@@ -1,4 +1,4 @@
-import type { MetricItem } from './types'
+import type { MetricItem } from '@/components/flashboard/metrics/types'
 
 export function isScalarMetric(metric: MetricItem): boolean {
   return metric.kind === 'count' || metric.kind === 'sum' || metric.kind === 'avg'

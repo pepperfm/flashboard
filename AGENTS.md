@@ -26,7 +26,7 @@ The project remains a **demo/alpha-MVP**. Work from the current implementation r
 ├── composer.json                # Package metadata and PSR-4 autoload configuration
 ├── docs/                        # End-user and maintainer documentation
 ├── examples/                    # Demo resources, pages, and host-app validation artifacts
-├── package.json                 # Frontend asset toolchain scaffold for future admin UI assets
+├── package.json                 # Bun scripts for the UI, type checks, builds and Playwright acceptance
 ├── phpstan.neon.dist            # Static analysis configuration
 ├── phpunit.xml                  # Testbench test suite entrypoint
 ├── playground/                  # Manual validation notes for local package development
@@ -89,6 +89,9 @@ The project remains a **demo/alpha-MVP**. Work from the current implementation r
 | `docs/installation.md` | Primary installation and bootstrap guide |
 | `docs/contracts.md` | Contract stability and compatibility policy |
 | `examples/host-app/README.md` | Host-app validation walkthrough for package adoption |
+| `resources/js/locale.ts` | Typed English/Russian panel copy, selected from the document language |
+| `resources/lang/` | Server messages, action labels and relation empty states |
+| `tests/browser/panel.spec.ts` | Playwright acceptance against an isolated Laravel host and the compiled panel |
 | `tests/Feature/PanelRoutingTest.php` | Basic package routing smoke test using a lightweight container/router harness |
 | `.ai-factory/DESCRIPTION.md` | AIF project description and scope |
 | `.ai-factory/ARCHITECTURE.md` | AIF architecture guidelines and target module layout |
@@ -110,7 +113,7 @@ The project remains a **demo/alpha-MVP**. Work from the current implementation r
 | Beta Checklist | `docs/beta-checklist.md` | Beta readiness checklist for maintainers |
 
 Documentation companion:
-- `flashboard.pepperfm.com` is the public docs site; its source is **not present in this checkout**.
+- `flashboard.pepperfm.com` is the public docs site; its source lives in a separate Git repository, available locally in the ignored `flashboard-docs/` directory when checked out.
 - If a separate `flashboard-docs` checkout is available and in scope, review its `server/mcp/` and raw Markdown routes for drift. Do not claim they were updated without actually inspecting that repository.
 
 ## AI Context Files
@@ -122,6 +125,7 @@ Documentation companion:
 
 ## Agent Rules
 - Never combine shell commands with `&&`, `||`, or `;` - execute each command as a separate tool call even if another document shows them combined.
+- Use `@/` for application imports under `resources/js` and `@css/` for styles. Keep alias definitions in Vite and TypeScript aligned.
 - Treat the current typed Resource implementation and `docs/` as the source of truth; do not prioritize stale concepts over working behavior.
 - Keep package code framework-aligned for Laravel, but do not leak host application business rules into the reusable library.
 - Prefer contract-first changes: public interfaces and payload shapes should be explicit before UI or adapter details.

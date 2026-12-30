@@ -1,3 +1,4 @@
+import { t } from '@/locale'
 import { router } from '@inertiajs/vue3'
 import { ref } from 'vue'
 
@@ -36,7 +37,7 @@ export function useScreenActions(
       return
     }
 
-    if (action.requires_confirmation && !confirmed && !confirmAction('Are you sure you want to continue?')) {
+    if (action.requires_confirmation && !confirmed && !confirmAction(t('Are you sure you want to continue?'))) {
       return
     }
 

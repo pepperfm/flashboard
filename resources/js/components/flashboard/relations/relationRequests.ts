@@ -1,4 +1,4 @@
-import type { RelationManagerPayload, RelationOptionsResponse, RelationScalarValue } from './types'
+import type { RelationManagerPayload, RelationOptionsResponse, RelationScalarValue } from '@/components/flashboard/relations/types'
 
 type RelationOptionsRequest = {
   page: number

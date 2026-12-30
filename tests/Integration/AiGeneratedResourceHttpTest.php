@@ -81,8 +81,11 @@ final class AiGeneratedResourceHttpTest extends TestCase
 
         $this->assertTrue($resource::isReadOnly());
         $this->assertSame([], $resource::form(Form::make())->fieldSchema());
-        $this->assertSame([], $resource::actions());
+        $this->assertCount(1, $resource::actions());
         $this->getJson($base)->assertOk()
+            ->assertJsonCount(1, 'payload.table.dataset.rows.0.actions')
+            ->assertJsonPath('payload.table.dataset.rows.0.actions.0.key', 'view')
+            ->assertJsonPath('payload.table.dataset.rows.0.actions.0.url', url($base . '/' . $record->getKey()))
             ->assertJsonPath('payload.metrics.items.0.value', 1);
         $range = http_build_query(['filters' => ['occurred_on' => ['start' => '2026-11-25', 'end' => '2026-11-25']]]);
         $this->getJson($base . '?' . $range)->assertOk()
@@ -108,6 +111,7 @@ final class AiGeneratedResourceHttpTest extends TestCase
         $this->assertSame([['value' => 0, 'label' => 'Draft'], ['value' => 1, 'label' => 'Published']], $state['enum']['cases']);
 
         $resource = $this->generate('AiWritableProbe', false);
+        $this->assertSame(['view', 'edit'], array_map(static fn($action): string => $action->key(), $resource::actions()));
         $field = collect($resource::form(Form::make())->fieldSchema())->firstWhere('key', 'state');
         $filter = collect($resource::table(Table::make())->toArray()['filters'])->firstWhere('key', 'state');
         $items = [

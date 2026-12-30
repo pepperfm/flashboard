@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Pepperfm\Flashboard\Integration\Laravel\Http\Controllers\Auth;
 
 use Pepperfm\Flashboard\Integration\Laravel\Auth\PanelAuthenticator;
+use Pepperfm\Flashboard\Support\PanelText;
 
 final readonly class LoginController
 {
@@ -25,15 +26,15 @@ final readonly class LoginController
         ]);
 
         if (!$this->authenticator->attempt($credentials)) {
-            return redirect()->back()
+            return back()
                 ->withInput($request->except($password))
                 ->withErrors([
-                    $username => 'The provided credentials could not be verified.',
+                    $username => PanelText::get('credentials'),
                 ]);
         }
 
         $request->session()->regenerate();
 
-        return redirect()->route((string) config('flashboard.route_name_prefix', 'flashboard.') . 'home');
+        return to_route(config('flashboard.route_name_prefix', 'flashboard.') . 'home');
     }
 }

@@ -40,13 +40,20 @@ jobs:
           coverage: none
           tools: composer:v2
       - run: composer install --prefer-dist --no-interaction --no-progress
+      - run: composer audit --locked
       - run: composer check-assets
-      - run: composer test -- --fail-on-skipped
+      - run: composer test -- --fail-on-skipped --fail-on-warning --fail-on-deprecation --fail-on-notice
       - run: composer analyse -- --memory-limit=512M --no-progress
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: '1.4.5'
+          bun-version: '1.5.0'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - run: bun install --frozen-lockfile
+      - run: bun audit
       - run: bun run dist:prepare
       - run: composer check-assets
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run test:browser

@@ -27,6 +27,7 @@ use Pepperfm\Flashboard\Core\Registry\ResourceRegistry;
 use Pepperfm\Flashboard\Core\Authorization\Visibility\ScreenAccessResolver;
 use Pepperfm\Flashboard\Integration\Laravel\Auth\PolicyBridge;
 use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationOptionAccess;
+use Pepperfm\Flashboard\Support\PanelText;
 
 #[Singleton]
 final readonly class ResourceFormPersister
@@ -446,7 +447,7 @@ final readonly class ResourceFormPersister
             }
             if (!is_scalar($item) && !$item instanceof \Stringable) {
                 throw ValidationException::withMessages([
-                    $fieldKey => ['The selected records are invalid.'],
+                    $fieldKey => [PanelText::get('invalid_records')],
                 ]);
             }
 
@@ -457,7 +458,7 @@ final readonly class ResourceFormPersister
 
         if ($maxItems !== null && count($normalized) > $maxItems) {
             throw ValidationException::withMessages([
-                $fieldKey => ["The selected records may not have more than $maxItems items."],
+                $fieldKey => [str_replace(':max', (string) $maxItems, PanelText::get('selection_limit'))],
             ]);
         }
 
@@ -472,14 +473,14 @@ final readonly class ResourceFormPersister
         foreach ($syncs as $sync) {
             if (!method_exists($record, $sync[self::SYNC_RELATIONSHIP])) {
                 throw ValidationException::withMessages([
-                    $sync[self::SYNC_FIELD_KEY] => ['The selected relationship is invalid.'],
+                    $sync[self::SYNC_FIELD_KEY] => [PanelText::get('invalid_relation')],
                 ]);
             }
 
             $relation = $record->{$sync[self::SYNC_RELATIONSHIP]}();
             if (!$relation instanceof \Illuminate\Database\Eloquent\Relations\BelongsToMany) {
                 throw ValidationException::withMessages([
-                    $sync[self::SYNC_FIELD_KEY] => ['The selected relationship is invalid.'],
+                    $sync[self::SYNC_FIELD_KEY] => [PanelText::get('invalid_relation')],
                 ]);
             }
 

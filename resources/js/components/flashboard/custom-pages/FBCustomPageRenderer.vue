@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import type { Component } from 'vue'
 import { computed, shallowRef, ref, watch } from 'vue'
 import { loadPageComponentAssets, type PageComponentAssets } from '@/components/flashboard/custom-pages/pageAssets'
@@ -92,8 +93,8 @@ watch(
   <UAlert
     v-else
     color="warning"
-    description="The page could not be rendered."
-    title="Page unavailable"
+    :description="t('The page could not be rendered.')"
+    :title="t('Page unavailable')"
     variant="soft"
   />
 </template>

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { useScreenActions } from '../../resources/js/components/flashboard/useScreenActions'
+import { useScreenActions } from '@/components/flashboard/useScreenActions'
 
 function setup(confirm = true) {
   const calls: unknown[][] = []
@@ -13,14 +13,15 @@ function setup(confirm = true) {
 
 test('parameterized and contextual confirmed actions open one dialog without navigation', () => {
   const { activeAction, runAction, calls, confirmations } = setup()
+  const currentKey = () => activeAction.value?.key
   runAction({ key: 'first', url: '/run', form_url: '/form' })
   runAction({ key: 'second', url: '/other', scope: 'record', requires_confirmation: true })
-  expect(activeAction.value?.key).toBe('first')
+  expect(currentKey()).toBe('first')
   expect(calls).toHaveLength(0)
   expect(confirmations).toHaveLength(0)
   activeAction.value = null
   runAction({ key: 'second', url: '/other', scope: 'record', requires_confirmation: true })
-  expect(activeAction.value?.key).toBe('second')
+  expect(currentKey()).toBe('second')
 })
 
 test('legacy confirmation and HTTP navigation preserve their existing behavior', () => {

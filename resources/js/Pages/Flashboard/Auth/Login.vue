@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { isRussian, t } from '@/locale'
+import { en_gb, ru } from '@nuxt/ui/locale'
 import { Head, useForm } from '@inertiajs/vue3'
 import type { FormSubmitEvent } from '@nuxt/ui'
 import { useToast } from '@nuxt/ui/composables'
@@ -23,7 +25,7 @@ const fields = computed(() => [
   {
     name: props.usernameField,
     type: 'text',
-    label: props.usernameField,
+    label: props.usernameField === 'email' ? t('Email') : props.usernameField,
     required: true,
     defaultValue: props.value ?? '',
     autocomplete: 'username',
@@ -31,14 +33,14 @@ const fields = computed(() => [
   {
     name: 'password',
     type: 'password',
-    label: 'Password',
+    label: t('Password'),
     required: true,
     autocomplete: 'current-password',
   },
   {
     name: 'remember',
     type: 'checkbox',
-    label: 'Remember me',
+    label: t('Remember me'),
     color: 'neutral',
     defaultValue: false,
   },
@@ -56,7 +58,7 @@ watch(
     }
 
     toast.add({
-      title: 'Authentication failed',
+      title: t('Authentication failed'),
       description: error,
       color: 'error',
       icon: 'i-lucide-circle-alert',
@@ -67,24 +69,24 @@ watch(
 </script>
 
 <template>
-  <Head :title="`${panelName} Login`" />
+  <Head :title="`${panelName} ${t('Login')}`" />
 
-  <UApp :tooltip="{ delayDuration: 0 }">
+  <UApp :locale="isRussian ? ru : en_gb" :tooltip="{ delayDuration: 0 }">
     <div class="login-shell">
       <div class="login-frame">
         <div class="login-intro">
           <p class="login-kicker">{{ panelName }}</p>
-          <p class="login-caption">Administrative access</p>
+          <p class="login-caption">{{ t('Administrative access') }}</p>
         </div>
 
         <UPageCard class="login-card" variant="subtle">
           <UAuthForm
             icon="i-lucide-lock"
-            title="Sign in"
-            description="Enter your credentials to continue."
+            :title="t('Sign in')"
+            :description="t('Enter your credentials to continue.')"
             :fields="fields"
             :loading="form.processing"
-            :submit="{ label: 'Sign in', block: true, color: 'primary' }"
+            :submit="{ label: t('Sign in'), block: true, color: 'primary' }"
             @submit="submit"
           />
         </UPageCard>

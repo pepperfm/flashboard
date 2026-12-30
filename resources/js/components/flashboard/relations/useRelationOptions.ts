@@ -1,8 +1,8 @@
 import { refDebounced } from '@vueuse/core'
 import { computed, ref, watch, type Ref } from 'vue'
-import { fetchRelationOptions } from './relationRequests'
-import type { RelationOptionShape, RelationScalarValue } from './types'
-import { hasRelationValue } from './types'
+import { fetchRelationOptions } from '@/components/flashboard/relations/relationRequests'
+import type { RelationOptionShape, RelationScalarValue } from '@/components/flashboard/relations/types'
+import { hasRelationValue } from '@/components/flashboard/relations/types'
 
 const DEFAULT_PER_PAGE = 15
 const SEARCH_DEBOUNCE_MS = 250

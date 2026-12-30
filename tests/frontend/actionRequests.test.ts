@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { actionEndpoint, actionOutcome, actionState } from '../../resources/js/components/flashboard/actionRequests'
+import { actionEndpoint, actionOutcome, actionState } from '@/components/flashboard/actionRequests'
 
 test('action requests only use same-origin endpoints', () => {
   expect(actionEndpoint('/admin/actions/grant', 'https://panel.test')).toBe('https://panel.test/admin/actions/grant')

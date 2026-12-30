@@ -19,7 +19,6 @@ final class MakeResourceCommandTest extends TestCase
     {
         $reflection = new \ReflectionClass(MakeResourceCommand::class);
         $method = $reflection->getMethod('defaultResourceClassForModelClass');
-        $method->setAccessible(true);
         $command = $reflection->newInstanceWithoutConstructor();
 
         $this->assertSame(
@@ -36,7 +35,6 @@ final class MakeResourceCommandTest extends TestCase
     {
         $reflection = new \ReflectionClass(MakeResourceCommand::class);
         $method = $reflection->getMethod('looksLikeModelClass');
-        $method->setAccessible(true);
         $command = $reflection->newInstanceWithoutConstructor();
 
         $this->assertTrue($method->invoke($command, 'App\Models\Order'));
@@ -73,6 +71,7 @@ final class MakeResourceCommandTest extends TestCase
             $content,
         );
         $this->assertStringNotContainsString('email', $content);
+        $this->assertStringNotContainsString('TableAction::view()', $content);
         $this->assertStringNotContainsString('public static function detail(', $content);
         $this->assertStringNotContainsString('{{ title_field }}', $content);
         $this->assertStringContainsString("'id' => ['required', 'string'],", $content);
@@ -96,6 +95,8 @@ final class MakeResourceCommandTest extends TestCase
             includeDetail: true,
         );
 
+        $this->assertStringContainsString('use Pepperfm\Flashboard\Core\Tables\Actions\TableAction;', $content);
+        $this->assertStringContainsString('TableAction::view(),', $content);
         $this->assertStringContainsString(
             "                TextColumn::make('name')" . PHP_EOL
             . "                    ->label('Name')" . PHP_EOL
@@ -178,9 +179,7 @@ final class MakeResourceCommandTest extends TestCase
     {
         $reflection = new \ReflectionClass(MakeResourceCommand::class);
         $importMethod = $reflection->getMethod('formFieldImport');
-        $importMethod->setAccessible(true);
         $ruleMethod = $reflection->getMethod('formRule');
-        $ruleMethod->setAccessible(true);
         $command = $reflection->newInstanceWithoutConstructor();
 
         $this->assertSame(PasswordInput::class, $importMethod->invoke($command, 'password'));
@@ -258,7 +257,6 @@ final class MakeResourceCommandTest extends TestCase
     ): string {
         $reflection = new \ReflectionClass(MakeResourceCommand::class);
         $method = $reflection->getMethod('renderStub');
-        $method->setAccessible(true);
         $command = $reflection->newInstanceWithoutConstructor();
 
         return (string) $method->invoke(

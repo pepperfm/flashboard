@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import { router } from '@inertiajs/vue3'
 import { computed, ref, watch } from 'vue'
 import RelationConfirmButton from '@/components/flashboard/relations/RelationConfirmButton.vue'
@@ -206,17 +207,17 @@ function recordIsSelected(record: RelationRecordShape): boolean {
         />
         <UButton
           v-if="createAction"
-          :aria-label="createAction.label ?? 'Create'"
+          :aria-label="createAction.label ?? t('Create')"
           color="primary"
           :icon="createAction.icon ?? 'i-lucide-plus'"
-          :label="createAction.label ?? 'Create'"
+          :label="createAction.label ?? t('Create')"
           size="xs"
           variant="soft"
           @click="visitAction(createAction)"
         />
-        <UTooltip v-if="manager.records_url" text="Refresh">
+        <UTooltip v-if="manager.records_url" :text="t('Refresh')">
           <UButton
-            aria-label="Refresh"
+            :aria-label="t('Refresh')"
             color="neutral"
             icon="i-lucide-refresh-cw"
             :loading="isRefreshing"
@@ -233,7 +234,7 @@ function recordIsSelected(record: RelationRecordShape): boolean {
       v-if="refreshFailed"
       color="error"
       icon="i-lucide-circle-x"
-      title="Could not load relation"
+      :title="t('Could not load relation')"
       variant="subtle"
     />
 
@@ -252,9 +253,9 @@ function recordIsSelected(record: RelationRecordShape): boolean {
         />
         <span class="relation-record__title">{{ record.title }}</span>
         <div class="relation-record__actions">
-          <UTooltip v-if="record.links?.detail" text="Open">
+          <UTooltip v-if="record.links?.detail" :text="t('Open')">
             <UButton
-              aria-label="Open"
+              :aria-label="t('Open')"
               color="neutral"
               icon="i-lucide-eye"
               size="xs"
@@ -263,9 +264,9 @@ function recordIsSelected(record: RelationRecordShape): boolean {
               @click="openRecord(record, 'detail')"
             />
           </UTooltip>
-          <UTooltip v-if="record.links?.edit" text="Edit">
+          <UTooltip v-if="record.links?.edit" :text="t('Edit')">
             <UButton
-              aria-label="Edit"
+              :aria-label="t('Edit')"
               color="neutral"
               icon="i-lucide-pencil"
               size="xs"
@@ -279,9 +280,9 @@ function recordIsSelected(record: RelationRecordShape): boolean {
             color="warning"
             :disabled="isMutating"
             icon="i-lucide-unlink"
-            label="Detach"
-            message="Detach this record?"
-            submit-label="Detach"
+            :label="t('Detach')"
+            :message="t('Detach this record?')"
+            :submit-label="t('Detach')"
             @confirm="detachRecord(record)"
           />
         </div>
@@ -291,9 +292,9 @@ function recordIsSelected(record: RelationRecordShape): boolean {
     <UAlert
       v-else
       color="neutral"
-      :description="manager.empty_state?.description ?? 'No related records are selected.'"
+      :description="manager.empty_state?.description ?? t('No related records are selected.')"
       icon="i-lucide-list"
-      :title="manager.empty_state?.title ?? 'No related records'"
+      :title="manager.empty_state?.title ?? t('No related records')"
       variant="subtle"
     />
 
@@ -304,7 +305,7 @@ function recordIsSelected(record: RelationRecordShape): boolean {
       <UButton
         color="neutral"
         icon="i-lucide-list-plus"
-        label="Load more"
+        :label="t('Load more')"
         :loading="isRefreshing"
         size="xs"
         variant="ghost"
@@ -320,9 +321,9 @@ function recordIsSelected(record: RelationRecordShape): boolean {
         color="warning"
         :disabled="isMutating"
         icon="i-lucide-unlink"
-        label="Detach selected"
-        message="Detach selected records?"
-        submit-label="Detach"
+        :label="t('Detach selected')"
+        :message="t('Detach selected records?')"
+        :submit-label="t('Detach')"
         @confirm="detachSelected"
       />
     </div>
@@ -340,21 +341,21 @@ function recordIsSelected(record: RelationRecordShape): boolean {
         :items="attachItems"
         :loading="attachIsLoading"
         :model-value="attachValue"
-        placeholder="Select record"
+        :placeholder="t('Select record')"
         :reset-search-term-on-blur="false"
-        :search-input="{ autocomplete: 'off', icon: 'i-lucide-search', placeholder: 'Search' }"
+        :search-input="{ autocomplete: 'off', icon: 'i-lucide-search', placeholder: t('Search') }"
         value-key="value"
         @update:model-value="attachValue = $event"
       >
         <template v-if="attachLoadFailed" #empty>
-          Could not load records.
+          {{ t('Could not load records.') }}
         </template>
         <template v-if="attachHasMore" #content-bottom>
           <div class="relation-picker__more">
             <UButton
               block
               color="neutral"
-              label="Load more"
+              :label="t('Load more')"
               :loading="attachIsLoadingMore"
               size="xs"
               variant="ghost"
@@ -366,7 +367,7 @@ function recordIsSelected(record: RelationRecordShape): boolean {
       <UButton
         :disabled="isMutating || !hasRelationValue(attachValue)"
         icon="i-lucide-link"
-        label="Attach"
+        :label="t('Attach')"
         :loading="isMutating"
         size="sm"
         variant="soft"
@@ -378,7 +379,7 @@ function recordIsSelected(record: RelationRecordShape): boolean {
       v-if="syncEnabled && !canSync && !isRefreshing && !refreshFailed"
       color="neutral"
       variant="subtle"
-      description="Load all related records before syncing."
+      :description="t('Load all related records before syncing.')"
     />
     <div
       v-if="canSync"
@@ -394,21 +395,21 @@ function recordIsSelected(record: RelationRecordShape): boolean {
         :loading="syncIsLoading"
         :model-value="syncValues"
         multiple
-        placeholder="Select records"
+        :placeholder="t('Select records')"
         :reset-search-term-on-blur="false"
-        :search-input="{ autocomplete: 'off', icon: 'i-lucide-search', placeholder: 'Search' }"
+        :search-input="{ autocomplete: 'off', icon: 'i-lucide-search', placeholder: t('Search') }"
         value-key="value"
         @update:model-value="syncValues = Array.isArray($event) ? $event : []"
       >
         <template v-if="syncLoadFailed" #empty>
-          Could not load records.
+          {{ t('Could not load records.') }}
         </template>
         <template v-if="syncHasMore" #content-bottom>
           <div class="relation-picker__more">
             <UButton
               block
               color="neutral"
-              label="Load more"
+              :label="t('Load more')"
               :loading="syncIsLoadingMore"
               size="xs"
               variant="ghost"
@@ -421,9 +422,9 @@ function recordIsSelected(record: RelationRecordShape): boolean {
         color="warning"
         :disabled="isMutating"
         icon="i-lucide-list-checks"
-        label="Sync"
-        message="Sync selected records?"
-        submit-label="Sync"
+        :label="t('Sync')"
+        :message="t('Sync selected records?')"
+        :submit-label="t('Sync')"
         @confirm="submitSync"
       />
     </div>

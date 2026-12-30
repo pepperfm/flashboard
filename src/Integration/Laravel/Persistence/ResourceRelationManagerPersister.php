@@ -19,6 +19,7 @@ use Pepperfm\Flashboard\Core\Relations\RelationManagerDefinition;
 use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationManagerMetadata;
 use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationManagerMetadataResolver;
 use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationQueryModifier;
+use Pepperfm\Flashboard\Support\PanelText;
 
 #[Singleton]
 final readonly class ResourceRelationManagerPersister
@@ -150,7 +151,7 @@ final readonly class ResourceRelationManagerPersister
 
                 if ($actualKeys !== $expectedKeys) {
                     throw \Illuminate\Validation\ValidationException::withMessages([
-                        'related' => ['Relation membership changed. Refresh the records before syncing.'],
+                        'related' => [PanelText::get('membership_changed')],
                     ]);
                 }
             }

@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import { router } from '@inertiajs/vue3'
 import { useToast } from '@nuxt/ui/composables'
 import { ref, watch } from 'vue'
-import { actionEndpoint, actionOutcome, actionState } from './actionRequests'
+import { actionEndpoint, actionOutcome, actionState } from '@/components/flashboard/actionRequests'
 import FormNodeRenderer from '@/components/flashboard/forms/renderers/FormNodeRenderer.vue'
 import type { FormFieldShape, FormNodeShape } from '@/components/flashboard/forms/renderers/resolveFormFieldRenderer'
 
@@ -66,7 +67,7 @@ watch(() => props.action, async (action, _, onCleanup) => {
     state.value = actionState(result.defaults)
     prepared.value = true
   } catch {
-    if (!controller.signal.aborted) message.value = 'Action form could not be loaded.'
+    if (!controller.signal.aborted) message.value = t('Action form could not be loaded.')
   } finally {
     if (!controller.signal.aborted) loading.value = false
   }
@@ -116,7 +117,7 @@ async function submit(): Promise<void> {
       router.reload()
     }
   } catch {
-    message.value = 'Action request failed. Retry only if the operation is safe to repeat.'
+    message.value = t('Action request failed. Retry only if the operation is safe to repeat.')
   } finally {
     pending.value = false
   }
@@ -126,14 +127,14 @@ async function submit(): Promise<void> {
 <template>
   <UModal
     :open="!!action"
-    :title="action?.modal ?? action?.label ?? action?.key ?? 'Action'"
-    :description="action?.modal_description ?? (action?.requires_confirmation ? 'Confirm this action to continue.' : undefined)"
+    :title="action?.modal ?? action?.label ?? action?.key ?? t('Action')"
+    :description="action?.modal_description ?? (action?.requires_confirmation ? t('Confirm this action to continue.') : undefined)"
     :dismissible="!pending"
     :close="!pending"
     @update:open="(open: boolean) => { if (!open) close() }"
   >
     <template #body>
-      <p v-if="loading" role="status">Loading action…</p>
+      <p v-if="loading" role="status">{{ t('Loading action…') }}</p>
       <UAlert v-if="message" color="error" variant="subtle" :title="message" class="mb-3" />
       <UForm v-if="prepared" :state="state" :disabled="pending" class="grid gap-4" @submit.prevent="submit">
         <FormNodeRenderer
@@ -145,8 +146,8 @@ async function submit(): Promise<void> {
           @update:field="(fieldKey, value) => state[fieldKey] = value"
         />
         <div class="flex justify-end gap-2">
-          <UButton type="button" color="neutral" variant="ghost" :disabled="pending" @click="close">Cancel</UButton>
-          <UButton type="submit" :loading="pending" :disabled="pending">Continue</UButton>
+          <UButton type="button" color="neutral" variant="ghost" :disabled="pending" @click="close">{{ t('Cancel') }}</UButton>
+          <UButton type="submit" :loading="pending" :disabled="pending">{{ t('Continue') }}</UButton>
         </div>
       </UForm>
     </template>

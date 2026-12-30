@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Pepperfm\Flashboard\Core\Tables\Actions;
 
 use Pepperfm\Flashboard\Contracts\Tables\TableActionContract;
+use Pepperfm\Flashboard\Support\PanelText;
 
 final class TableAction implements TableActionContract
 {
@@ -55,7 +56,7 @@ final class TableAction implements TableActionContract
     public static function view(): static
     {
         return static::make(self::KEY_VIEW)
-            ->label('View')
+            ->label(PanelText::get('view'))
             ->icon('i-lucide-eye')
             ->method(self::METHOD_GET)
             ->kind(self::KIND_BUILT_IN);
@@ -64,7 +65,7 @@ final class TableAction implements TableActionContract
     public static function edit(): static
     {
         return static::make(self::KEY_EDIT)
-            ->label('Edit')
+            ->label(PanelText::get('edit'))
             ->icon('i-lucide-pencil')
             ->method(self::METHOD_GET)
             ->kind(self::KIND_BUILT_IN);
@@ -73,7 +74,7 @@ final class TableAction implements TableActionContract
     public static function delete(): static
     {
         return static::make(self::KEY_DELETE)
-            ->label('Delete')
+            ->label(PanelText::get('delete'))
             ->icon('i-lucide-trash-2')
             ->color('error')
             ->method(self::METHOD_DELETE)

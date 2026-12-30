@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { normalizeNumberInputValue } from './numberInputValue'
+import { normalizeNumberInputValue } from '@/components/flashboard/forms/fields/numberInputValue'
 
 const props = withDefaults(defineProps<{
   disabled?: boolean

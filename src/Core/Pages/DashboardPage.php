@@ -6,6 +6,7 @@ namespace Pepperfm\Flashboard\Core\Pages;
 
 use Pepperfm\Flashboard\Contracts\Pages\Page;
 use Pepperfm\Flashboard\Contracts\Pages\PageType;
+use Pepperfm\Flashboard\Support\PanelText;
 
 final class DashboardPage extends Page
 {
@@ -16,7 +17,7 @@ final class DashboardPage extends Page
 
     public static function title(): string
     {
-        return 'Dashboard';
+        return PanelText::get('dashboard');
     }
 
     public static function type(): PageType

@@ -2,11 +2,12 @@
 
 ## Preparing a source release (maintainers)
 
-This beta package keeps compiled assets in Git; CI verifies the PHP and frontend distribution. Before committing a release, run the frontend checks and rebuild the package distribution locally:
+This beta package keeps compiled assets in Git. CI verifies the PHP and frontend distribution. Follow the [release checks](releases.md) to prepare Playwright. Before committing a release, run the frontend checks and rebuild the package distribution locally:
 
 ```sh
 bun install --frozen-lockfile
 bun run dist:prepare
+bun run test:browser
 git add -A public/build
 ```
 
@@ -93,6 +94,12 @@ those copies override package views until removed or updated. Do not delete
 customized views blindly.
 
 The host application does not need to add Flashboard's Vue, Inertia, or Nuxt UI dependencies to its own frontend build. Those dependencies belong to the package build. Tagged distributions ship the compiled assets; the host only needs a JS toolchain when explicitly building from source without those assets.
+
+## Panel language and validation
+
+Set the Laravel locale to `en` or `ru` before rendering the panel. The package Blade shell sets the document language. Vue uses it for the login form, navigation, tables, dialogs, relations and other built-in controls. English is the default. Reload the page after changing the language. Override server messages in `lang/vendor/flashboard/{locale}/panel.php` and relation empty states in `lang/vendor/flashboard/{locale}/relations.php`. Provide resource labels, application messages and Laravel validation translations in the host.
+
+Panel forms display Laravel validation errors even if the host only uses the standard `web` middleware group. If the host already shares an Inertia `errors` prop, Flashboard preserves it.
 
 ## Configure Flashboard
 

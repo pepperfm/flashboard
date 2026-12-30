@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import { router } from '@inertiajs/vue3'
 import { computed } from 'vue'
-import type { MetricItem, MetricsPayload } from './types'
-import { isScalarMetric } from './metricValue'
-import FBMetricCard from './FBMetricCard.vue'
-import { dashboardGroups, type MetricsMode } from './metricsLayout'
+import type { MetricItem, MetricsPayload } from '@/components/flashboard/metrics/types'
+import { isScalarMetric } from '@/components/flashboard/metrics/metricValue'
+import FBMetricCard from '@/components/flashboard/metrics/FBMetricCard.vue'
+import { dashboardGroups, type MetricsMode } from '@/components/flashboard/metrics/metricsLayout'
 
 const props = withDefaults(defineProps<{
   metrics: MetricsPayload
@@ -56,10 +57,10 @@ function changePeriod(days: number) {
 </script>
 
 <template>
-  <section v-if="metrics.items.length" class="grid gap-4" :aria-label="mode === 'dashboard' ? 'Dashboard metrics' : 'Resource metrics'">
+  <section v-if="metrics.items.length" class="grid gap-4" :aria-label="mode === 'dashboard' ? t('Dashboard metrics') : t('Resource metrics')">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <h2 class="text-base font-semibold text-highlighted">Metrics</h2>
-      <div v-if="hasTrends" class="flex items-center gap-1" aria-label="Metrics time range">
+      <h2 class="text-base font-semibold text-highlighted">{{ t('Metrics') }}</h2>
+      <div v-if="hasTrends" class="flex items-center gap-1" :aria-label="t('Metrics time range')">
         <UButton
           v-for="days in periods"
           :key="days"
@@ -69,7 +70,7 @@ function changePeriod(days: number) {
           :variant="metrics.period_days === days ? 'soft' : 'ghost'"
           @click="changePeriod(days)"
         >
-          {{ days }} days
+          {{ days }} {{ t('days') }}
         </UButton>
       </div>
     </div>

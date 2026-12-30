@@ -233,6 +233,20 @@ final readonly class ResourceManager
             . implode("\n", $detail)
             . "\n        ]);\n    }\n";
 
+        $actions = [];
+        if ($detail !== []) {
+            $actions[] = '            TableAction::view(),';
+        }
+        if (!$readOnly) {
+            $actions[] = '            EditAction::make(),';
+        }
+        if ($delete) {
+            $actions[] = '            DeleteAction::make(),';
+        }
+        $actionsMethod = $actions === [] ? ''
+            : "\n    public static function actions(): array\n    {\n        return [\n"
+                . implode("\n", $actions) . "\n        ];\n    }\n";
+
         $manifest = [
             'resource' => $resource,
             'model' => $modelClass,
@@ -266,6 +280,7 @@ final readonly class ResourceManager
             . "use Pepperfm\\Flashboard\\Core\\Tables\\Filters\\InputFilter;\n"
             . "use Pepperfm\\Flashboard\\Core\\Tables\\Actions\\EditAction;\n"
             . "use Pepperfm\\Flashboard\\Core\\Tables\\Actions\\DeleteAction;\n"
+            . ($detail === [] ? '' : "use Pepperfm\\Flashboard\\Core\\Tables\\Actions\\TableAction;\n")
             . "use Pepperfm\\Flashboard\\Core\\Forms\\Fields\\TextInput;\n"
             . "use Pepperfm\\Flashboard\\Core\\Forms\\Fields\\Textarea;\n"
             . "use Pepperfm\\Flashboard\\Core\\Forms\\Fields\\NumberInput;\n"
@@ -292,9 +307,7 @@ final readonly class ResourceManager
             . $detailMethod
             . $relationsMethod
             . $metricsMethod
-            . ($readOnly ? '' : "\n    public static function actions(): array\n    {\n        return [\n            EditAction::make(),"
-            . ($delete ? "\n            DeleteAction::make()," : '')
-            . "\n        ];\n    }\n") . "}\n";
+            . $actionsMethod . "}\n";
 
         $unsigned = $source;
         $fingerprint = hash('sha256', $unsigned);

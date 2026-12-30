@@ -47,7 +47,7 @@ final class ResourceSecurityHardeningTest extends TestCase
             $table->string('secret');
         });
 
-        $gate = $this->createMock(Gate::class);
+        $gate = $this->createStub(Gate::class);
         $gate->method('getPolicyFor')->willReturn(new \stdClass());
         $gate->method('forUser')->willReturnSelf();
         $gate->method('allows')->willReturnCallback(
@@ -142,9 +142,9 @@ final class ResourceSecurityHardeningTest extends TestCase
 
     private function authenticator(): PanelAuthenticator
     {
-        $guard = $this->createMock(StatefulGuard::class);
+        $guard = $this->createStub(StatefulGuard::class);
         $guard->method('user')->willReturn(null);
-        $factory = $this->createMock(Factory::class);
+        $factory = $this->createStub(Factory::class);
         $factory->method('guard')->willReturn($guard);
 
         return new PanelAuthenticator($factory);

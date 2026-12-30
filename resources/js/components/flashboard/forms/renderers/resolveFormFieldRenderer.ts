@@ -1,6 +1,6 @@
 import type { Component } from 'vue'
-import type { FormContainerLayoutShape, FormFieldLayoutShape } from '../layout/resolveFormLayout'
-import { formFieldRendererMap, type FormFieldRendererKey } from './FormFieldRendererMap'
+import type { FormContainerLayoutShape, FormFieldLayoutShape } from '@/components/flashboard/forms/layout/resolveFormLayout'
+import { formFieldRendererMap, type FormFieldRendererKey } from '@/components/flashboard/forms/renderers/FormFieldRendererMap'
 
 type FormOptionValue = string | number | boolean
 

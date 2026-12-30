@@ -111,6 +111,23 @@ When `actions()` is omitted, Flashboard does not render row actions for the reso
 
 The backend filters row actions per record through the resource policy. `view`, `edit`, and `delete` use Laravel `view`, `update`, and `delete` abilities respectively. Delete calls `$record->delete()`, so host application soft delete behavior is respected.
 
+### Detail navigation and narrow tables
+
+To offer a record link from a handwritten resource, define `detail()` or `infolist()` and return `TableAction::view()` from `actions()`. The server checks the record's view permission. You can omit all actions intentionally.
+
+```php
+use Pepperfm\Flashboard\Core\Tables\Actions\TableAction;
+
+public static function actions(): array
+{
+    return [TableAction::view()];
+}
+```
+
+At a table container width of 40rem or less, each row shows labels beside wrapping values. Sort buttons stay above the records and row actions wrap below the fields. Wider tables scroll horizontally when the columns require more space.
+
+For a static single select, choose All to clear that filter. Search and other filters stay active. The reset option uses a null value in the UI and removes the query parameter. Zero and false are valid filter values.
+
 ## Query Behavior
 
 `ResourceListDataSource` currently supports:
@@ -332,7 +349,7 @@ Native UUID columns use bound equality for full UUID values. Partial or invalid 
 
 PostgreSQL search resolves qualified columns against the actual query tables and named aliases. Ambiguous or unknown derived-table columns are skipped rather than guessed. Schema metadata is cached for the current request.
 
-### Related text fields (development)
+### Related text fields (since 0.4.0)
 
 ```php
 TextColumn::make('user.name', 'User')->searchable()->sortable();

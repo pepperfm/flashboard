@@ -1,14 +1,15 @@
-import type { Component } from 'vue'
-import FBCheckbox from '../fields/FBCheckbox.vue'
-import FBDateInput from '../fields/FBDateInput.vue'
-import FBFileUpload from '../fields/FBFileUpload.vue'
-import FBInput from '../fields/FBInput.vue'
-import FBRelationMultiSelect from '../fields/FBRelationMultiSelect.vue'
-import FBRelationSelect from '../fields/FBRelationSelect.vue'
-import FBRichText from '../fields/FBRichText.vue'
-import FBSelect from '../fields/FBSelect.vue'
-import FBSwitch from '../fields/FBSwitch.vue'
-import FBTextarea from '../fields/FBTextarea.vue'
+import { defineAsyncComponent, type Component } from 'vue'
+import FBCheckbox from '@/components/flashboard/forms/fields/FBCheckbox.vue'
+import FBDateInput from '@/components/flashboard/forms/fields/FBDateInput.vue'
+import FBFileUpload from '@/components/flashboard/forms/fields/FBFileUpload.vue'
+import FBInput from '@/components/flashboard/forms/fields/FBInput.vue'
+import FBRelationMultiSelect from '@/components/flashboard/forms/fields/FBRelationMultiSelect.vue'
+import FBRelationSelect from '@/components/flashboard/forms/fields/FBRelationSelect.vue'
+import FBSelect from '@/components/flashboard/forms/fields/FBSelect.vue'
+import FBSwitch from '@/components/flashboard/forms/fields/FBSwitch.vue'
+import FBTextarea from '@/components/flashboard/forms/fields/FBTextarea.vue'
+
+const FBRichText = defineAsyncComponent(() => import('@/components/flashboard/forms/fields/FBRichText.vue'))
 
 export const formFieldRendererMap = {
   checkbox: FBCheckbox,

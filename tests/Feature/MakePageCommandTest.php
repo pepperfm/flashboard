@@ -44,9 +44,7 @@ final class MakePageCommandTest extends TestCase
     {
         $reflection = new \ReflectionClass(MakePageCommand::class);
         $defaultName = $reflection->getMethod('defaultComponentName');
-        $defaultName->setAccessible(true);
         $validName = $reflection->getMethod('isValidComponentName');
-        $validName->setAccessible(true);
         $command = $reflection->newInstanceWithoutConstructor();
 
         $this->assertSame('review-queue', $defaultName->invoke($command, 'ReviewQueuePage'));
@@ -63,7 +61,6 @@ final class MakePageCommandTest extends TestCase
         try {
             $reflection = new \ReflectionClass(MakePageCommand::class);
             $method = $reflection->getMethod('writeComponentEntry');
-            $method->setAccessible(true);
             $command = $reflection->newInstanceWithoutConstructor();
 
             $filesystem->ensureDirectoryExists($directory);
@@ -98,7 +95,6 @@ final class MakePageCommandTest extends TestCase
     {
         $reflection = new \ReflectionClass(MakePageCommand::class);
         $method = $reflection->getMethod('renderStub');
-        $method->setAccessible(true);
         $command = $reflection->newInstanceWithoutConstructor();
 
         return (string) $method->invoke(

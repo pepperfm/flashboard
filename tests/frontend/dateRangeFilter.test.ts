@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { writeDateRangeQuery } from '../../resources/js/components/flashboard/table/dateRangeFilter'
+import { writeDateRangeQuery } from '@/components/flashboard/table/dateRangeFilter'
 
 test('range updates preserve other filters and reset pagination', () => {
   const url = new URL('https://example.test/?page=5&filters[status]=draft&filters[period]=old')

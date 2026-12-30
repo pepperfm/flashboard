@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import {
   resolveFormContainerLayout,
   resolveFormItemLayout,
-} from '../../resources/js/components/flashboard/forms/layout/resolveFormLayout'
+} from '@/components/flashboard/forms/layout/resolveFormLayout'
 
 test('form grids apply responsive columns and clamp field spans', () => {
   const grid = resolveFormContainerLayout({

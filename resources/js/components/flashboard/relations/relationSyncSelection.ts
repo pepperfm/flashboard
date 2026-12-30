@@ -1,5 +1,5 @@
-import type { RelationManagerPayload, RelationOptionShape, RelationRecordShape, RelationScalarValue } from './types'
-import { hasRelationValue } from './types'
+import type { RelationManagerPayload, RelationOptionShape, RelationRecordShape, RelationScalarValue } from '@/components/flashboard/relations/types'
+import { hasRelationValue } from '@/components/flashboard/relations/types'
 
 export function relationSyncKeys(relation: RelationManagerPayload): RelationScalarValue[] | null {
   if (relation.pagination?.has_more) {

@@ -1,7 +1,8 @@
+import { isRussian, t } from '@/locale'
 import { router } from '@inertiajs/vue3'
 import { computed, onScopeDispose, reactive, ref, watch, type ComputedRef } from 'vue'
-import { isDateRange, writeDateRangeQuery, type DateRangeValue } from './dateRangeFilter'
-import type { TableColumnShape, TableFilterModelValue, TableFilterOptionShape, TableFilterOptionValue, TableFilterShape, TableSortDirection, TableStateDataset } from './types'
+import { isDateRange, writeDateRangeQuery, type DateRangeValue } from '@/components/flashboard/table/dateRangeFilter'
+import type { TableColumnShape, TableFilterModelValue, TableFilterOptionShape, TableFilterOptionValue, TableFilterShape, TableSortDirection, TableStateDataset } from '@/components/flashboard/table/types'
 
 const TABLE_INPUT_FILTER_AUTOSUBMIT_DELAY_MS = 1000
 
@@ -271,17 +272,9 @@ export function useTableState(
           value,
         }))
 
-    if (filter.multiple === true) {
-      return normalizedOptions
-    }
-
-    return [
-      {
-        label: `All ${filter.label ?? filter.key}`,
-        value: '',
-      },
-      ...normalizedOptions,
-    ]
+    // Reka reserves the empty string for clearing the model. Keep 0 and false selectable.
+    const items = normalizedOptions.filter(option => tableFilterScalarHasValue(option.value))
+    return filter.multiple === true ? items : [{ label: t('All'), value: null }, ...items]
   }
 
   function searchableTableFilterOptions(filter: TableFilterShape): TableFilterOptionShape[] {
@@ -314,7 +307,7 @@ export function useTableState(
     })
 
     if (selectedLabels.length > 2) {
-      return `${selectedLabels.length} selected`
+      return isRussian ? `${t('selected')} · ${selectedLabels.length}` : `${selectedLabels.length} selected`
     }
 
     return selectedLabels.join(', ')

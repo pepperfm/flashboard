@@ -52,6 +52,10 @@ Tagged releases include prebuilt frontend assets, which the installer publishes 
 
 For security, define a Laravel Gate ability named `accessFlashboard` in the host app. No authenticated user is allowed into the panel until that Gate is defined and grants access. See [installation and access](docs/installation.md#access).
 
+## Package verification
+
+See [release checks](docs/releases.md) for PHP, PostgreSQL, Bun and Playwright setup. The [0.6.2 upgrade notes](docs/upgrading.md) cover published assets, validation and generated row actions.
+
 ## AI Harness (alpha)
 
 Flashboard includes a local stdio MCP server for Codex, Claude and other coding agents. It inspects Eloquent model metadata and previews, creates or updates basic PHP Resources in the **host Laravel app**. The thirteen MCP tools can also generate basic Eloquent relationship fields/managers and incrementally add fields or relations to managed Resources using preview-first writes. They do **not** read or change business records.

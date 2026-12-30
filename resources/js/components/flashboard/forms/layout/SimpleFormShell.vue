@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import { computed } from 'vue'
 import FormFlex from '@/components/flashboard/forms/layout/FormFlex.vue'
 import FormGrid from '@/components/flashboard/forms/layout/FormGrid.vue'
@@ -53,8 +54,8 @@ function nodeError(node: FormNodeShape): string | undefined {
     <UPageCard class="form-card-shell">
       <div class="section-header">
         <div>
-          <p class="section-kicker">{{ props.mode === 'edit' ? 'Edit' : 'Create' }}</p>
-          <h3 class="section-title">{{ props.resourceName ?? 'Resource' }}</h3>
+          <p class="section-kicker">{{ props.mode === 'edit' ? t('Edit') : t('Create') }}</p>
+          <h3 class="section-title">{{ props.resourceName ?? t('Resource') }}</h3>
         </div>
       </div>
 
@@ -82,7 +83,7 @@ function nodeError(node: FormNodeShape): string | undefined {
 
         <div class="action-row">
           <UButton color="primary" :loading="props.processing" @click="emit('submit')">
-            {{ props.mode === 'edit' ? 'Save changes' : 'Create record' }}
+            {{ props.mode === 'edit' ? t('Save changes') : t('Create record') }}
           </UButton>
 
           <UButton
@@ -91,7 +92,7 @@ function nodeError(node: FormNodeShape): string | undefined {
             variant="ghost"
             @click="emit('visit', props.cancelUrl)"
           >
-            Cancel
+            {{ t('Cancel') }}
           </UButton>
         </div>
       </UForm>

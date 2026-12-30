@@ -10,6 +10,7 @@ use Pepperfm\Flashboard\UI\Notifications\NotificationCenter;
 use Pepperfm\Flashboard\UI\Overlays\OverlayFactory;
 use Pepperfm\Flashboard\UI\States\ScreenStateFactory;
 use Pepperfm\Flashboard\UI\Theme\ThemePreset;
+use Pepperfm\Flashboard\Support\PanelText;
 
 #[Singleton]
 final readonly class PanelLayoutFactory
@@ -68,12 +69,12 @@ final readonly class PanelLayoutFactory
 
         return [
             [
-                'label' => 'Signed in',
+                'label' => PanelText::get('signed_in'),
                 'href' => '#',
             ],
             [
-                'label' => 'Logout',
-                'href' => route((string) config('flashboard.route_name_prefix', 'flashboard.') . 'auth.logout'),
+                'label' => PanelText::get('logout'),
+                'href' => route(config('flashboard.route_name_prefix', 'flashboard.') . 'auth.logout'),
             ],
         ];
     }

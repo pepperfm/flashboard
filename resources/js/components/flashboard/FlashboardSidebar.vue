@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import type { DropdownMenuItem, NavigationMenuItem } from '@nuxt/ui'
 import generatedAppConfig from '#build/app.config'
 import FlashboardThemePanel from '@/components/flashboard/FlashboardThemePanel.vue'
@@ -42,7 +43,7 @@ const radius = ref<number>(resolveThemeRadius())
 
 const userLabel = computed(() => {
   if (props.user === null) {
-    return 'Operator'
+    return t('Operator')
   }
 
   return String(props.user)
@@ -73,7 +74,7 @@ function resolveNavigationIcon(icon?: string | null): string {
 const userMenuItems = computed<DropdownMenuItem[][]>(() => [
   [
     {
-      label: 'Logout',
+      label: t('Logout'),
       icon: 'i-lucide-log-out',
       color: 'error',
       onSelect: closeMenu(() => {
@@ -245,7 +246,7 @@ function applyRadius(): void {
             color="neutral"
             square
             icon="i-lucide-palette"
-            aria-label="Theme settings"
+            :aria-label="t('Theme settings')"
           />
 
           <template #content>

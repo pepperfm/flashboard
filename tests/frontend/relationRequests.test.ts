@@ -1,32 +1,33 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, mock, test } from 'bun:test'
 import { effectScope, nextTick, ref } from 'vue'
-import { useRelationOptions } from '../../resources/js/components/flashboard/relations/useRelationOptions'
-import { fetchRelationOptions, fetchRelationPayload } from '../../resources/js/components/flashboard/relations/relationRequests'
+import { useRelationOptions } from '@/components/flashboard/relations/useRelationOptions'
+import { fetchRelationOptions, fetchRelationPayload } from '@/components/flashboard/relations/relationRequests'
 
-const environment = globalThis as typeof globalThis & { window?: Window }
-const originalWindow = environment.window
+const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
 
 afterEach(() => {
-  if (originalWindow === undefined) {
-    delete environment.window
+  if (originalWindow) {
+    Object.defineProperty(globalThis, 'window', originalWindow)
   } else {
-    environment.window = originalWindow
+    Reflect.deleteProperty(globalThis, 'window')
   }
 })
 
 function installFetchMock(handler: (url: URL, init?: RequestInit) => Promise<Response>) {
-  environment.window = {
-    location: { origin: 'https://flashboard.test' },
-    fetch: async (input: RequestInfo | URL, init?: RequestInit) => handler(new URL(String(input), 'https://flashboard.test'), init),
-  } as unknown as Window
+  const request = mock(handler)
+  const origin = 'https://flashboard.test'
+  Object.defineProperty(globalThis, 'window', {
+    configurable: true,
+    value: {
+      location: { origin },
+      fetch: (input: RequestInfo | URL, init?: RequestInit) => request(new URL(String(input), origin), init),
+    },
+  })
+  return request
 }
 
 test('relation options encode pagination, trimmed search and selected values', async () => {
-  let requestedUrl: URL | null = null
-
-  installFetchMock(async (url) => {
-    requestedUrl = url
-
+  const request = installFetchMock(async () => {
     return new Response(JSON.stringify({
       items: [{ label: 'Example', value: 12 }],
       meta: { has_more: false, next_page: null },
@@ -40,18 +41,17 @@ test('relation options encode pagination, trimmed search and selected values', a
     selected: [12, 13],
   })
 
-  expect(requestedUrl?.origin).toBe('https://flashboard.test')
-  expect(requestedUrl?.searchParams.get('page')).toBe('3')
-  expect(requestedUrl?.searchParams.get('per_page')).toBe('15')
-  expect(requestedUrl?.searchParams.get('search')).toBe('example')
-  expect(requestedUrl?.searchParams.getAll('selected[]')).toEqual(['12', '13'])
+  const [[url]] = request.mock.calls
+  expect(url.origin).toBe('https://flashboard.test')
+  expect(url.searchParams.get('page')).toBe('3')
+  expect(url.searchParams.get('per_page')).toBe('15')
+  expect(url.searchParams.get('search')).toBe('example')
+  expect(url.searchParams.getAll('selected[]')).toEqual(['12', '13'])
   expect(result.items?.[0]?.value).toBe(12)
 })
 
 test('relation options omit blank search and reject HTTP failures', async () => {
-  let requestedUrl: URL | null = null
-  installFetchMock(async (url) => {
-    requestedUrl = url
+  const request = installFetchMock(async () => {
     return new Response('Denied', { status: 403 })
   })
 
@@ -61,26 +61,23 @@ test('relation options omit blank search and reject HTTP failures', async () => 
     search: '   ',
   })).rejects.toThrow('Relation options request failed.')
 
-  expect(requestedUrl?.searchParams.has('search')).toBe(false)
-  expect(requestedUrl?.searchParams.has('selected[]')).toBe(false)
+  const [[url]] = request.mock.calls
+  expect(url.searchParams.has('search')).toBe(false)
+  expect(url.searchParams.has('selected[]')).toBe(false)
 })
 
 test('relation records request JSON with session credentials', async () => {
-  let requestedUrl: URL | null = null
-  let requestedInit: RequestInit | undefined
-
-  installFetchMock(async (url, init) => {
-    requestedUrl = url
-    requestedInit = init
+  const request = installFetchMock(async () => {
     return new Response(JSON.stringify({ key: 'items', records: [] }), { status: 200 })
   })
 
   const payload = await fetchRelationPayload('/admin/relations/items')
 
-  expect(requestedUrl?.pathname).toBe('/admin/relations/items')
-  expect(requestedInit?.credentials).toBe('include')
-  expect(new Headers(requestedInit?.headers).get('Accept')).toBe('application/json')
-  expect(new Headers(requestedInit?.headers).get('X-Requested-With')).toBe('XMLHttpRequest')
+  const [[url, init]] = request.mock.calls
+  expect(url.pathname).toBe('/admin/relations/items')
+  expect(init?.credentials).toBe('include')
+  expect(new Headers(init?.headers).get('Accept')).toBe('application/json')
+  expect(new Headers(init?.headers).get('X-Requested-With')).toBe('XMLHttpRequest')
   expect(payload.records).toEqual([])
 })
 
@@ -91,10 +88,7 @@ test('relation records reject denied requests', async () => {
 })
 
 test('relation options retain valid falsy selected values', async () => {
-  let requestedUrl: URL | null = null
-
-  installFetchMock(async (url) => {
-    requestedUrl = url
+  const request = installFetchMock(async () => {
     return new Response(JSON.stringify({ items: [] }), { status: 200 })
   })
 
@@ -104,7 +98,8 @@ test('relation options retain valid falsy selected values', async () => {
     selected: [0, false],
   })
 
-  expect(requestedUrl?.searchParams.getAll('selected[]')).toEqual(['0', 'false'])
+  const [[url]] = request.mock.calls
+  expect(url.searchParams.getAll('selected[]')).toEqual(['0', 'false'])
 })
 
 test('relation picker uses separate loading states and avoids reloading a selected visible option', async () => {

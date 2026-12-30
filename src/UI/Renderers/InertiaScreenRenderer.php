@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Pepperfm\Flashboard\UI\Renderers;
 
+use Inertia\Middleware;
 use Illuminate\Container\Attributes\Singleton;
 use Pepperfm\Flashboard\Contracts\Panel\PanelDefinitionContract;
 use Pepperfm\Flashboard\UI\Contracts\ScreenRendererContract;
@@ -24,7 +25,7 @@ final class InertiaScreenRenderer implements ScreenRendererContract
         $inertia = inertia();
         $inertia->setRootView($shell->view());
 
-        return $inertia->render($shell->component(), [
+        $props = [
             'layout' => $layout,
             'panel' => [
                 'name' => $panel->name(),
@@ -35,6 +36,13 @@ final class InertiaScreenRenderer implements ScreenRendererContract
             'payload' => $payload,
             'user' => $user?->getAuthIdentifier(),
             'version' => $version,
-        ])->toResponse($request);
+        ];
+
+        // Standalone hosts may only run Laravel's web group. Keep host-provided error bags intact.
+        if (!array_key_exists('errors', $inertia->getShared())) {
+            $props['errors'] = $inertia->always(new Middleware()->resolveValidationErrors($request));
+        }
+
+        return $inertia->render($shell->component(), $props)->toResponse($request);
     }
 }

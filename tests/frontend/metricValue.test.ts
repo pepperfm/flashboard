@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import { isScalarMetric, metricValueLabel } from '../../resources/js/components/flashboard/metrics/metricValue'
-import type { MetricItem } from '../../resources/js/components/flashboard/metrics/types'
+import { isScalarMetric, metricValueLabel } from '@/components/flashboard/metrics/metricValue'
+import type { MetricItem } from '@/components/flashboard/metrics/types'
 
 const metric: MetricItem = { key: 'total', kind: 'sum', label: 'Total', resource: 'Orders', chart: 'line' }
 

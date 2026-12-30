@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { relationSyncKeys, relationSyncOptions } from '../../resources/js/components/flashboard/relations/relationSyncSelection'
+import { relationSyncKeys, relationSyncOptions } from '@/components/flashboard/relations/relationSyncSelection'
 
 test('sync is unavailable while current relation membership is paginated', () => {
   const records = [{ key: 1, title: 'First' }, { key: 2, title: 'Second' }]

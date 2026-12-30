@@ -44,7 +44,7 @@ final class {{ class }} extends Resource
     public static function actions(): array
     {
         return [
-            EditAction::make(),
+{{ view_action }}            EditAction::make(),
             DeleteAction::make(),
         ];
     }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import { computed, ref, watch } from 'vue'
 
 type ExistingFileShape = {
@@ -90,7 +91,7 @@ function undoRemoveExistingFiles() {
           variant="ghost"
         />
         <UButton
-          aria-label="Remove existing file"
+          :aria-label="t('Remove existing file')"
           color="error"
           icon="i-lucide-trash-2"
           size="xs"
@@ -106,9 +107,9 @@ function undoRemoveExistingFiles() {
       v-else-if="hasExistingFiles && isRemovingExisting"
       class="flex min-h-8 items-center justify-between gap-3 rounded-md border border-error/40 px-2 py-1 text-sm text-error"
     >
-      <span class="truncate">Existing file will be removed</span>
+      <span class="truncate">{{ t('Existing file will be removed') }}</span>
       <UButton
-        aria-label="Undo file removal"
+        :aria-label="t('Undo file removal')"
         color="neutral"
         icon="i-lucide-rotate-ccw"
         size="xs"

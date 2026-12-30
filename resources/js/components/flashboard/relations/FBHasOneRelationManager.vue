@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import { router } from '@inertiajs/vue3'
 import { computed, ref, watch } from 'vue'
 import RelationConfirmButton from '@/components/flashboard/relations/RelationConfirmButton.vue'
@@ -49,7 +50,7 @@ const replaceAction = computed(() => actionByKey('replace'))
 const canAttach = computed(() => !manager.value.read_only && attachAction.value !== undefined && selectedRecord.value === null)
 const canReplace = computed(() => !manager.value.read_only && replaceAction.value !== undefined && selectedRecord.value !== null)
 const selectDisabled = computed(() => isMutating.value || (!canAttach.value && !canReplace.value))
-const selectPlaceholder = computed(() => canReplace.value ? 'Select replacement' : 'Select record')
+const selectPlaceholder = computed(() => canReplace.value ? t('Select replacement') : t('Select record'))
 
 function actionByKey(key: string): RelationActionShape | undefined {
   return visibleActions.value.find((action) => action.key === key)
@@ -132,17 +133,17 @@ function openRecord(record: RelationRecordShape, routeKey: 'detail' | 'edit') {
       <div class="relation-manager__actions">
         <UButton
           v-if="createAction"
-          :aria-label="createAction.label ?? 'Create'"
+          :aria-label="createAction.label ?? t('Create')"
           color="primary"
           :icon="createAction.icon ?? 'i-lucide-plus'"
-          :label="createAction.label ?? 'Create'"
+          :label="createAction.label ?? t('Create')"
           size="xs"
           variant="soft"
           @click="visitAction(createAction)"
         />
-        <UTooltip v-if="manager.records_url" text="Refresh">
+        <UTooltip v-if="manager.records_url" :text="t('Refresh')">
           <UButton
-            aria-label="Refresh"
+            :aria-label="t('Refresh')"
             color="neutral"
             icon="i-lucide-refresh-cw"
             :loading="isRefreshing"
@@ -159,16 +160,16 @@ function openRecord(record: RelationRecordShape, routeKey: 'detail' | 'edit') {
       v-if="refreshFailed"
       color="error"
       icon="i-lucide-circle-x"
-      title="Could not load relation"
+      :title="t('Could not load relation')"
       variant="subtle"
     />
 
     <div v-if="selectedRecord" class="relation-record">
       <span class="relation-record__title">{{ selectedRecord.title }}</span>
       <div class="relation-record__actions">
-        <UTooltip v-if="selectedRecord.links?.detail" text="Open">
+        <UTooltip v-if="selectedRecord.links?.detail" :text="t('Open')">
           <UButton
-            aria-label="Open"
+            :aria-label="t('Open')"
             color="neutral"
             icon="i-lucide-eye"
             size="xs"
@@ -177,9 +178,9 @@ function openRecord(record: RelationRecordShape, routeKey: 'detail' | 'edit') {
             @click="openRecord(selectedRecord, 'detail')"
           />
         </UTooltip>
-        <UTooltip v-if="selectedRecord.links?.edit" text="Edit">
+        <UTooltip v-if="selectedRecord.links?.edit" :text="t('Edit')">
           <UButton
-            aria-label="Edit"
+            :aria-label="t('Edit')"
             color="neutral"
             icon="i-lucide-pencil"
             size="xs"
@@ -193,9 +194,9 @@ function openRecord(record: RelationRecordShape, routeKey: 'detail' | 'edit') {
           color="warning"
           :disabled="isMutating"
           icon="i-lucide-unlink"
-          label="Detach"
-          message="Detach this record?"
-          submit-label="Detach"
+          :label="t('Detach')"
+          :message="t('Detach this record?')"
+          :submit-label="t('Detach')"
           @confirm="detachRecord"
         />
       </div>
@@ -204,9 +205,9 @@ function openRecord(record: RelationRecordShape, routeKey: 'detail' | 'edit') {
     <UAlert
       v-else
       color="neutral"
-      :description="manager.empty_state?.description ?? 'No related record is selected.'"
+      :description="manager.empty_state?.description ?? t('No related record is selected.')"
       icon="i-lucide-circle"
-      :title="manager.empty_state?.title ?? 'No related record'"
+      :title="manager.empty_state?.title ?? t('No related record')"
       variant="subtle"
     />
 
@@ -222,19 +223,19 @@ function openRecord(record: RelationRecordShape, routeKey: 'detail' | 'edit') {
         :model-value="selectedValue"
         :placeholder="selectPlaceholder"
         :reset-search-term-on-blur="false"
-        :search-input="{ autocomplete: 'off', icon: 'i-lucide-search', placeholder: 'Search' }"
+        :search-input="{ autocomplete: 'off', icon: 'i-lucide-search', placeholder: t('Search') }"
         value-key="value"
         @update:model-value="selectedValue = $event"
       >
         <template v-if="pickerLoadFailed" #empty>
-          Could not load records.
+          {{ t('Could not load records.') }}
         </template>
         <template v-if="pickerHasMore" #content-bottom>
           <div class="relation-picker__more">
             <UButton
               block
               color="neutral"
-              label="Load more"
+              :label="t('Load more')"
               :loading="pickerIsLoadingMore"
               size="xs"
               variant="ghost"
@@ -249,16 +250,16 @@ function openRecord(record: RelationRecordShape, routeKey: 'detail' | 'edit') {
         color="warning"
         :disabled="isMutating || !hasRelationValue(selectedValue)"
         icon="i-lucide-refresh-cw"
-        label="Replace"
-        message="Replace the related record?"
-        submit-label="Replace"
+        :label="t('Replace')"
+        :message="t('Replace the related record?')"
+        :submit-label="t('Replace')"
         @confirm="submitSelection"
       />
       <UButton
         v-else
         :disabled="isMutating || !hasRelationValue(selectedValue)"
         icon="i-lucide-link"
-        label="Attach"
+        :label="t('Attach')"
         :loading="isMutating"
         size="sm"
         variant="soft"

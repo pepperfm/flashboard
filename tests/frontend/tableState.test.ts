@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { computed, effectScope, nextTick, ref } from 'vue'
-import { useTableState } from '../../resources/js/components/flashboard/table/useTableState'
-import type { TableStateDataset } from '../../resources/js/components/flashboard/table/types'
+import { useTableState } from '@/components/flashboard/table/useTableState'
+import type { TableStateDataset } from '@/components/flashboard/table/types'
 
 function setup(dataset: TableStateDataset, initial = 'https://example.test/items?page=3&filters[other]=keep') {
   const scope = effectScope()
@@ -29,6 +29,20 @@ test('table filters preserve unrelated query values, retain falsy values and res
     expect(visits[1]?.searchParams.get('filters[period][end]')).toBe('2026-04-30')
     state.resetTableFilters()
     expect([...visits[2]!.searchParams.keys()]).toEqual([])
+  } finally { scope.stop() }
+})
+
+test('a single select clears only its own filter and never renders an empty string option', () => {
+  const { scope, state, visits } = setup({}, 'https://example.test/items?filters[status]=1&filters[other]=keep&search=box')
+  const filter = { key: 'status', options: [{ value: '' }, { value: 0 }, { value: false }] }
+  try {
+    const items = state.normalizeTableFilterOptions(filter)
+    expect(items.map(item => item.value)).toEqual([null, 0, false])
+    expect(state.normalizeTableFilterOptions({ ...filter, multiple: true })).toEqual([{ value: 0 }, { value: false }])
+    state.selectTableFilterOption(filter, items[0]!.value)
+    expect(visits[0]?.searchParams.has('filters[status]')).toBe(false)
+    expect(visits[0]?.searchParams.get('filters[other]')).toBe('keep')
+    expect(visits[0]?.searchParams.get('search')).toBe('box')
   } finally { scope.stop() }
 })
 

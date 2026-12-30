@@ -10,6 +10,7 @@ use Pepperfm\Flashboard\Contracts\Resources\Resource;
 use Pepperfm\Flashboard\Core\Authorization\Visibility\ScreenAccessResolver;
 use Pepperfm\Flashboard\Integration\Laravel\Auth\PanelAuthenticator;
 use Pepperfm\Flashboard\Integration\Laravel\Persistence\ResourceRelationManagerPersister;
+use Pepperfm\Flashboard\Support\PanelText;
 
 final readonly class ResourceRelationActionController
 {
@@ -88,7 +89,7 @@ final readonly class ResourceRelationActionController
                 'exception' => $e::class,
             ]);
 
-            return back()->with('error', 'Relation action is not available.');
+            return back()->with('error', PanelText::get('relation_unavailable'));
         } catch (\Throwable $e) {
             logger()->error('Relation manager mutation failed.', [
                 'resource' => $resourceClass,
@@ -101,7 +102,7 @@ final readonly class ResourceRelationActionController
             throw $e;
         }
 
-        return back()->with('success', 'Relation updated successfully.');
+        return back()->with('success', PanelText::get('relation_updated'));
     }
 
     /**
@@ -130,8 +131,15 @@ final readonly class ResourceRelationActionController
         }
         if ($action === 'sync') {
             $expected = $request->input('expected_related');
-            if ($request->has('expected_related') && (!is_array($expected) || !array_is_list($expected) || array_any($expected, static fn(mixed $key): bool => !is_scalar($key)))) {
-                throw \Illuminate\Validation\ValidationException::withMessages(['related' => ['Invalid relation snapshot.']]);
+            if (
+                $request->has('expected_related')
+                && (
+                    !is_array($expected)
+                    || !array_is_list($expected)
+                    || array_any($expected, static fn(mixed $key): bool => !is_scalar($key))
+                )
+            ) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['related' => [PanelText::get('invalid_snapshot')]]);
             }
 
             $this->persister->sync(

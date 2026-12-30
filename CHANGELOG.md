@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.2 (unreleased)
+
+- Show server validation errors on standalone Inertia forms and retain error props supplied by the host.
+- Let users clear one static select filter without losing other filters, search or zero-valued options.
+- Stack labelled table values and wrap row actions in narrow panels. Bundle the built-in Lucide icons and load heavy components on demand.
+- Generate an authorized View action for resources with a detail screen, including read-only AI resources.
+- Use the Laravel locale for English and Russian panel controls, confirmations and feedback.
+- Refresh the development lockfiles and run dependency audits and Playwright regression tests in CI.
+
 ## 0.6.1 - 2026-12-30
 
 - Show relation labels without the technical Has one and Has many headings or redundant IDs below record titles.

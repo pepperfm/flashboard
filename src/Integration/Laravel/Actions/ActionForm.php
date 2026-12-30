@@ -8,6 +8,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Pepperfm\Flashboard\Contracts\Forms\FormContract;
+use Pepperfm\Flashboard\Support\PanelText;
 
 final readonly class ActionForm
 {
@@ -49,7 +50,7 @@ final readonly class ActionForm
         $errors = [];
         foreach ($input as $key => $value) {
             if (!array_key_exists($key, $fields) || (!is_scalar($value) && $value !== null)) {
-                $errors[$key] = 'Invalid action parameter.';
+                $errors[$key] = PanelText::get('invalid_parameter');
             }
         }
 

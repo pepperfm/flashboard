@@ -6,7 +6,7 @@ namespace Pepperfm\Flashboard;
 
 final class Flashboard
 {
-    public const string VERSION = '0.6.1';
+    public const string VERSION = '0.6.2';
 
     public const string CONFIG_NAME = 'flashboard';
 

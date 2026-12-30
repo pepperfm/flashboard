@@ -9,6 +9,8 @@
 /flashboard-docs export-ignore
 /coverage export-ignore
 /tmp export-ignore
+/tests/browser export-ignore
+/playwright.config.ts export-ignore
 /.DS_Store export-ignore
 /.env export-ignore
 /.env.* export-ignore

@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import { router } from '@inertiajs/vue3'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { fetchRelationPayload } from './relationRequests'
-import { appendTimelineRecords } from './timelineRecords'
-import type { RelationManagerPayload } from './types'
+import { fetchRelationPayload } from '@/components/flashboard/relations/relationRequests'
+import { appendTimelineRecords } from '@/components/flashboard/relations/timelineRecords'
+import type { RelationManagerPayload } from '@/components/flashboard/relations/types'
 
 const props = defineProps<{ relation: RelationManagerPayload }>()
 
@@ -81,12 +82,12 @@ async function loadMore() {
         <span v-else>{{ item.title }}</span>
       </template>
     </UTimeline>
-    <p v-else class="text-sm text-muted">{{ manager.empty_state?.description || manager.empty_state?.title || 'No related records are available yet.' }}</p>
+    <p v-else class="text-sm text-muted">{{ manager.empty_state?.description || manager.empty_state?.title || t('No related records are available yet.') }}</p>
 
     <div v-if="manager.pagination?.has_more || failed" class="mt-4 space-y-2">
-      <UAlert v-if="failed" color="error" variant="subtle" description="Could not load more records." />
+      <UAlert v-if="failed" color="error" variant="subtle" :description="t('Could not load more records.')" />
       <UButton
-        :label="failed ? 'Retry' : 'Load more'"
+        :label="failed ? t('Retry') : t('Load more')"
         icon="i-lucide-list-plus"
         color="neutral"
         variant="ghost"

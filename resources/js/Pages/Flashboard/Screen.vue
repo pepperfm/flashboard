@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { isRussian, t } from '@/locale'
 import { Head, router } from '@inertiajs/vue3'
 import FlashboardNavbar from '@/components/flashboard/FlashboardNavbar.vue'
 import FlashboardNotifications from '@/components/flashboard/FlashboardNotifications.vue'
 import FlashboardScreenContent from '@/components/flashboard/FlashboardScreenContent.vue'
 import FlashboardSidebar from '@/components/flashboard/FlashboardSidebar.vue'
 import { computed } from 'vue'
-import { en_gb } from '@nuxt/ui/locale'
+import { en_gb, ru } from '@nuxt/ui/locale'
 
 const FLASHBOARD_CURRENT_URL_KEY = 'flashboard.current_url'
 const FLASHBOARD_PREVIOUS_URL_KEY = 'flashboard.previous_url'
@@ -71,7 +72,7 @@ const navbarActions = computed<LayoutAction[]>(() => {
     return [
       {
         href: props.payload.table.dataset.routes.create,
-        label: 'Create',
+        label: t('Create'),
         icon: 'i-lucide-plus',
         behavior: 'link',
         color: 'primary',
@@ -87,7 +88,7 @@ const navbarActions = computed<LayoutAction[]>(() => {
     return [
       {
         href: props.payload.form.cancel.url,
-        label: 'Back',
+        label: t('Back'),
         icon: 'i-lucide-chevron-left',
         behavior: 'back',
         color: 'neutral',
@@ -101,7 +102,7 @@ const navbarActions = computed<LayoutAction[]>(() => {
     return [
       {
         href: props.payload.detail.routes.index,
-        label: 'Back',
+        label: t('Back'),
         icon: 'i-lucide-chevron-left',
         behavior: 'back',
         color: 'neutral',
@@ -165,7 +166,7 @@ function logout() {
 <template>
   <Head :title="props.layout.title" />
 
-  <UApp :locale="en_gb" :toaster="toaster" :tooltip="{ delayDuration: 0 }">
+  <UApp :locale="isRussian ? ru : en_gb" :toaster="toaster" :tooltip="{ delayDuration: 0 }">
     <UDashboardGroup
       storage="local"
       storage-key="flashboard"

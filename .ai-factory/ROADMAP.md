@@ -19,19 +19,21 @@
 
 - [x] **13. Resource Action Runtime Stabilization** — named routing, record/collection scope, record-aware authorization/visibility, metric enum support, typed search and relation title safety.
 - [x] **14. Parameterized Resource Actions** — existing form schema and Nuxt UI renderers, validated input, authorized context, result/feedback and retry lifecycle without host domain logic.
-- [ ] **15. Compatibility and Release** — P0: independent host upgrade and browser acceptance, reproducible CI/release gates, verified asset distribution. Target: before 0.3.0.
-- [x] **19. Panel Diagnostics and Developer Experience** — P1: shared read-only diagnostic service, Artisan doctor and actionable diagnostics. Target: 0.3.0.
-- [x] **20. AI Harness Capability and Safety** — P1: inspect arbitrary Resource definitions, capability-aware safe generation, read-only resources, enum/filter/metric DSL parity, MCP transport tests and synchronized docs. Target: 0.3.0.
-- [ ] **16. Read-only History Resource Presentation (future)** — P2: validate existing resource surfaces and policy controls, read-only nested history and user/event/date range filters; add only missing composable presentation capabilities. Target: 0.4.0.
-- [ ] **17. Structured JSON Detail Presentation (future)** — P2: safe escaped structured values, nested objects/arrays and long content with sensible limits; reuse detail renderer, no audit-specific storage. Target: 0.4.0.
-- [ ] **18. Timeline Presentation (future)** — P2, conditional on host use case: generic ordered event rendering with timestamps, labels and optional metadata, scoped/paginated through existing resource data surfaces; no audit/event collection in package. Target: 0.4.0.
-- [ ] **21. Scoped Analytics and Date Ranges** — P2: explicit date-range filter, sum/average and custom metric resolver with scoped query and numeric semantics. Target: 0.4.0.
-- [ ] **22. Runtime Maintainability** — ongoing, P1/P2: resolve existing static analysis debt, incrementally separate frontend screen and large data-source responsibilities without changing public contracts.
-- [ ] **23. Stable Beta Readiness** — P1: compatibility matrix, documented supported stack, performance/security regression gates and lean release process. Target: 0.5.0; 1.0 only after evidence.
+- [ ] **15. Compatibility and Release** — package CI includes database, asset, dependency and browser checks. Complete the independent upgrade and production acceptance matrix before stable beta.
+- [x] **16. Read-only History Resource Presentation** — read-only resource routes and related history delivered in 0.4.0. Generated read-only infolists gain a View action in 0.6.2.
+- [x] **17. Structured JSON Detail Presentation** — bounded, escaped JSON detail entries with controlled copy behavior in 0.4.0.
+- [x] **18. Timeline Presentation** — scoped, ordered, paginated, read-only relation timeline in 0.4.0.
+- [x] **19. Panel Diagnostics and Developer Experience** — shared read-only diagnostics and Artisan doctor.
+- [x] **20. AI Harness Capability and Safety** — inspection, read-only generation, enums, filters, metrics and transport tests.
+- [x] **21. Scoped Analytics and Date Ranges** — UTC ranges and scoped sum/average released in 0.3.1. The conditional custom resolver was deferred after validating the existing scopes.
+- [ ] **22. Runtime Maintainability** — list, table, form and action responsibilities separated. Continue targeted refactoring and action retry/race tests.
+- [ ] **23. Stable Beta Readiness** — wider compatibility evidence, production validation and release review remain open.
 
-## Execution sequence and plan index
+## Release status and plan index
 
-Baseline: 0.4.0 published (30f7f62, 2026-11-26; master and tag CI succeeded). B–E implementation delivered; manual production browser acceptance for D/E explicitly deferred by user. A remains open for comprehensive browser automation. F (Runtime Maintainability) is in progress directly on master; retain open acceptance items until evidenced. Local release checks: 334 PHP tests (5 skipped), PHPStan clean, 22 frontend tests, TypeScript, Vite and asset manifest passed. Checkpoint 1 committed on master (cb9c7ca); local performance/security gates completed (339 PHP tests with PostgreSQL, no skips, PHPStan and composer audit clean). Independent server-side Laravel install/upgrade smoke passed; candidate master CI passed (f1a5f3c); 0.5.0 release authorized before production browser acceptance. Consumer lock files are unaffected; no consumer deployment authorized.
+Latest published package in this checkout is 0.6.1. The 0.6.2 candidate addresses validation feedback, generated detail links, clearable filters, mobile tables and English/Russian UI. Local browser coverage now includes a disposable host, compiled assets, an AI-generated resource and a 390 px touch viewport. See [the release checklist](../docs/beta-checklist.md) for the scope of validation.
+
+Checked feature milestones indicate delivered scope. The production acceptance deferred for analytics and history is tracked under 15 and 23. The plan index below records original targets. It does not imply publication of the current candidate.
 
 | Order | Target | Milestones | Plan | Dependency |
 |---|---|---|---|---|
@@ -42,11 +44,11 @@ Baseline: 0.4.0 published (30f7f62, 2026-11-26; master and tag CI succeeded). B�
 | E | 0.4.0 | 16, 17, 18 | plans/feature-history-presentation.md | D date range; actual playground need |
 | F | Ongoing / 0.5.0 | 22, 23 | plans/refactor-runtime-stability.md | A early PHPStan; incremental during B–E; final gate after E |
 
-Version targets are proposals, not automatic releases. Do not mark any milestone done from a tag alone. Run A first; begin targeted refactoring only when it reduces a proven problem or supports the current slice. Re-evaluate the timeline after a real read-only history resource; if existing components suffice, document that instead of adding a new renderer.
+The local implementation plans are ignored by Git. Record release evidence in the tracked checklist. A tag alone does not close an acceptance item.
 
 ### Global scope and gates
 
-- PHP 8.5+, Laravel 13, Inertia 3, Vue 3, Nuxt UI 4, Bun (composer.json/package.json are authoritative). Historical context files mentioning PHP 8.4 need correction as part of A.
+- PHP 8.5+, Laravel 13, Inertia 3, Vue 3, Nuxt UI 4, Bun (composer.json/package.json are authoritative). See the published compatibility scope in `docs/installation.md`.
 - Preserve host-owned policies, tenant scopes, Eloquent queries, domain actions and audit storage. No mandatory DB schema, queue, AI provider, runtime chatbot, remote write MCP, generic SQL executor or arbitrary PHP generation.
 - Keep existing public interfaces and schema version compatible; additive contracts preferred. Do not make optional capabilities mandatory.
 - Tests mandatory, minimal logging (unexpected WARN/ERROR only, no business record content/secrets), docs checkpoint mandatory including companion docs MCP/raw routes, Nuxt UI MCP for component decisions.
@@ -370,4 +372,9 @@ Compatibility checks:
 | Legacy: Authorization, Tenant Scope And Failure Policy | 2026-05-29 |
 | Legacy: Documentation, Examples And MCP Surface | 2026-05-29 |
 | Legacy: QA And Compatibility Gates | 2026-05-29 |
+| 16. Read-only History Resource Presentation | 2026-11-26 |
+| 17. Structured JSON Detail Presentation | 2026-11-26 |
+| 18. Timeline Presentation | 2026-11-26 |
 | 19. Panel Diagnostics and Developer Experience | 2026-11-26 |
+| 20. AI Harness Capability and Safety | 2026-11-26 |
+| 21. Scoped Analytics and Date Ranges | 2026-11-26 |

@@ -1,5 +1,20 @@
 # Upgrading
 
+## 0.6.2 (release candidate)
+
+After updating the Composer package, refresh the panel assets and check the installation.
+
+```bash
+php artisan vendor:publish --tag=flashboard-assets --force
+php artisan flashboard:doctor
+```
+
+The screen schema stays at `2026-03-v1`. No database migration or global Inertia middleware is required. On a standalone host, submit an invalid form and check that the error appears next to the field. Hosts that already share Inertia errors keep their own error props.
+
+Existing resource files stay unchanged. For handwritten resources, add `TableAction::view()` to `actions()` if the table should link to the detail screen. For an AI-managed resource, retrieve the verified spec and preview a full update to pick up the generated View action. Only apply the reviewed diff with fresh hashes and explicit approval. The View action still requires record access. Read-only resources keep their mutation routes disabled.
+
+Built-in controls follow the document language. If your application overrides the package Blade view, keep the `lang` attribute in sync with the Laravel locale. The host supplies resource labels, domain messages and Laravel validation translations.
+
 ## 0.6.1
 
 Refresh the bundled panel assets with `php artisan vendor:publish --tag=flashboard-assets --force` after updating Composer. No database migration is needed. Relation keys remain available for actions and links. The screen envelope remains `2026-03-v1`.

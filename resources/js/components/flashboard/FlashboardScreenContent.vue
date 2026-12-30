@@ -1,25 +1,17 @@
 <script setup lang="ts">
+import { isRussian, t } from '@/locale'
 import { router, useForm } from '@inertiajs/vue3'
 import { useToast } from '@nuxt/ui/composables'
-import FBActionDialog from '@/components/flashboard/FBActionDialog.vue'
 import FBCustomPageRenderer from '@/components/flashboard/custom-pages/FBCustomPageRenderer.vue'
 import FBJsonEntry from '@/components/flashboard/detail/FBJsonEntry.vue'
-import FBMetrics from '@/components/flashboard/metrics/FBMetrics.vue'
 import type { MetricsPayload } from '@/components/flashboard/metrics/types'
-import FBTimeline from '@/components/flashboard/relations/FBTimeline.vue'
-import FBHasManyRelationManager from '@/components/flashboard/relations/FBHasManyRelationManager.vue'
-import FBHasOneRelationManager from '@/components/flashboard/relations/FBHasOneRelationManager.vue'
-import SimpleFormShell from '@/components/flashboard/forms/layout/SimpleFormShell.vue'
-import DatePickerFilter from '@/components/flashboard/table/DatePickerFilter.vue'
-import DateRangePickerFilter from '@/components/flashboard/table/DateRangePickerFilter.vue'
 import type { TableColumnShape, TableStateDataset, TableSortDirection } from '@/components/flashboard/table/types'
 import { useTableState } from '@/components/flashboard/table/useTableState'
-import LazySelectFilter from '@/components/flashboard/table/LazySelectFilter.vue'
 import type { FormContainerLayoutShape } from '@/components/flashboard/forms/layout/resolveFormLayout'
 import type { FormFieldShape, FormNodeShape } from '@/components/flashboard/forms/renderers/resolveFormFieldRenderer'
 import type { RelationPayloadShape } from '@/components/flashboard/relations/types'
 import { isRelationManagerPayload } from '@/components/flashboard/relations/types'
-import { computed, h, reactive, resolveComponent, watch } from 'vue'
+import { computed, defineAsyncComponent, h, reactive, resolveComponent, watch } from 'vue'
 import { useScreenActions, type ActionShape } from '@/components/flashboard/useScreenActions'
 
 type FormGroupShape = {
@@ -128,6 +120,20 @@ const props = defineProps<{
   payload: PayloadShape
 }>()
 
+const FBActionDialog = defineAsyncComponent(() => import('@/components/flashboard/FBActionDialog.vue'))
+const FBTimeline = defineAsyncComponent(() => import('@/components/flashboard/relations/FBTimeline.vue'))
+const FBHasManyRelationManager = defineAsyncComponent(() =>
+  import('@/components/flashboard/relations/FBHasManyRelationManager.vue'),
+)
+const FBHasOneRelationManager = defineAsyncComponent(() =>
+  import('@/components/flashboard/relations/FBHasOneRelationManager.vue'),
+)
+const SimpleFormShell = defineAsyncComponent(() => import('@/components/flashboard/forms/layout/SimpleFormShell.vue'))
+const DatePickerFilter = defineAsyncComponent(() => import('@/components/flashboard/table/DatePickerFilter.vue'))
+const DateRangePickerFilter = defineAsyncComponent(() => import('@/components/flashboard/table/DateRangePickerFilter.vue'))
+const LazySelectFilter = defineAsyncComponent(() => import('@/components/flashboard/table/LazySelectFilter.vue'))
+const FBMetrics = defineAsyncComponent(() => import('@/components/flashboard/metrics/FBMetrics.vue'))
+
 const OPERATION_TOAST_DURATION_MS = 2000
 // The form schema is supplied by the backend at runtime; field values are heterogeneous.
 const form = useForm<Record<string, any>>({})
@@ -193,11 +199,11 @@ const tableRows = computed(() =>
 const hasTableRowActions = computed(() =>
   tableRows.value.some((row) => (row.__actions as ActionShape[]).length > 0),
 )
-const dataColumnWidth = computed(() =>
-  hasTableRowActions.value
-    ? `calc((100% - var(--fb-table-actions-width)) / ${Math.max(dataTableColumns.value.length, 1)})`
-    : `calc(100% / ${Math.max(dataTableColumns.value.length, 1)})`,
-)
+const actionWidth = computed(() => {
+  const count = tableRows.value.reduce((max, row) => Math.max(max, row.__actions.length), 0)
+  return count ? Math.max(7, 2 + count * 2) : 0
+})
+const tableMinWidth = computed(() => `${dataTableColumns.value.length * 9 + actionWidth.value}rem`)
 watch(
   () => props.payload.form?.state,
   (state) => {
@@ -264,7 +270,7 @@ function rowActionConfirmationPopover(action: ActionShape) {
       h('div', { class: 'flex justify-end gap-2' }, [
         h(UButton, {
           color: 'neutral',
-          label: 'Отмена',
+          label: t('Cancel'),
           size: 'xs',
           variant: 'ghost',
           onClick: () => closeRowActionConfirmation(key),
@@ -293,11 +299,11 @@ function closeRowActionConfirmation(key: string): void {
 }
 
 function rowActionConfirmationMessage(action: ActionShape): string {
-  return action.key === 'delete' ? 'Удалить запись?' : 'Выполнить действие?'
+  return action.key === 'delete' ? t('Delete record?') : t('Run action?')
 }
 
 function rowActionConfirmationSubmitLabel(action: ActionShape): string {
-  return action.key === 'delete' ? 'Удалить' : 'Продолжить'
+  return action.key === 'delete' ? t('Delete') : t('Continue')
 }
 
 function rowActionLabel(action: ActionShape): string {
@@ -345,7 +351,7 @@ function fallbackRowActions(links?: { detail?: string; edit?: string }): ActionS
       ? {
           icon: 'i-lucide-eye',
           key: 'view',
-          label: 'View',
+          label: t('View'),
           method: 'get',
           url: links.detail,
         }
@@ -354,7 +360,7 @@ function fallbackRowActions(links?: { detail?: string; edit?: string }): ActionS
       ? {
           icon: 'i-lucide-pencil',
           key: 'edit',
-          label: 'Edit',
+          label: t('Edit'),
           method: 'get',
           url: links.edit,
         }
@@ -401,14 +407,14 @@ function sortableHeaderLabel(column: TableColumnShape): string {
   const nextDirection = nextSortDirectionForColumn(column)
 
   if (nextDirection === 'asc') {
-    return `Sort ${column.label} ascending`
+    return isRussian ? `По возрастанию · ${column.label}` : `Sort ${column.label} ascending`
   }
 
   if (nextDirection === 'desc') {
-    return `Sort ${column.label} descending`
+    return isRussian ? `По убыванию · ${column.label}` : `Sort ${column.label} descending`
   }
 
-  return `Clear ${column.label} sorting`
+  return isRussian ? `Сбросить сортировку · ${column.label}` : `Clear ${column.label} sorting`
 }
 
 function renderTableHeader(column: TableColumnShape) {
@@ -445,10 +451,7 @@ const tableColumns = computed(() => {
       enableSorting: false,
       header: () => renderTableHeader(column),
       meta: {
-        style: {
-          th: { width: dataColumnWidth.value },
-          td: { width: dataColumnWidth.value },
-        },
+        class: { th: column.sortable ? 'fb-sortable' : '' },
       },
       cell: ({ row }: { row: { original: Record<string, unknown> } }) => {
         const value = row.original[column.key]
@@ -458,24 +461,28 @@ const tableColumns = computed(() => {
         }, renderTableValue(column, value))
         const title = tableCellTitle(value)
 
-        return title
+        const content = title
           ? h(resolveComponent('UTooltip'), { text: title, ui: { content: 'h-auto max-w-[min(32rem,90vw)]', text: 'whitespace-normal break-words' } }, { default: cell })
           : cell()
+        return [
+          h('span', { class: 'fb-cell-label' }, column.label ?? column.key),
+          content,
+        ]
       },
     }))
 
   if (hasTableRowActions.value) {
     columns.push({
       id: '__actions',
-      header: 'Actions',
+      header: t('Actions'),
       meta: {
         class: {
           th: 'fb-table-actions-cell',
           td: 'fb-table-actions-cell',
         },
         style: {
-          th: { textAlign: 'right', width: 'var(--fb-table-actions-width)' },
-          td: { textAlign: 'right', width: 'var(--fb-table-actions-width)' },
+          th: { textAlign: 'right', width: `${actionWidth.value}rem` },
+          td: { textAlign: 'right' },
         },
       },
       cell: ({ row }: { row: { original: Record<string, unknown> } }) => {
@@ -511,7 +518,7 @@ function submitForm() {
   const hasSelectedFiles = formHasSelectedFiles()
   const submitOptions = {
     forceFormData: hasSelectedFiles,
-    onError: () => showOperationFailureToast('The form could not be saved. Please check the highlighted fields.'),
+    onError: () => showOperationFailureToast(t('The form could not be saved. Please check the highlighted fields.')),
   }
 
   if (submit.method === 'put') {
@@ -604,7 +611,7 @@ function formatValue(value: unknown): string {
   }
 
   if (typeof value === 'boolean') {
-    return value ? 'Yes' : 'No'
+    return value ? t('Yes') : t('No')
   }
 
   if (Array.isArray(value)) {
@@ -620,15 +627,15 @@ function formatValue(value: unknown): string {
 </script>
 
 <template>
-  <FBActionDialog :action="activeAction" @close="activeAction = null" />
+  <FBActionDialog v-if="activeAction" :action="activeAction" @close="activeAction = null" />
   <template v-if="payload.resource?.page === 'index'">
     <FBMetrics v-if="payload.metrics?.items?.length" :metrics="payload.metrics" />
     <UCard variant="outline">
       <template #header>
         <div class="section-header">
           <div>
-            <p class="section-kicker">Collection</p>
-            <h3 class="section-title">{{ payload.resource?.name ?? 'Resource' }}</h3>
+            <p class="section-kicker">{{ t('Collection') }}</p>
+            <h3 class="section-title">{{ payload.resource?.name ?? t('Resource') }}</h3>
           </div>
 
           <div class="section-meta">
@@ -640,7 +647,7 @@ function formatValue(value: unknown): string {
               variant="ghost"
               @click="resetTableFilters"
             >
-              Reset filters
+              {{ t('Reset filters') }}
             </UButton>
 
             <UBadge
@@ -648,7 +655,7 @@ function formatValue(value: unknown): string {
               color="neutral"
               variant="subtle"
             >
-              {{ pagination.total }} total
+              {{ t('Total') }} · {{ pagination.total }}
             </UBadge>
           </div>
         </div>
@@ -658,7 +665,7 @@ function formatValue(value: unknown): string {
         <UFormField
           v-if="hasSearchableTableColumns"
           class="table-search-field"
-          label="Search"
+          :label="t('Search')"
           name="search"
         >
           <UInput
@@ -667,16 +674,16 @@ function formatValue(value: unknown): string {
             enterkeyhint="search"
             icon="i-lucide-search"
             :model-value="tableSearchValue"
-            placeholder="Search"
+            :placeholder="t('Search')"
             type="search"
             @blur="applyTableSearch"
             @keyup.enter="applyTableSearch"
             @update:model-value="updateTableSearchDraft"
           >
             <template v-if="hasActiveTableSearch || tableSearchValue !== ''" #trailing>
-              <UTooltip text="Clear search">
+              <UTooltip :text="t('Clear search')">
                 <UButton
-                  aria-label="Clear search"
+                  :aria-label="t('Clear search')"
                   color="neutral"
                   icon="i-lucide-x"
                   size="xs"
@@ -761,7 +768,7 @@ function formatValue(value: unknown): string {
                   autocomplete="off"
                   autofocus
                   icon="i-lucide-search"
-                  placeholder="Search"
+                  :placeholder="t('Search')"
                 />
 
                 <div class="table-filter-options">
@@ -778,7 +785,7 @@ function formatValue(value: unknown): string {
                   </UButton>
 
                   <p v-if="searchableTableFilterOptions(filter).length === 0" class="table-filter-empty">
-                    No data
+                    {{ t('No data') }}
                   </p>
                 </div>
               </div>
@@ -795,13 +802,14 @@ function formatValue(value: unknown): string {
         </UFormField>
       </div>
 
-      <UTable
-        class="resource-table"
-        :data="tableRows"
-        :columns="tableColumns"
-        :ui="{ base: 'w-full table-fixed' }"
-        empty="The resource index route is wired, but there are no registered records to render yet."
-      />
+      <div class="resource-table" :style="{ '--fb-table-min-width': tableMinWidth }">
+        <UTable
+          :data="tableRows"
+          :columns="tableColumns"
+          :ui="{ base: 'w-full table-fixed' }"
+          :empty="t('No records found.')"
+        />
+      </div>
 
       <div v-if="payload.actions?.length || hasPagination" class="table-footer">
         <div v-if="payload.actions?.length" class="action-row">
@@ -818,7 +826,7 @@ function formatValue(value: unknown): string {
 
         <div v-if="hasPagination && pagination" class="pagination-shell">
           <p class="pagination-summary">
-            Page {{ pagination.current_page ?? 1 }} of {{ pagination.last_page ?? 1 }}
+            {{ t('Page') }} {{ pagination.current_page ?? 1 }} {{ t('of') }} {{ pagination.last_page ?? 1 }}
           </p>
 
           <UPagination
@@ -834,10 +842,10 @@ function formatValue(value: unknown): string {
             @update:page="visitPage"
           >
             <template #prev>
-              <span>Prev</span>
+              <span>{{ t('Prev') }}</span>
             </template>
             <template #next>
-              <span>Next</span>
+              <span>{{ t('Next') }}</span>
             </template>
           </UPagination>
         </div>
@@ -848,8 +856,8 @@ function formatValue(value: unknown): string {
   <template v-else-if="payload.page?.key === 'dashboard'">
     <FBMetrics v-if="payload.metrics?.items?.length" :metrics="payload.metrics" mode="dashboard" />
     <UCard v-else variant="outline">
-      <template #header>Dashboard</template>
-      Define metrics in your Flashboard Resources to see analytics here.
+      <template #header>{{ t('Dashboard') }}</template>
+      {{ t('No metrics configured.') }}
     </UCard>
   </template>
 
@@ -873,7 +881,7 @@ function formatValue(value: unknown): string {
         {{ payload.workspace.description }}
       </p>
       <p v-else>
-        Custom page payload resolved through Inertia.
+        {{ t('No content available.') }}
       </p>
 
       <template v-if="payload.workspace?.title || payload.actions?.length" #footer>
@@ -941,8 +949,8 @@ function formatValue(value: unknown): string {
       <template #header>
         <div class="section-header">
           <div>
-            <p class="section-kicker">Details</p>
-            <h3 class="section-title">{{ payload.resource?.name ?? 'Resource' }}</h3>
+            <p class="section-kicker">{{ t('Details') }}</p>
+            <h3 class="section-title">{{ payload.resource?.name ?? t('Resource') }}</h3>
           </div>
         </div>
       </template>
@@ -1024,7 +1032,7 @@ function formatValue(value: unknown): string {
             v-else
             color="neutral"
             variant="subtle"
-            :description="relation.empty_state?.description || relation.empty_state?.title || 'No related records available yet.'"
+            :description="relation.empty_state?.description || relation.empty_state?.title || t('No related records are available yet.')"
           />
         </UCard>
       </div>
@@ -1037,7 +1045,7 @@ function formatValue(value: unknown): string {
             variant="outline"
             @click="visit(payload.detail.routes.edit)"
           >
-            Edit
+            {{ t('Edit') }}
           </UButton>
 
           <UButton
@@ -1105,14 +1113,24 @@ function formatValue(value: unknown): string {
   margin-top: 1rem;
 }
 
-.row-actions {
+:deep(.row-actions) {
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.25rem;
   justify-content: flex-end;
 }
 
 .resource-table {
-  --fb-table-actions-width: 7rem;
+  container-type: inline-size;
+  overflow-x: auto;
+}
+
+.resource-table :deep(table) {
+  min-width: var(--fb-table-min-width);
+}
+
+:deep(.fb-cell-label) {
+  display: none;
 }
 
 :deep(.table-cell-value) {
@@ -1182,6 +1200,7 @@ function formatValue(value: unknown): string {
 
 .section-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
@@ -1225,6 +1244,8 @@ function formatValue(value: unknown): string {
 
 .pagination-shell {
   display: grid;
+  max-width: 100%;
+  overflow-x: auto;
   justify-items: center;
   gap: 0.75rem;
 }
@@ -1274,4 +1295,62 @@ function formatValue(value: unknown): string {
   gap: 0.5rem;
 }
 
+@container (max-width: 40rem) {
+  .resource-table :deep(table),
+  .resource-table :deep(thead),
+  .resource-table :deep(tbody),
+  .resource-table :deep(tbody tr) {
+    display: block;
+    min-width: 0;
+  }
+
+  .resource-table :deep(thead tr) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .resource-table :deep(thead th:not(.fb-sortable)),
+  .resource-table :deep(thead [data-slot="separator"]) {
+    display: none;
+  }
+
+  .resource-table :deep(th),
+  .resource-table :deep(td) {
+    padding: 0.375rem 0;
+  }
+
+  .resource-table :deep(tbody tr) {
+    padding-block: 0.75rem;
+  }
+
+  .resource-table :deep(td) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0.75rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .resource-table :deep(.fb-cell-label) {
+    display: block;
+    color: var(--ui-text-muted);
+  }
+
+  .resource-table :deep(.table-cell-value) {
+    white-space: normal;
+    color: var(--ui-text-highlighted);
+  }
+
+  .resource-table :deep(.fb-table-actions-cell),
+  .resource-table :deep(td[colspan]) {
+    display: block;
+  }
+
+  .resource-table :deep(.row-actions button) {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    justify-content: center;
+  }
+}
 </style>

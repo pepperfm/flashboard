@@ -11,6 +11,7 @@ use Illuminate\Validation\ValidationException;
 use Pepperfm\Flashboard\Core\Forms\Relations\BelongsToRelationMetadata;
 use Pepperfm\Flashboard\Core\Forms\Relations\BelongsToManyRelationMetadata;
 use Pepperfm\Flashboard\Integration\Laravel\Relations\RelationOptionAccess;
+use Pepperfm\Flashboard\Support\PanelText;
 
 final readonly class RelationSelectionValidator
 {
@@ -81,7 +82,7 @@ final readonly class RelationSelectionValidator
 
         try {
             $query = $this->options->query($metadata, $modifier);
-            $records = $query->whereIn($metadata->relatedTable . '.' . $key, $values)->get();
+            $records = $query->whereIn("$metadata->relatedTable.$key", $values)->get();
         } catch (QueryException $exception) {
             if (($exception->errorInfo[0] ?? null) === '22P02') {
                 throw $this->invalid($metadata->fieldKey);
@@ -110,7 +111,7 @@ final readonly class RelationSelectionValidator
     private function invalid(string $field): ValidationException
     {
         return ValidationException::withMessages([
-            $field => ['The selected records are invalid.'],
+            $field => [PanelText::get('invalid_records')],
         ]);
     }
 }

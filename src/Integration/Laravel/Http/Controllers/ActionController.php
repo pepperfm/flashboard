@@ -15,6 +15,7 @@ use Pepperfm\Flashboard\Core\Runtime\Actions\ActionContext;
 use Pepperfm\Flashboard\Core\Runtime\Actions\ActionExecutor;
 use Pepperfm\Flashboard\Integration\Laravel\Actions\ActionForm;
 use Pepperfm\Flashboard\Integration\Laravel\Auth\PanelAuthenticator;
+use Pepperfm\Flashboard\Support\PanelText;
 
 final readonly class ActionController
 {
@@ -86,13 +87,13 @@ final readonly class ActionController
             if ($request->expectsJson()) {
                 return response()->json([
                     'successful' => false,
-                    'message' => 'Action could not be completed.',
+                    'message' => PanelText::get('action_failed'),
                     'redirect_to' => null,
                     'data' => [],
                 ], 500);
             }
 
-            return redirect()->back()->with('error', 'Action could not be completed.');
+            return back()->with('error', PanelText::get('action_failed'));
         }
 
         if ($request->expectsJson()) {
@@ -103,9 +104,10 @@ final readonly class ActionController
         $response = $result['successful'] && is_string($redirect) && $redirect !== ''
             ? redirect()->to($redirect)
             : back();
-        $message = Arr::get($result, 'message') ?? ($explicitScope || $hasForm
-            ? ($result['successful'] ? 'Action completed.' : 'Action could not be completed.')
-            : null);
+        $message = Arr::get($result, 'message');
+        if ($message === null && ($explicitScope || $hasForm)) {
+            $message = $result['successful'] ? PanelText::get('action_completed') : PanelText::get('action_failed');
+        }
         if (is_string($message) && $message !== '') {
             $response->with($result['successful'] ? 'success' : 'error', $message);
         }

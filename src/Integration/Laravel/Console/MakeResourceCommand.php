@@ -19,6 +19,7 @@ use Pepperfm\Flashboard\Core\Forms\Fields\Textarea;
 use Pepperfm\Flashboard\Core\Forms\Fields\TextInput;
 use Pepperfm\Flashboard\Core\Tables\Actions\DeleteAction;
 use Pepperfm\Flashboard\Core\Tables\Actions\EditAction;
+use Pepperfm\Flashboard\Core\Tables\Actions\TableAction;
 use Pepperfm\Flashboard\Core\Tables\Columns\TextColumn;
 
 use function Laravel\Prompts\confirm;
@@ -139,6 +140,7 @@ final class MakeResourceCommand extends \Illuminate\Console\Command
         $imports[] = $this->formFieldImport($titleField);
 
         if ($includeDetail) {
+            $imports[] = TableAction::class;
             $imports[] = DetailContract::class;
             $imports[] = TextEntry::class;
         }
@@ -166,6 +168,7 @@ final class MakeResourceCommand extends \Illuminate\Console\Command
                 '{{ title_form_rule }}',
                 '{{ secondary_form_rule }}',
                 '{{ mutate_form_data_method }}',
+                '{{ view_action }}',
                 '{{ detail_method }}',
             ],
             [
@@ -183,6 +186,7 @@ final class MakeResourceCommand extends \Illuminate\Console\Command
                 $this->formRule($titleField, required: true),
                 $this->secondaryFormRule($secondaryField),
                 $this->renderMutateFormDataMethod($titleField, $secondaryField),
+                $includeDetail ? '            TableAction::view(),' . PHP_EOL : '',
                 $this->renderDetailMethod($titleField, $secondaryField, $includeDetail),
             ],
             $stub,

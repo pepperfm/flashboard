@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import { parseDate, type DateValue } from '@internationalized/date'
 import { computed, ref, shallowRef, watch } from 'vue'
-import type { DateRangeValue } from './dateRangeFilter'
+import type { DateRangeValue } from '@/components/flashboard/table/dateRangeFilter'
 
 const props = defineProps<{
   label: string
@@ -60,8 +61,8 @@ function clear() {
       <div class="p-3 space-y-3">
         <UCalendar v-model="draft" range />
         <div class="flex justify-between gap-2">
-          <UButton color="neutral" variant="ghost" label="Clear" type="button" @click="clear" />
-          <UButton label="Apply" type="button" :disabled="!draft?.start || !draft?.end" @click="apply" />
+          <UButton color="neutral" variant="ghost" :label="t('Clear')" type="button" @click="clear" />
+          <UButton :label="t('Apply')" type="button" :disabled="!draft?.start || !draft?.end" @click="apply" />
         </div>
       </div>
     </template>

@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import { computed } from 'vue'
-import type { MetricItem } from './types'
-import { isScalarMetric, metricValueLabel } from './metricValue'
-import { breakdownRows } from './metricsLayout'
+import type { MetricItem } from '@/components/flashboard/metrics/types'
+import { isScalarMetric, metricValueLabel } from '@/components/flashboard/metrics/metricValue'
+import { breakdownRows } from '@/components/flashboard/metrics/metricsLayout'
 
 const props = defineProps<{
   metric: MetricItem
@@ -48,7 +49,7 @@ const percent = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 })
           </li>
         </ul>
         <p v-if="rows.length >= 10" class="mt-3 text-xs text-muted">
-          Percentages refer to the displayed groups.
+          {{ t('Percentages refer to the displayed groups.') }}
         </p>
       </template>
       <div v-else-if="metric.points?.length" :class="['min-w-0', compact ? '' : 'pb-4']">
@@ -64,7 +65,7 @@ const percent = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 })
         v-else
         color="neutral"
         variant="subtle"
-        description="No records for this metric."
+        :description="t('No records for this metric.')"
       />
     </template>
   </UCard>

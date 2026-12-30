@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { normalizeNumberInputValue } from '../../resources/js/components/flashboard/forms/fields/numberInputValue'
+import { normalizeNumberInputValue } from '@/components/flashboard/forms/fields/numberInputValue'
 
 describe('number input values', () => {
   test('preserves zero, integer and decimal values from model state', () => {

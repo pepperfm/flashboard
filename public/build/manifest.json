@@ -1,123 +1,540 @@
 {
-  "_Button-DO5W2gW1.js": {
-    "file": "assets/Button-DO5W2gW1.js",
-    "name": "Button",
+  "_Calendar-DLMuVNcx.js": {
+    "file": "assets/Calendar-DLMuVNcx.js",
+    "name": "Calendar",
     "imports": [
-      "_vue-router-DQhL-1hg.js"
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_usePortal-DtQ0_QfG.js",
+      "_usePrimitiveElement-BXpKj8SL.js",
+      "_Presence-DMjz_g47.js",
+      "_useKbd-D5ogEQRo.js",
+      "resources/js/flashboard.ts"
     ]
   },
-  "__plugin-vue_export-helper-Be36KIZ8.js": {
-    "file": "assets/_plugin-vue_export-helper-Be36KIZ8.js",
+  "_Checkbox-Cwa5OETW.js": {
+    "file": "assets/Checkbox-Cwa5OETW.js",
+    "name": "Checkbox",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_Label-D3x3LIEB.js",
+      "_Presence-DMjz_g47.js",
+      "_SelectMenu-JsnZVGIc.js",
+      "_usePortal-DtQ0_QfG.js",
+      "resources/js/flashboard.ts"
+    ]
+  },
+  "_DialogTrigger-D6nUP_vo.js": {
+    "file": "assets/DialogTrigger-D6nUP_vo.js",
+    "name": "DialogTrigger",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "resources/js/flashboard.ts",
+      "_getActiveElement-DWEoD8ZB.js",
+      "_usePortal-DtQ0_QfG.js",
+      "_Presence-DMjz_g47.js",
+      "_utils-B7vzNfDI.js"
+    ]
+  },
+  "_Form-D450VGEc.js": {
+    "file": "assets/Form-D450VGEc.js",
+    "name": "Form",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "resources/js/flashboard.ts",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_tv-CBllpIa-.js"
+    ]
+  },
+  "_FormField-C_BIaBn2.js": {
+    "file": "assets/FormField-C_BIaBn2.js",
+    "name": "FormField",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
+      "_Label-D3x3LIEB.js",
+      "__plugin-vue_export-helper-CxLckIPG.js"
+    ]
+  },
+  "_FormNodeRenderer-BiyuOQni.js": {
+    "file": "assets/FormNodeRenderer-BiyuOQni.js",
+    "name": "FormNodeRenderer",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "resources/js/Pages/Flashboard/Screen.vue",
+      "_tv-CBllpIa-.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_Presence-DMjz_g47.js",
+      "_usePortal-DtQ0_QfG.js",
+      "_Label-D3x3LIEB.js",
+      "_Checkbox-Cwa5OETW.js",
+      "resources/js/flashboard.ts",
+      "_InputDate-BpsRoaNM.js",
+      "_Calendar-DLMuVNcx.js",
+      "_clamp-CgcnoKpi.js",
+      "_usePrimitiveElement-BXpKj8SL.js",
+      "_SelectMenu-JsnZVGIc.js",
+      "_getActiveElement-DWEoD8ZB.js",
+      "_useKbd-D5ogEQRo.js",
+      "_dist-MSzjV0ug.js",
+      "_dist-Dd2-jcVu.js",
+      "_FormField-C_BIaBn2.js"
+    ],
+    "dynamicImports": [
+      "resources/js/components/flashboard/forms/fields/FBRichText.vue"
+    ],
+    "css": [
+      "assets/FormNodeRenderer-CeSzbaMi.css"
+    ]
+  },
+  "_FormNodeRenderer-CeSzbaMi.css": {
+    "file": "assets/FormNodeRenderer-CeSzbaMi.css",
+    "src": "_FormNodeRenderer-CeSzbaMi.css"
+  },
+  "_InputDate-BpsRoaNM.js": {
+    "file": "assets/InputDate-BpsRoaNM.js",
+    "name": "InputDate",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_Calendar-DLMuVNcx.js",
+      "_useKbd-D5ogEQRo.js",
+      "_usePrimitiveElement-BXpKj8SL.js",
+      "resources/js/flashboard.ts",
+      "_Presence-DMjz_g47.js",
+      "_clamp-CgcnoKpi.js",
+      "_getActiveElement-DWEoD8ZB.js"
+    ]
+  },
+  "_Label-D3x3LIEB.js": {
+    "file": "assets/Label-D3x3LIEB.js",
+    "name": "Label",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_Presence-DMjz_g47.js"
+    ]
+  },
+  "_Modal-BM-foMSj.js": {
+    "file": "assets/Modal-BM-foMSj.js",
+    "name": "Modal",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "_DialogTrigger-D6nUP_vo.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_tv-CBllpIa-.js",
+      "resources/js/flashboard.ts",
+      "_usePortal-DtQ0_QfG.js",
+      "resources/js/Pages/Flashboard/Screen.vue"
+    ]
+  },
+  "_PageCard-C0MtCezO.js": {
+    "file": "assets/PageCard-C0MtCezO.js",
+    "name": "PageCard",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
+      "resources/js/flashboard.ts",
+      "__plugin-vue_export-helper-CxLckIPG.js"
+    ]
+  },
+  "_Presence-DMjz_g47.js": {
+    "file": "assets/Presence-DMjz_g47.js",
+    "name": "Presence",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js"
+    ]
+  },
+  "_SelectMenu-JsnZVGIc.js": {
+    "file": "assets/SelectMenu-JsnZVGIc.js",
+    "name": "SelectMenu",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "resources/js/flashboard.ts",
+      "_tv-CBllpIa-.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_usePrimitiveElement-BXpKj8SL.js",
+      "_useKbd-D5ogEQRo.js",
+      "_Presence-DMjz_g47.js",
+      "_getActiveElement-DWEoD8ZB.js",
+      "_usePortal-DtQ0_QfG.js"
+    ]
+  },
+  "_Separator-DNnG1A7t.js": {
+    "file": "assets/Separator-DNnG1A7t.js",
+    "name": "Separator",
+    "imports": [
+      "_tv-CBllpIa-.js",
+      "_useAppConfig-D5KM4WEo.js"
+    ]
+  },
+  "__plugin-vue_export-helper-CxLckIPG.js": {
+    "file": "assets/_plugin-vue_export-helper-CxLckIPG.js",
     "name": "_plugin-vue_export-helper",
     "imports": [
-      "_vue-router-DQhL-1hg.js",
-      "_Button-DO5W2gW1.js",
-      "resources/js/flashboard.ts"
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
+      "resources/js/flashboard.ts",
+      "_getActiveElement-DWEoD8ZB.js",
+      "_usePortal-DtQ0_QfG.js",
+      "_Presence-DMjz_g47.js",
+      "_usePrimitiveElement-BXpKj8SL.js"
     ],
     "dynamicImports": [
       "node_modules/@nuxt/ui/dist/runtime/components/Toast.vue"
     ]
   },
-  "_overlay-Dg9vdepU.js": {
-    "file": "assets/overlay-Dg9vdepU.js",
-    "name": "overlay",
+  "_clamp-CgcnoKpi.js": {
+    "file": "assets/clamp-CgcnoKpi.js",
+    "name": "clamp"
+  },
+  "_dist-Dd2-jcVu.js": {
+    "file": "assets/dist-Dd2-jcVu.js",
+    "name": "dist",
     "imports": [
-      "_vue-router-DQhL-1hg.js",
-      "_Button-DO5W2gW1.js",
-      "__plugin-vue_export-helper-Be36KIZ8.js"
+      "_useAppConfig-D5KM4WEo.js"
     ]
   },
-  "_vue-router-DQhL-1hg.js": {
-    "file": "assets/vue-router-DQhL-1hg.js",
-    "name": "vue-router"
+  "_dist-MSzjV0ug.js": {
+    "file": "assets/dist-MSzjV0ug.js",
+    "name": "dist",
+    "imports": [
+      "_dist-Dd2-jcVu.js",
+      "_useAppConfig-D5KM4WEo.js"
+    ]
+  },
+  "_getActiveElement-DWEoD8ZB.js": {
+    "file": "assets/getActiveElement-DWEoD8ZB.js",
+    "name": "getActiveElement"
+  },
+  "_relationRequests-wSKyyO7A.js": {
+    "file": "assets/relationRequests-wSKyyO7A.js",
+    "name": "relationRequests"
+  },
+  "_tv-CBllpIa-.js": {
+    "file": "assets/tv-CBllpIa-.js",
+    "name": "tv",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js"
+    ]
+  },
+  "_useAppConfig-D5KM4WEo.js": {
+    "file": "assets/useAppConfig-D5KM4WEo.js",
+    "name": "useAppConfig"
+  },
+  "_useGraceArea-DQLWE5qp.js": {
+    "file": "assets/useGraceArea-DQLWE5qp.js",
+    "name": "useGraceArea",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js"
+    ]
+  },
+  "_useKbd-D5ogEQRo.js": {
+    "file": "assets/useKbd-D5ogEQRo.js",
+    "name": "useKbd"
+  },
+  "_usePortal-DtQ0_QfG.js": {
+    "file": "assets/usePortal-DtQ0_QfG.js",
+    "name": "usePortal",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
+      "_Presence-DMjz_g47.js"
+    ]
+  },
+  "_usePrimitiveElement-BXpKj8SL.js": {
+    "file": "assets/usePrimitiveElement-BXpKj8SL.js",
+    "name": "usePrimitiveElement",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "_Presence-DMjz_g47.js"
+    ]
+  },
+  "_useRelationOptions-B6xpNatp.js": {
+    "file": "assets/useRelationOptions-B6xpNatp.js",
+    "name": "useRelationOptions",
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "resources/js/Pages/Flashboard/Screen.vue",
+      "_dist-Dd2-jcVu.js",
+      "_relationRequests-wSKyyO7A.js"
+    ]
+  },
+  "_utils-B7vzNfDI.js": {
+    "file": "assets/utils-B7vzNfDI.js",
+    "name": "utils",
+    "imports": [
+      "_getActiveElement-DWEoD8ZB.js"
+    ]
   },
   "node_modules/@nuxt/ui/dist/runtime/components/Drawer.vue": {
-    "file": "assets/Drawer-CEVAhPn4.js",
+    "file": "assets/Drawer-D1R-yrAm.js",
     "name": "Drawer",
     "src": "node_modules/@nuxt/ui/dist/runtime/components/Drawer.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_vue-router-DQhL-1hg.js",
-      "_Button-DO5W2gW1.js",
-      "_overlay-Dg9vdepU.js",
-      "__plugin-vue_export-helper-Be36KIZ8.js"
-    ]
-  },
-  "node_modules/@nuxt/ui/dist/runtime/components/Modal.vue": {
-    "file": "assets/Modal-qiZD7WMP.js",
-    "name": "Modal",
-    "src": "node_modules/@nuxt/ui/dist/runtime/components/Modal.vue",
-    "isDynamicEntry": true,
-    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_tv-CBllpIa-.js",
+      "resources/js/flashboard.ts",
+      "_DialogTrigger-D6nUP_vo.js",
+      "_usePortal-DtQ0_QfG.js",
       "resources/js/Pages/Flashboard/Screen.vue"
     ]
   },
   "node_modules/@nuxt/ui/dist/runtime/components/Slideover.vue": {
-    "file": "assets/Slideover-C1PJChas.js",
+    "file": "assets/Slideover-B_JQ-Z5c.js",
     "name": "Slideover",
     "src": "node_modules/@nuxt/ui/dist/runtime/components/Slideover.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_vue-router-DQhL-1hg.js",
-      "_overlay-Dg9vdepU.js",
-      "_Button-DO5W2gW1.js",
-      "__plugin-vue_export-helper-Be36KIZ8.js"
+      "_useAppConfig-D5KM4WEo.js",
+      "_DialogTrigger-D6nUP_vo.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_tv-CBllpIa-.js",
+      "_usePortal-DtQ0_QfG.js",
+      "resources/js/Pages/Flashboard/Screen.vue"
     ]
   },
   "node_modules/@nuxt/ui/dist/runtime/components/Toast.vue": {
-    "file": "assets/Toast-CoStzUmC.js",
+    "file": "assets/Toast-KqBh2f_D.js",
     "name": "Toast",
     "src": "node_modules/@nuxt/ui/dist/runtime/components/Toast.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_vue-router-DQhL-1hg.js",
-      "_Button-DO5W2gW1.js",
-      "__plugin-vue_export-helper-Be36KIZ8.js"
+      "_useAppConfig-D5KM4WEo.js",
+      "resources/js/flashboard.ts",
+      "_Presence-DMjz_g47.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_tv-CBllpIa-.js",
+      "_getActiveElement-DWEoD8ZB.js"
     ]
   },
   "resources/js/Pages/Flashboard/Auth/Login.vue": {
-    "file": "assets/Login-qkV0BJSX.js",
+    "file": "assets/Login-B1i9bBka.js",
     "name": "Login",
     "src": "resources/js/Pages/Flashboard/Auth/Login.vue",
     "isDynamicEntry": true,
     "imports": [
-      "__plugin-vue_export-helper-Be36KIZ8.js",
-      "_vue-router-DQhL-1hg.js",
-      "_Button-DO5W2gW1.js",
-      "resources/js/flashboard.ts"
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_PageCard-C0MtCezO.js",
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
+      "_Separator-DNnG1A7t.js",
+      "resources/js/flashboard.ts",
+      "_Form-D450VGEc.js",
+      "_FormField-C_BIaBn2.js",
+      "_Checkbox-Cwa5OETW.js",
+      "_SelectMenu-JsnZVGIc.js",
+      "_getActiveElement-DWEoD8ZB.js",
+      "_usePrimitiveElement-BXpKj8SL.js",
+      "_Presence-DMjz_g47.js"
     ],
     "css": [
-      "assets/Login-Cvut0HXR.css"
+      "assets/Login-CheEK-FV.css"
     ]
   },
   "resources/js/Pages/Flashboard/Screen.vue": {
-    "file": "assets/Screen-BBjHYTkC.js",
+    "file": "assets/Screen-D1ZKbS8B.js",
     "name": "Screen",
     "src": "resources/js/Pages/Flashboard/Screen.vue",
     "isDynamicEntry": true,
     "imports": [
-      "__plugin-vue_export-helper-Be36KIZ8.js",
-      "_vue-router-DQhL-1hg.js",
-      "_Button-DO5W2gW1.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
       "resources/js/flashboard.ts",
-      "_overlay-Dg9vdepU.js"
+      "_Presence-DMjz_g47.js",
+      "_usePortal-DtQ0_QfG.js",
+      "_useGraceArea-DQLWE5qp.js",
+      "_utils-B7vzNfDI.js",
+      "_clamp-CgcnoKpi.js",
+      "_getActiveElement-DWEoD8ZB.js",
+      "_FormField-C_BIaBn2.js",
+      "_Label-D3x3LIEB.js",
+      "_usePrimitiveElement-BXpKj8SL.js"
     ],
     "dynamicImports": [
-      "node_modules/@nuxt/ui/dist/runtime/components/Modal.vue",
+      "resources/js/components/flashboard/FBActionDialog.vue",
+      "resources/js/components/flashboard/relations/FBTimeline.vue",
+      "resources/js/components/flashboard/relations/FBHasManyRelationManager.vue",
+      "resources/js/components/flashboard/relations/FBHasOneRelationManager.vue",
+      "resources/js/components/flashboard/forms/layout/SimpleFormShell.vue",
+      "resources/js/components/flashboard/table/DatePickerFilter.vue",
+      "resources/js/components/flashboard/table/DateRangePickerFilter.vue",
+      "resources/js/components/flashboard/table/LazySelectFilter.vue",
+      "resources/js/components/flashboard/metrics/FBMetrics.vue",
+      "_Modal-BM-foMSj.js",
       "node_modules/@nuxt/ui/dist/runtime/components/Slideover.vue",
       "node_modules/@nuxt/ui/dist/runtime/components/Drawer.vue"
     ],
     "css": [
-      "assets/Screen-B5I_eU13.css"
+      "assets/Screen-XLpiqRDc.css"
+    ]
+  },
+  "resources/js/components/flashboard/FBActionDialog.vue": {
+    "file": "assets/FBActionDialog-B6HDXKbK.js",
+    "name": "FBActionDialog",
+    "src": "resources/js/components/flashboard/FBActionDialog.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_Modal-BM-foMSj.js",
+      "_Form-D450VGEc.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "resources/js/Pages/Flashboard/Screen.vue",
+      "_useAppConfig-D5KM4WEo.js",
+      "resources/js/flashboard.ts",
+      "_FormNodeRenderer-BiyuOQni.js"
+    ]
+  },
+  "resources/js/components/flashboard/forms/fields/FBRichText.vue": {
+    "file": "assets/FBRichText-FCt4wXaT.js",
+    "name": "FBRichText",
+    "src": "resources/js/components/flashboard/forms/fields/FBRichText.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
+      "__plugin-vue_export-helper-CxLckIPG.js"
+    ]
+  },
+  "resources/js/components/flashboard/forms/layout/SimpleFormShell.vue": {
+    "file": "assets/SimpleFormShell-BkT21l75.js",
+    "name": "SimpleFormShell",
+    "src": "resources/js/components/flashboard/forms/layout/SimpleFormShell.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_PageCard-C0MtCezO.js",
+      "_Form-D450VGEc.js",
+      "resources/js/flashboard.ts",
+      "_FormNodeRenderer-BiyuOQni.js"
+    ],
+    "css": [
+      "assets/SimpleFormShell-DUnW_oJF.css"
+    ]
+  },
+  "resources/js/components/flashboard/metrics/FBMetrics.vue": {
+    "file": "assets/FBMetrics-DqRbXa8k.js",
+    "name": "FBMetrics",
+    "src": "resources/js/components/flashboard/metrics/FBMetrics.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_useAppConfig-D5KM4WEo.js",
+      "resources/js/flashboard.ts",
+      "resources/js/Pages/Flashboard/Screen.vue",
+      "_tv-CBllpIa-.js"
+    ]
+  },
+  "resources/js/components/flashboard/relations/FBHasManyRelationManager.vue": {
+    "file": "assets/FBHasManyRelationManager-BdujE7n-.js",
+    "name": "FBHasManyRelationManager",
+    "src": "resources/js/components/flashboard/relations/FBHasManyRelationManager.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_SelectMenu-JsnZVGIc.js",
+      "_Checkbox-Cwa5OETW.js",
+      "resources/js/Pages/Flashboard/Screen.vue",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_useAppConfig-D5KM4WEo.js",
+      "resources/js/flashboard.ts",
+      "_useRelationOptions-B6xpNatp.js",
+      "_relationRequests-wSKyyO7A.js"
+    ],
+    "css": [
+      "assets/FBHasManyRelationManager-Cbgz_66Y.css"
+    ]
+  },
+  "resources/js/components/flashboard/relations/FBHasOneRelationManager.vue": {
+    "file": "assets/FBHasOneRelationManager-CNImnHLS.js",
+    "name": "FBHasOneRelationManager",
+    "src": "resources/js/components/flashboard/relations/FBHasOneRelationManager.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_SelectMenu-JsnZVGIc.js",
+      "resources/js/Pages/Flashboard/Screen.vue",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_useAppConfig-D5KM4WEo.js",
+      "resources/js/flashboard.ts",
+      "_useRelationOptions-B6xpNatp.js",
+      "_relationRequests-wSKyyO7A.js"
+    ],
+    "css": [
+      "assets/FBHasOneRelationManager-CaZdMIed.css"
+    ]
+  },
+  "resources/js/components/flashboard/relations/FBTimeline.vue": {
+    "file": "assets/FBTimeline-CN96uwVJ.js",
+    "name": "FBTimeline",
+    "src": "resources/js/components/flashboard/relations/FBTimeline.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/Pages/Flashboard/Screen.vue",
+      "_useAppConfig-D5KM4WEo.js",
+      "_tv-CBllpIa-.js",
+      "_Separator-DNnG1A7t.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "resources/js/flashboard.ts",
+      "_relationRequests-wSKyyO7A.js"
+    ]
+  },
+  "resources/js/components/flashboard/table/DatePickerFilter.vue": {
+    "file": "assets/DatePickerFilter-BIHV29--.js",
+    "name": "DatePickerFilter",
+    "src": "resources/js/components/flashboard/table/DatePickerFilter.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_InputDate-BpsRoaNM.js",
+      "resources/js/Pages/Flashboard/Screen.vue",
+      "_Calendar-DLMuVNcx.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_useAppConfig-D5KM4WEo.js"
+    ]
+  },
+  "resources/js/components/flashboard/table/DateRangePickerFilter.vue": {
+    "file": "assets/DateRangePickerFilter-DEiWn3AG.js",
+    "name": "DateRangePickerFilter",
+    "src": "resources/js/components/flashboard/table/DateRangePickerFilter.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/Pages/Flashboard/Screen.vue",
+      "_Calendar-DLMuVNcx.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_useAppConfig-D5KM4WEo.js"
+    ]
+  },
+  "resources/js/components/flashboard/table/LazySelectFilter.vue": {
+    "file": "assets/LazySelectFilter-Bf9i6ZL8.js",
+    "name": "LazySelectFilter",
+    "src": "resources/js/components/flashboard/table/LazySelectFilter.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_SelectMenu-JsnZVGIc.js",
+      "_useAppConfig-D5KM4WEo.js",
+      "__plugin-vue_export-helper-CxLckIPG.js",
+      "_dist-Dd2-jcVu.js",
+      "_dist-MSzjV0ug.js"
     ]
   },
   "resources/js/flashboard.ts": {
-    "file": "assets/flashboard-BREvr_EB.js",
+    "file": "assets/flashboard-UrEMasgv.js",
     "name": "flashboard",
     "src": "resources/js/flashboard.ts",
     "isEntry": true,
     "imports": [
-      "_vue-router-DQhL-1hg.js"
+      "_useAppConfig-D5KM4WEo.js"
     ],
     "dynamicImports": [
       "resources/js/Pages/Flashboard/Auth/Login.vue",

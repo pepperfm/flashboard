@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import { refDebounced, useInfiniteScroll } from '@vueuse/core'
 import { computed, onMounted, ref, watch } from 'vue'
 
@@ -434,13 +435,13 @@ function hasValue(value: TableFilterOptionValue | null | undefined): value is Ta
     :search-input="{
       autocomplete: 'off',
       icon: 'i-lucide-search',
-      placeholder: 'Search',
+      placeholder: t('Search'),
     }"
     value-key="value"
     @update:model-value="emitModelValue($event)"
   >
     <template v-if="loadFailed" #empty>
-      Could not load options.
+      {{ t('Could not load options.') }}
     </template>
   </USelectMenu>
 </template>

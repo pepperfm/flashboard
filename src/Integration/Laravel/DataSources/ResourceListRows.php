@@ -16,6 +16,7 @@ use Pepperfm\Flashboard\Core\Resources\ResourceSurfaceResolver;
 use Pepperfm\Flashboard\Core\Tables\Actions\TableAction;
 use Pepperfm\Flashboard\Core\Tables\Columns\DateColumn;
 use Pepperfm\Flashboard\Integration\Laravel\Runtime\ResourceActionPayloadAssembler;
+use Pepperfm\Flashboard\Support\PanelText;
 
 /*
  * Projects paginated model records into the resource table payload.
@@ -211,7 +212,7 @@ final readonly class ResourceListRows
 
         return $this->builtInRowAction($action, [
             'key' => TableAction::KEY_VIEW,
-            'label' => 'View',
+            'label' => PanelText::get('view'),
             'icon' => 'i-lucide-eye',
             'method' => TableAction::METHOD_GET,
             'url' => $this->resourceRoute($resourceClass, 'detail', $record->getKey()),
@@ -236,7 +237,7 @@ final readonly class ResourceListRows
 
         return $this->builtInRowAction($action, [
             'key' => TableAction::KEY_EDIT,
-            'label' => 'Edit',
+            'label' => PanelText::get('edit'),
             'icon' => 'i-lucide-pencil',
             'method' => TableAction::METHOD_GET,
             'url' => $this->resourceRoute($resourceClass, 'edit', $record->getKey()),
@@ -261,7 +262,7 @@ final readonly class ResourceListRows
 
         return array_merge($this->builtInRowAction($action, [
             'key' => TableAction::KEY_DELETE,
-            'label' => 'Delete',
+            'label' => PanelText::get('delete'),
             'icon' => 'i-lucide-trash-2',
             'color' => 'error',
             'method' => TableAction::METHOD_DELETE,

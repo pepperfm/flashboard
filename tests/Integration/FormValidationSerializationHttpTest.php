@@ -79,6 +79,30 @@ final class FormValidationSerializationHttpTest extends TestCase
         $this->assertSame(0, ValidationOverrideProbeResource::$ruleCalls);
     }
 
+    public function test_standalone_inertia_forms_receive_validation_errors_after_redirect(): void
+    {
+        $base = '/admin/resources/validation_probe';
+        $record = AiProbeRecord::query()->create(['name' => 'Original', 'occurred_on' => '2026-11-26']);
+        $edit = $base . '/' . $record->getKey();
+        $headers = ['X-Inertia' => 'true', 'Accept' => 'text/html'];
+        $invalid = ['name' => 'reserved', 'occurred_on' => '2026-11-26'];
+
+        $this->from($base . '/create')->post($base, $invalid, $headers)->assertSessionHasErrors('name');
+        $this->get($base . '/create', $headers)->assertJsonPath('props.errors.name', 'Name reserved by closure.');
+        $this->from($edit . '/edit')->put($edit, $invalid, $headers)->assertSessionHasErrors('name');
+        $this->get($edit . '/edit', $headers)->assertJsonPath('props.errors.name', 'Name reserved by closure.');
+        $this->get($edit . '/edit', $headers)->assertJsonMissingPath('props.errors.name');
+        $this->assertSame('Original', $record->refresh()->getAttribute('name'));
+        $this->assertDatabaseCount('ai_probe_records', 1);
+    }
+
+    public function test_panel_preserves_host_inertia_error_props(): void
+    {
+        inertia()->share('errors', static fn(): array => ['name' => 'Custom host error']);
+        $this->get('/admin/resources/validation_probe/create', ['X-Inertia' => 'true', 'Accept' => 'text/html'])
+            ->assertJsonPath('props.errors.name', 'Custom host error');
+    }
+
     public function test_custom_page_can_publish_safe_form_metadata_in_component_and_workspace(): void
     {
         $url = '/admin/validation-metadata';

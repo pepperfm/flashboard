@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'dashboard' => 'Dashboard',
+    'signed_in' => 'Signed in',
+    'invalid_parameter' => 'Invalid action parameter.',
+    'selection_limit' => 'The selected records may not have more than :max items.',
+    'membership_changed' => 'Relation membership changed. Refresh the records before syncing.',
+    'view' => 'View',
+    'edit' => 'Edit',
+    'delete' => 'Delete',
+    'create' => 'Create',
+    'attach' => 'Attach',
+    'detach' => 'Detach',
+    'replace' => 'Replace',
+    'sync' => 'Sync',
+    'logout' => 'Logout',
+    'yes' => 'Yes',
+    'no' => 'No',
+    'saved' => 'Record saved successfully.',
+    'deleted' => 'Record deleted successfully.',
+    'delete_conflict' => 'Record could not be deleted because related records still reference it.',
+    'save_conflict' => 'Record could not be saved because the submitted values conflict with existing data.',
+    'credentials' => 'The provided credentials could not be verified.',
+    'action_failed' => 'Action could not be completed.',
+    'action_completed' => 'Action completed.',
+    'relation_unavailable' => 'Relation action is not available.',
+    'relation_updated' => 'Relation updated successfully.',
+    'invalid_records' => 'The selected records are invalid.',
+    'invalid_relation' => 'The selected relationship is invalid.',
+    'invalid_snapshot' => 'Invalid relation snapshot.',
+    'empty' => 'No records are available for this screen yet.',
+    'create_hint' => 'Fill in the form to create a new record.',
+    'ready' => 'Screen payload resolved successfully.',
+];

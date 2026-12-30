@@ -1,4 +1,4 @@
-import type { DateRangeValue } from './dateRangeFilter'
+import type { DateRangeValue } from '@/components/flashboard/table/dateRangeFilter'
 
 export type TableColumnShape = {
   format?: string
@@ -14,7 +14,7 @@ export type TableFilterModelValue = TableFilterOptionValue | TableFilterOptionVa
 
 export type TableFilterOptionShape = {
   label?: string
-  value?: TableFilterOptionValue
+  value?: TableFilterOptionValue | null
 }
 
 export type TableFilterMatchMode = 'contains' | 'exact'

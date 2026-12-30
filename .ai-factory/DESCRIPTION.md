@@ -5,18 +5,10 @@ Flashboard is a PHP 8.5+ package for Laravel 13 applications that provides a bac
 The package is intended to turn declarative resource definitions into a ready-to-use `/admin` experience with consistent UX, predictable contracts, and strong escape hatches for custom workflows.
 
 ## Current Project State
-- Early-stage package skeleton with concept-first documentation
-- Composer package metadata and PSR-4 autoloading are present
-- Laravel package boot files, service provider, config, routes, and install command are now scaffolded
-- Public contracts for panel, page, resource, table, form, detail, action, and navigation surfaces are now defined
-- Fluent builder primitives, typed schema node foundations, and registry discovery scaffolding are in place for panels, resources, and pages
-- Runtime metadata, screen resolution, lifecycle handling, and payload assembly scaffolding are now wired through the `/admin` bootstrap
-- Package-level auth flow, route registration, layout shell, permission-aware navigation, and Eloquent-backed resource list data source are now scaffolded
-- Form persistence, detail data hydration, relation payloads, action execution, and custom workspace page runtime are now scaffolded in the package core
-- Versioned UI contracts, renderers, policy bridge, UX state payloads, extension hooks, playground tooling, and PHPUnit/PHPStan scaffolding are now present
-- The panel shell now renders through Inertia + Vue with a Vite-powered frontend entry, Nuxt UI integration, and package-owned page components
-- Resource configuration now has a typed schema-node layer with normalizers for table, form, and detail payloads, plus a package-owned resource surface resolver for unified surface metadata
-- Product direction is defined in `ADMIN_PANEL_LIBRARY_CONCEPT.md`
+- The 0.6.x beta includes a typed Resource DSL, session authentication, Eloquent lists, CRUD forms, detail formatting, scoped relations, actions, metrics and custom pages.
+- Inertia 3, Vue 3 and Nuxt UI 4 render the bundled panel. English and Russian are supported. The host owns policies, data scopes, labels and business logic.
+- The opt-in local MCP harness inspects models and resources and offers guarded Resource generation. The documentation site is maintained separately.
+- Package tests cover SQLite and PostgreSQL. Playwright runs the compiled UI against an isolated Laravel host. See `docs/beta-checklist.md` for remaining acceptance work.
 
 ## Core Features
 - Declarative resource API with dedicated `table()`, `form()`, `detail()` or `infolist()`, `actions()`, and `pages()` surfaces

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Pepperfm\Flashboard\UI\States;
 
 use Illuminate\Container\Attributes\Singleton;
+use Pepperfm\Flashboard\Support\PanelText;
 
 #[Singleton]
 final class ScreenStateFactory
@@ -21,19 +22,19 @@ final class ScreenStateFactory
         if (is_array($table) && isset($table['rows']) && $table['rows'] === []) {
             return [
                 'kind' => 'empty',
-                'message' => 'No records are available for this screen yet.',
+                'message' => PanelText::get('empty'),
             ];
         }
         if (($payload['resource']['page'] ?? null) === 'create') {
             return [
                 'kind' => 'ready',
-                'message' => 'Fill in the form to create a new record.',
+                'message' => PanelText::get('create_hint'),
             ];
         }
 
         return [
             'kind' => 'ready',
-            'message' => 'Screen payload resolved successfully.',
+            'message' => PanelText::get('ready'),
         ];
     }
 }

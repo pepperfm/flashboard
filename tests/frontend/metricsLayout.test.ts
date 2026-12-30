@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { parse } from '@vue/compiler-sfc'
-import { breakdownRows, dashboardGroups } from '../../resources/js/components/flashboard/metrics/metricsLayout'
-import type { MetricItem } from '../../resources/js/components/flashboard/metrics/types'
+import { breakdownRows, dashboardGroups } from '@/components/flashboard/metrics/metricsLayout'
+import type { MetricItem } from '@/components/flashboard/metrics/types'
 
 const metric = (key: string, kind: MetricItem['kind'], span: number): MetricItem => ({
   key, kind, span, resource: 'Example', label: key, chart: 'line',

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/locale'
 import { parseDate, type CalendarDate, type DateValue } from '@internationalized/date'
 import { computed, ref, watch } from 'vue'
 
@@ -100,7 +101,7 @@ function serializeDate(value: DateValue): string {
         :reference="popoverReference"
       >
         <UButton
-          aria-label="Open calendar"
+          :aria-label="t('Open calendar')"
           color="neutral"
           icon="i-lucide-calendar"
           size="xs"

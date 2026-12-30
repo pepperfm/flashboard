@@ -31,9 +31,8 @@ final class InstallCommandTest extends TestCase
     public function test_provider_class_name_is_derived_from_panel_path(): void
     {
         $command = $this->makeCommand();
-        $method = (new \ReflectionClass(InstallCommand::class))
+        $method = new \ReflectionClass(InstallCommand::class)
             ->getMethod('providerClassNameForPanelPath');
-        $method->setAccessible(true);
 
         $this->assertSame('PanelPanelProvider', $method->invoke($command, 'panel'));
         $this->assertSame('AdminPanelProvider', $method->invoke($command, 'admin'));
@@ -44,9 +43,8 @@ final class InstallCommandTest extends TestCase
     public function test_panel_path_helper_returns_root_slash_for_empty_path(): void
     {
         $command = $this->makeCommand();
-        $method = (new \ReflectionClass(InstallCommand::class))
+        $method = new \ReflectionClass(InstallCommand::class)
             ->getMethod('panelPath');
-        $method->setAccessible(true);
 
         $this->assertSame('/', $method->invoke($command, ''));
         $this->assertSame('/panel', $method->invoke($command, 'panel'));
@@ -55,9 +53,8 @@ final class InstallCommandTest extends TestCase
     public function test_default_package_manager_prefers_existing_lock_files(): void
     {
         $command = $this->makeCommand();
-        $method = (new \ReflectionClass(InstallCommand::class))
+        $method = new \ReflectionClass(InstallCommand::class)
             ->getMethod('defaultPackageManager');
-        $method->setAccessible(true);
 
         $files = new Filesystem();
         $testDirectory = sys_get_temp_dir() . '/flashboard-install-' . bin2hex(random_bytes(8));
@@ -84,9 +81,8 @@ final class InstallCommandTest extends TestCase
     public function test_frontend_install_command_uses_selected_package_manager(): void
     {
         $command = $this->makeBuildAssetsCommand();
-        $method = (new \ReflectionClass(BuildAssetsCommand::class))
+        $method = new \ReflectionClass(BuildAssetsCommand::class)
             ->getMethod('frontendInstallCommand');
-        $method->setAccessible(true);
 
         $this->assertSame(['npm', 'install'], $method->invoke($command, 'npm'));
         $this->assertSame(['pnpm', 'install'], $method->invoke($command, 'pnpm'));
@@ -97,9 +93,8 @@ final class InstallCommandTest extends TestCase
     public function test_frontend_build_command_uses_selected_package_manager(): void
     {
         $command = $this->makeBuildAssetsCommand();
-        $method = (new \ReflectionClass(BuildAssetsCommand::class))
+        $method = new \ReflectionClass(BuildAssetsCommand::class)
             ->getMethod('frontendBuildCommand');
-        $method->setAccessible(true);
 
         $this->assertSame(['npm', 'run', 'build'], $method->invoke($command, 'npm'));
         $this->assertSame(['pnpm', 'run', 'build'], $method->invoke($command, 'pnpm'));
